@@ -1,0 +1,441 @@
+===== PAGE 1 =====
+
+并并并并
+JAVA
+林林
+
+===== PAGE 2 =====
+
+大大
+11 林林
+2 Concurrent 包
+3 包包包包包包
+14 林林林林林林林
+
+===== PAGE 3 =====
+
+大大大大大大大
+在在在 list 在在在在在在 Integer 在在在在在在在在在在在在在在在在在在在
+简简简简简简简简简 CPU 简简简
+简简简简简简简简简简简简简
+简简简简简简简 Fork/jion
+
+===== PAGE 4 =====
+
+简简简简简简简简简
+简简简简简简简简简简简简简 for 简简简简简
+
+===== PAGE 5 =====
+
+靠靠靠靠靠靠靠靠靠靠靠靠靠靠靠
+list1 list2 list3
+Thrread Thrread Thrread
+Concurrency
+
+===== PAGE 6 =====
+
+大大
+11 林林
+2 Concurrent 包
+3 包包包包包包
+14 林林林林林林林
+
+===== PAGE 7 =====
+
+大大 大大大大
+-
+JDK Timer
+JSP&Servlet
+RMI
+AWT&Swing
+......
+
+===== PAGE 8 =====
+
+大大 大大大大
+-
+
+===== PAGE 9 =====
+
+大大 大大
+-
+
+===== PAGE 10 =====
+
+大大 大大大
+-
+定定定当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当
+当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当
+
+===== PAGE 11 =====
+
+大大 大大大
+-
+
+===== PAGE 12 =====
+
+大大 大大大
+-
+
+===== PAGE 13 =====
+
+大大 大大大
+-
+
+===== PAGE 14 =====
+
+大大 大大大大
+-
+Java 当当当当当当当当当当当当当当当当当当当当 JVM 当当当当当当当当当当当当当当当当当当当当当当当
+当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当
+当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当当
+
+===== PAGE 15 =====
+
+大大
+-SYNCHRONIZED
+在在在 synchronized 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在
+保保保保保保保保保保
+
+===== PAGE 16 =====
+
+大大
+-VOLATILE
+Java 当当当当 volatile 当当当当当当当当当当 “当当当当当 synchronized” 当
+当 synchronized 当当当当 volatile 当当当当当当当当当当当当当当当当当当当当当当当当当当当
+当当当当当当当 synchronized 当当当当当 volatile 当当当当 synchronized 当当当
+当当当当当当当当当当当当当当当当当当当当当当当当当当 volatile 当当当当当当当
+保保保保保保
+
+===== PAGE 17 =====
+
+大大 大大
+-
+
+===== PAGE 18 =====
+
+大大
+-WAIT/NOTIFY
+
+===== PAGE 19 =====
+
+大大
+11 林林
+2 Concurrent 包
+3 包包包包包包
+14 林林林林林林林
+
+===== PAGE 20 =====
+
+大大大
+CONCURRENT
+
+===== PAGE 21 =====
+
+大大大
+CONCURRENT
+Concurrent Collections
+Executors
+• Executor
+●ConcurrentMap
+• ExecutorService
+●ConcurrentHashMap
+• ScheduledExecutorService
+●CopyOnWriteArray{List,Set}
+• Callable
+Synchronizers
+• Future
+●CountDownLatch
+• ScheduledFuture
+●Semaphore
+• Delayed
+●Exchanger
+• CompletionService
+●CyclicBarrier
+• ThrreadPoolExecutor
+• ScheduledThrreadPoolExecutor
+Timing
+• AbstractExecutorService
+●TimeUnit
+• Executors
+Locks
+• FutureTask
+●Lock
+• ExecutorCompletionService
+●Condition
+Queeues
+●ReadWriteLock
+• BlockingQueeue
+●AbstractQueuedSynchronizer
+• ConcurrentLinkedQueeue
+●LockSupport
+• LinkedBlockingQueeue
+●ReentrantLock
+• ArrayBlockingQueeue
+●ReentrantReadWriteLock
+• SynchronousQueeue
+Atomics
+• PriorityBlockingQueeue
+●Atomic[Type], Atomic[Type]Array
+• DelayQueeue
+●Atomic[Type]FieldUpdater
+●Atomic{Markable,Stampable}Reference
+
+===== PAGE 22 =====
+
+EXECUTORS
+newFixedThreadPool newSingleThreadExecutor
+Executors
+ExecutorService
+newCachedThreadPool newSingleThreadScheduledExecutor
+
+===== PAGE 23 =====
+
+ThreadPoolExecutor ：：：：：：：：：：：
+public static ExecutorService newFixedThreadPool(int nThreads) {
+return new ThreadPoolExecutor(nThreads, nThreads,
+0L, TimeUnit.MILLISECONDS,
+new LinkedBlockingQueue<Runnable>());
+}
+1 简简简简简简简简简简简简简简简简 JDK 简简简简简简简简简简简简
+2 简简简简简简简简简简简简简简
+3 简 Runtime.getRuntime().addShutdownHook(hook); 对对对对对对对对
+对对对对对对对对对对
+
+===== PAGE 24 =====
+
+：：：：： Future+Callable
+
+===== PAGE 25 =====
+
+：：：： ScheduledExecutorService
+简简简简简简简简简简简简保保 java 保保保保保保保保保
+ScheduledExe
+Timer+TimeT
+cutorServcie + Quartz
+ask
+DelayQeuue
+
+===== PAGE 26 =====
+
+：：：：： BlockingQueue
+对对对对 对对对 对对 对对
+保保 add(e) offeer(e) put(e) offeer(e, time, unit)
+保保 remove() poll() take() poll(time, unit)
+保保 element() peek() 对对对 对对对
+
+===== PAGE 27 =====
+
+BlockingQueue ：：：：：
+•ArrayBlockingQueue: 在在在在在在在在在在在在在在在在在在在 FIFO 在在在在在在在在在在在在在在在在
+•Delaye接d接 在在在在在在在在在在在在在抽在在抽在抽在在在在在在在在在在在在 . 子子
+•LinkedBlockingDeque 在在在在在在在在在在在在在在在在在在在在在在在
+•LinkedBlockingQueue 在在在在在在在在在在在在在在在在 blocking queue 在在在在在 FIFO 在在
+ArrayBlockingQueeue
+在在在在在在在在
+•PriorityBlockingQueue 在在在在在在在在在在在在在在 PriorityQueue 在在在在在在在在在在在在在在在
+DelayQueeue
+在在在在在
+LinkedBlockingDeque
+•SynchronousQueue 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在 在在在在在在
+BlockingQueeue AbstractQueeue
+LinkedBlockingQueeue
+PriorityBlockingQueeue
+SynchronousQueeue
+
+===== PAGE 28 =====
+
+：：：： : ：：：：：
+保保保保保 Map, 保保保保
+
+===== PAGE 29 =====
+
+ConcurrentHashMap
+
+===== PAGE 30 =====
+
+：： Map ：：：
+
+===== PAGE 31 =====
+
+CopyOnWriteArray{List,Set}
+简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简
+
+===== PAGE 32 =====
+
+：：：：：：：：
+CountDownLatch CyclicBarrier
+Semaphore Exchanger
+
+===== PAGE 33 =====
+
+：：： CountDownLatch
+简简 A 简简简简简简简简简简简
+简简 A 简简简简简简简简
+简简 简简
+简简 B 简简简简简简简简
+简简 简简 B 简简简简简简简简简简简 简简 简简
+简简 简简
+简简 C 简简简简简简简简
+简简 C 简简简简简简简简简简简
+简简简简 + 简简简简简简简
+N 简简简简简简简简简简简
+简简简简简简简简简简简简简简简简简简简简简简 CyclicBarrier
+
+===== PAGE 34 =====
+
+：：： CyclicBarrier
+Barrier
+A A
+B
+B
+C
+C
+Barrier Barrier
+A
+B
+C
+A barrier: A barrier is a coordination mechanosm (an algorithm) that forces process which
+participate in a concurrent (or distributed) algorithm to wait until each one of them has
+reached a certain point in its program. The collection of these coordination points is called
+the barrier. Once all the processes have reached the barrier, they are all permitted to
+continue past the barrier.
+
+===== PAGE 35 =====
+
+：：：： Semaphore
+简简 B
+简简 A
+简简 C
+简简简简简 acquire(); 简
+在在在在在在在在 release(); 在
+
+===== PAGE 36 =====
+
+：：：： Exchanger
+1. 当当当当当当当当当当当当当当当当当当当当 SynchronousQue(cid:20)u(cid:20) 当当当当
+当当
+2. JDK5 当当当 2 当当当当当当当当当当 JDK6 当当当当当当
+
+===== PAGE 37 =====
+
+：：：： ReentrantLock
+• Lock 简简简简简简简简简
+interface Lock {
+void lock();
+void lockInterruptibly() throws InterruptedException;
+boolean tryLock();
+boolean tryLock(long timeout, TimeUnit unit)
+throws InterruptedException;
+void unlock();
+Condition newCondition();
+}
+• 简简简简 Condition
+• 简简简简简简简简简简简简
+• 简简简简 tryLock 简简简简简简简简简简简简简
+• 简简简简简简简简简简 owner thread 简简简简简简简
+• RenntrantLock 简简 fair 简 unfair 简简简简
+
+===== PAGE 38 =====
+
+：：：： ReadWriteLock
+ReadWriteLock 简简简简简简简简简简简简简简简简简简简简简简简简简简简
+简简简简简简 writer 简简简简简简简简简 reader 简简简简简简简简简简简简简
+简简
+ReadLock
+WriteLock
+线线 1
+线线 2
+线线 3
+A B C
+线线 线线 线线
+ReentrantReadWriteLock
+
+===== PAGE 39 =====
+
+大大
+11 林林
+2 Concurrent 包
+3 包包包包包包
+14 林林林林林林林
+
+===== PAGE 40 =====
+
+：：：：： Jconsole
+
+===== PAGE 41 =====
+
+：：：：： VisualVm
+
+===== PAGE 42 =====
+
+：：：：： Jstack
+简简 : jstack pid > threads.dump
+
+===== PAGE 43 =====
+
+大大
+11 林林
+2 Concurrent 包
+3 包包包包包包
+14 林林林林林林林
+
+===== PAGE 44 =====
+
+：：：：：：：：：：：
+• synchronized
+简简简
+
+===== PAGE 45 =====
+
+：：：：：：：：：：：
+ReentrantLock 简简简简简简 JDK 简简简简简简简
+
+===== PAGE 46 =====
+
+：：：：：：：：：：：
+简简简简简简简简简 ReentrantLock 简简简
+
+===== PAGE 47 =====
+
+：：：：：：：：
+
+===== PAGE 48 =====
+
+：：：：：：：：
+简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简简
+
+===== PAGE 49 =====
+
+：：：：：：：：：：：
+• 减减减减减减减减减减
+• 减减减减减减减减减减减减
+• 减减减减减减减减减减减
+• 减减减减减减减减减减减减减减减减减
+• 减减减减减减减减减减减减减
+
+===== PAGE 50 =====
+
+：：：：：：：：：： Thread Local ：：：
+• 减减减减减减 Immutable 减减减减减减减减减减减减减减减减
+减减减减减减减减减减减减减减减减减减减减减减减减减
+• Thr(cid:11)eadLocal 减减减减减减减减减减减减减减减减减减减减减
+减减减减减减减减减减减
+
+===== PAGE 51 =====
+
+：：：：：：：：：：：：：
+• 减减减减减减减
+• 减减减减减减减减减减减减
+
+===== PAGE 52 =====
+
+：：：：
+
+===== PAGE 53 =====
+
+并并并并
+JAVA
+Q&A

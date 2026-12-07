@@ -1,0 +1,212 @@
+[
+  {
+    "page": 1,
+    "text": "StarUML 工具介绍\n王站\nGMC事业部",
+    "xml": "ppt/slides/slide1.xml"
+  },
+  {
+    "page": 2,
+    "text": "前言\n内容\nUML基本语法介绍\nStarUMLU工具介绍\n范围：\n顺序图\n类图",
+    "xml": "ppt/slides/slide2.xml"
+  },
+  {
+    "page": 3,
+    "text": "目录\n\n\n\n\n\n\nUML介绍\n\nStarUML工具介绍\n\n\n\n问题解答\n\n\n\n\n\n\n\n\n目 录",
+    "xml": "ppt/slides/slide3.xml"
+  },
+  {
+    "page": 4,
+    "text": "1、UML介绍",
+    "xml": "ppt/slides/slide4.xml"
+  },
+  {
+    "page": 5,
+    "text": "1.1 UML是什么\nUnified Modeling Language\n描述、构造和文档化系统制品的可视化语言\nUML语义\nUML表示法\n面向对象分析、设计和建模的思想\n软件工程方法",
+    "xml": "ppt/slides/slide5.xml"
+  },
+  {
+    "page": 6,
+    "text": "1.2 UML可视框图\n用例图\n从用户角度、以用例方式描述系统功能,指出各功能的操作者及交互关系\n静态图\n包括类图、对象图和包图\n行为图\n状态图：类图的补充，描述对象可能得状态及事件发生时状态转移条件\n活动图：状态图的变体，描述一组顺序或并发的活动",
+    "xml": "ppt/slides/slide6.xml"
+  },
+  {
+    "page": 7,
+    "text": "1.2 UML可视框图\n交互图\n顺序图（时序图）：面向时间描述对象交互的视图\n通信图：对象间消息的结构化视图\n实现图\n构件图描述代码部件的物理结构及各部件之间的依赖关系\n配置图定义系统中软硬件的物理体系结构",
+    "xml": "ppt/slides/slide7.xml"
+  },
+  {
+    "page": 8,
+    "text": "2、StarUML工具",
+    "xml": "ppt/slides/slide8.xml"
+  },
+  {
+    "page": 9,
+    "text": "2.1 StarUML介绍\n开源UML工具，Delphi语言开发\n支持UML2.0，支持MDA(模型驱动架构)\n支持Java、C++、C#代码生成\n与MS-Office集成\n基于XMI\n2005年发布StarUML 5.0版本",
+    "xml": "ppt/slides/slide9.xml"
+  },
+  {
+    "page": 10,
+    "text": "2.1 StarUML介绍\n交互图\n顺序图（时序图）：面向时间描述对象交互的视图\n通信图：对象间消息的结构化视图\n实现图\n构件图描述代码部件的物理结构及各部件之间的依赖关系\n配置图定义系统中软硬件的物理体系结构",
+    "xml": "ppt/slides/slide10.xml"
+  },
+  {
+    "page": 11,
+    "text": "2.2 StarUML使用：创建工程",
+    "xml": "ppt/slides/slide11.xml"
+  },
+  {
+    "page": 12,
+    "text": "2.2 StarUML使用：创建工程",
+    "xml": "ppt/slides/slide12.xml"
+  },
+  {
+    "page": 13,
+    "text": "2.3 StarUML使用：顺序图\n组成\n参与者（Actor）\n对象（Object）\n生命线（LifeLine）\n控制焦点（Focus Of Control）\n消息（Message）\n交互片段（Interaction Frame）\n框图（Frame）",
+    "xml": "ppt/slides/slide13.xml"
+  },
+  {
+    "page": 14,
+    "text": "2.3 StarUML使用：顺序图\n参与者",
+    "xml": "ppt/slides/slide14.xml"
+  },
+  {
+    "page": 15,
+    "text": "2.3 StarUML使用：顺序图\n对象、控制点、生命线",
+    "xml": "ppt/slides/slide15.xml"
+  },
+  {
+    "page": 16,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n创建对象与类的关联",
+    "xml": "ppt/slides/slide16.xml"
+  },
+  {
+    "page": 17,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n消息\n创建\n同步调用\n异步调用\n自调用\n返回\n销毁",
+    "xml": "ppt/slides/slide17.xml"
+  },
+  {
+    "page": 18,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n消息属性设置",
+    "xml": "ppt/slides/slide18.xml"
+  },
+  {
+    "page": 19,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n交互片段\n\n序号\n图框操作符\n含义\n1\nalt\n选择性的片段，多条件的分支；用虚线分割，每区域设置一个条件，代表一个分支\n2\nopt\n满足条件则执行分支\n3\nloop\n循环，表示该片段执行多次\n4\npar\n并行执行的片段\n5\nregion\n只能执行执行一个线程的临界片段",
+    "xml": "ppt/slides/slide19.xml"
+  },
+  {
+    "page": 20,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n分支片段（alt）\n先选择Combined Fragment，将operator改为alt\n在Combined Fragment内部加入Interaction Operand，并写入条件",
+    "xml": "ppt/slides/slide20.xml"
+  },
+  {
+    "page": 21,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n判断片段（opt）\n选择Combined Fragment，将operator改为opt，写入判断条件",
+    "xml": "ppt/slides/slide21.xml"
+  },
+  {
+    "page": 22,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n循环片段（loop）\n选择Combined Fragment，将operator改为opt，可写入循环条件",
+    "xml": "ppt/slides/slide22.xml"
+  },
+  {
+    "page": 23,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\nStarUML支持的其他交互片段\nbreak：中断\nassert：断言\nIgnore：忽略",
+    "xml": "ppt/slides/slide23.xml"
+  },
+  {
+    "page": 24,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n框图\n简化顺序图复杂度\n利于任务和模块分割\nsd表示框图定义\nref表示框图引用\n框图可以嵌套",
+    "xml": "ppt/slides/slide24.xml"
+  },
+  {
+    "page": 25,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n框图定义",
+    "xml": "ppt/slides/slide25.xml"
+  },
+  {
+    "page": 26,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n框图引用",
+    "xml": "ppt/slides/slide26.xml"
+  },
+  {
+    "page": 27,
+    "text": "2.3 StarUML使用：顺序图\n\n\n\n框图嵌套",
+    "xml": "ppt/slides/slide27.xml"
+  },
+  {
+    "page": 28,
+    "text": "2.3 StarUML使用：顺序图\n\n\n参数\n显示序列顺序\n勾选后显示\n消息格式\nNONE：不显示参数\nTYPEONLY：只显示类型，包括返回值\nNAMEONLY：只显示参数名称\nNAMEANDTYPE：显示参数和参数类型",
+    "xml": "ppt/slides/slide28.xml"
+  },
+  {
+    "page": 29,
+    "text": "2.3 StarUML使用：顺序图\n\n\n参数\n显示序列顺序\n勾选后显示顺序\n消息格式\nNONE：不显示参数\nTYPEONLY：只显示类型，包括返回值\nNAMEONLY：只显示参数名称\nNAMEANDTYPE：显示参数和参数类型\n显示活动区",
+    "xml": "ppt/slides/slide29.xml"
+  },
+  {
+    "page": 30,
+    "text": "2.4 StarUML使用：类图\n组成\n类（Class）\n接口（Interface）\n枚举（Enumeration）\n异常（Exception）\n关系（Relation）\n包（Package）",
+    "xml": "ppt/slides/slide30.xml"
+  },
+  {
+    "page": 31,
+    "text": "2.4 StarUML使用：类图\n类\n属性\n方法\n静态方法",
+    "xml": "ppt/slides/slide31.xml"
+  },
+  {
+    "page": 32,
+    "text": "2.4 StarUML使用：类图\n接口\nIconic\n\nNone\nTextual\n\nDecoration",
+    "xml": "ppt/slides/slide32.xml"
+  },
+  {
+    "page": 33,
+    "text": "2.4 StarUML使用：类图\n\n\n\n枚举\n\n\n\n异常",
+    "xml": "ppt/slides/slide33.xml"
+  },
+  {
+    "page": 34,
+    "text": "2.4 StarUML使用：类图\n\n\n\n关系\n关联\n在类图使用带箭头的实线表示\n箭头从使用类指向被关联的类\n关联方向\n　　\t     • AB是双向关联。\n　　            • CD两端都不具有导航性。\n　　\t     • EF尚未指定两端是否具导航性。\n　　\t     • GH为单向关联，可由G导航到H。\n　　\t     • I端还未决定可否导航，\n\t        但可由I导航到J。",
+    "xml": "ppt/slides/slide34.xml"
+  },
+  {
+    "page": 35,
+    "text": "2.4 StarUML使用：类图\n\n\n\n关系\n依赖\n使用带箭头的虚线表示\n箭头从使用类指向被依赖的类",
+    "xml": "ppt/slides/slide35.xml"
+  },
+  {
+    "page": 36,
+    "text": "2.4 StarUML使用：类图\n\n\n\n关系\n聚合\n整体与局部has-a关系\n局部可单独存在\n使用空心的菱形表示\n菱形从局部指向整体\n组合\n整体与局部contains-a关系\n部分不能脱离整体存在\n使用实心的菱形表示\n菱形从局部指向整体",
+    "xml": "ppt/slides/slide36.xml"
+  },
+  {
+    "page": 37,
+    "text": "2.4 StarUML使用：类图\n\n\n\n关系\n继承\n父子关系\n带三角箭头的实线表示\n箭头从子类指向父类\n泛化（实现）\n接口与类实现\n带三角箭头的虚线表示\n箭头从实现类指向接口",
+    "xml": "ppt/slides/slide37.xml"
+  },
+  {
+    "page": 38,
+    "text": "2.4 StarUML使用：类图\n\n\n\n包",
+    "xml": "ppt/slides/slide38.xml"
+  },
+  {
+    "page": 39,
+    "text": "2.4 StarUML使用：类图\n\n\n\n颜色及边框设置",
+    "xml": "ppt/slides/slide39.xml"
+  },
+  {
+    "page": 40,
+    "text": "2.4 StarUML使用：类图\n\n\n\n线条设置\n\n斜线（oblique）\n\n直线（rectilinear）",
+    "xml": "ppt/slides/slide40.xml"
+  },
+  {
+    "page": 41,
+    "text": "2.4 StarUML使用：类图\n\n\n\n对齐方式\n依次代表水平左对齐、水平右对齐、水平居中、垂直顶端对齐、垂直底部对齐、垂直居中、水平分散对齐、垂直分散对齐",
+    "xml": "ppt/slides/slide41.xml"
+  },
+  {
+    "page": 42,
+    "text": "",
+    "xml": "ppt/slides/slide42.xml"
+  }
+]

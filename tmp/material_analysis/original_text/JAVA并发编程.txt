@@ -1,0 +1,487 @@
+=== 1 ===
+JAVA并发编程
+  林智
+
+=== 2 ===
+大纲
+
+
+
+  线程
+1
+Concurrent包
+2
+
+
+
+线程监控工具
+3
+
+
+
+1
+  编程思想及实践
+1
+
+
+
+4
+
+=== 3 ===
+一个计算的问题
+在一个list中有过亿条的Integer类型的值，如何更快的计算这些值的总和？
+
+
+简单的方法：更快的CPU来遍历
+靠谱的方法：分而治之来处理
+进一步的方法：Fork/jion
+
+=== 4 ===
+简单的方法靠谱么？
+软层次上：遍历是不靠谱的，for小学生了！
+
+=== 5 ===
+靠谱的方法简单么？（分而治之）
+
+list1
+list2
+list3
+Concurrency
+Thread
+Thread
+Thread
+
+=== 6 ===
+大纲
+
+
+
+  线程
+1
+Concurrent包
+2
+
+
+
+线程监控工具
+3
+
+
+
+1
+  编程思想及实践
+1
+
+
+
+4
+
+=== 7 ===
+线程-无处不在
+JDK Timer
+JSP&Servlet
+RMI
+AWT&Swing
+......
+
+=== 8 ===
+线程-生命周期
+
+=== 9 ===
+线程-风险
+
+=== 10 ===
+线程-安全性
+定义：当多个线程同时访问一个类时，如果不用考虑这些线程在运行时环境下的调度和交替执行，且不需要额外的同步及其它协调，这个类的行为依然是正确的，那么称这个类是线程安全的。
+
+=== 11 ===
+线程-原子性
+
+=== 12 ===
+线程-原子性
+
+=== 13 ===
+线程-可见性
+
+=== 14 ===
+线程-内存模型
+Java 内存模型规定所有的变量都存储在主内存中（JVM 内存的一部分），每个线程有自己独立的工作内存，它保存了被该线程使用的变量的主内存拷贝，线程对这些变量的操作都在自己的工作内存中进行，不能直接操作主内存和线程工作内存中存储的变量或者变量副本，线程间的变量访问需通过主内存来完成，三者的关系如下图所示：
+
+=== 15 ===
+线程-synchronized
+关键字synchronized 可以保证在同一时刻，只有一个线程可以执行某一个方法或者代码块。同步的作用不仅仅是互斥，它的另一个作用就是共享可变性，当某个线程修改了可变数据并释放锁后，其它的线程可以获取被修改变量的最新值。如果没有正确的同步，这种修改对其它线程是不可见的。
+保证：原子性、可见性
+
+=== 16 ===
+线程-Volatile
+Java 语言中的 volatile 变量可以被看作是一种 “程度较轻的 synchronized”；与 synchronized 块相比，volatile 变量所需的编码较少，并且运行时开销也较少，但是它所能实现的功能也仅是 synchronized 的一部分。volatile变量具有synchronized 的可见性特性，但是不具备原子特性。这就是说线程能够自动发现volatile 变量的最新值。
+保证：可见性
+
+=== 17 ===
+线程-中断
+
+=== 18 ===
+线程-wait/notify
+
+=== 19 ===
+大纲
+
+
+
+  线程
+1
+Concurrent包
+2
+
+
+
+线程监控工具
+3
+
+
+
+1
+  编程思想及实践
+1
+
+
+
+4
+
+=== 20 ===
+Concurrent包预览
+
+=== 21 ===
+Concurrent包预览
+Executors
+Executor
+ExecutorService
+ScheduledExecutorService
+Callable
+Future
+ScheduledFuture
+Delayed
+CompletionService
+ThreadPoolExecutor
+ScheduledThreadPoolExecutor
+AbstractExecutorService
+Executors
+FutureTask
+ExecutorCompletionService
+Queues
+BlockingQueue
+ConcurrentLinkedQueue
+LinkedBlockingQueue
+ArrayBlockingQueue
+SynchronousQueue
+PriorityBlockingQueue
+DelayQueue
+Concurrent Collections
+ConcurrentMap
+ConcurrentHashMap
+CopyOnWriteArray{List,Set}
+
+Synchronizers
+CountDownLatch
+Semaphore
+Exchanger
+CyclicBarrier
+
+Timing
+TimeUnit
+Locks
+Lock
+Condition
+ReadWriteLock
+AbstractQueuedSynchronizer
+LockSupport
+ReentrantLock
+ReentrantReadWriteLock
+Atomics
+Atomic[Type], Atomic[Type]Array
+Atomic[Type]FieldUpdater
+Atomic{Markable,Stampable}Reference
+
+=== 22 ===
+Executors
+newFixedThreadPool
+newSingleThreadExecutor
+newCachedThreadPool
+newSingleThreadScheduledExecutor
+ExecutorService
+Executors
+
+=== 23 ===
+ThreadPoolExecutor：自己动手，丰衣足食！
+ public static ExecutorService newFixedThreadPool(int nThreads) {
+        return new ThreadPoolExecutor(nThreads, nThreads,
+                                      0L, TimeUnit.MILLISECONDS,
+                                      new LinkedBlockingQueue<Runnable>());
+    }
+1：线程池的大小最好是设定好，因为JDK的管理内存毕竟是有限的；
+2：使用结束，需要关闭线程池；
+3： Runtime.getRuntime().addShutdownHook(hook); 对不能正常关闭的
+线程做好相关的记录。
+
+=== 24 ===
+双剑合璧：Future+Callable
+
+=== 25 ===
+任务池： ScheduledExecutorService
+
+计划任务执行相关的操作，使用java真幸福，选择多多！
+Timer+TimeTask
+ScheduledExecutorServcie + DelayQeuue
+Quartz
+
+=== 26 ===
+阻塞队列：BlockingQueue
+
+抛出异常
+特殊值
+阻塞
+超时
+插入
+add(e)
+offer(e)
+put(e)
+offer(e, time, unit)
+移除
+remove()
+poll()
+take()
+poll(time, unit)
+检查
+element()
+peek()
+不可用
+不可用
+
+=== 27 ===
+BlockingQueue 的诸侯领地
+子类
+抽象类
+接口
+AbstractQueue
+ArrayBlockingQueue
+DelayQueue
+LinkedBlockingDeque
+LinkedBlockingQueue
+PriorityBlockingQueue
+SynchronousQueue
+BlockingQueue
+
+ArrayBlockingQueue:一个由数组支持的有界阻塞队列。此队列按 FIFO（先进先出）原则对元素进行排序。
+Delayed 元素的一个无界阻塞队列，只有在延迟期满时才能从中提取元素.
+LinkedBlockingDeque一个基于已链接节点的、任选范围的阻塞双端队列。 
+LinkedBlockingQueue一个基于已链接节点的、范围任意的 blocking queue。此队列按 FIFO（先进先出）排序元素
+PriorityBlockingQueue一个无界阻塞队列，它使用与类 PriorityQueue 相同的顺序规则，并且提供了阻塞获取操作。
+SynchronousQueue一种阻塞队列，其中每个插入操作必须等待另一个线程的对应移除操作 ，反之亦然。
+
+=== 28 ===
+并发集合:你值得拥有
+同步的不是Map,是凤姐！
+
+=== 29 ===
+ConcurrentHashMap
+
+=== 30 ===
+比较Map的性能
+
+=== 31 ===
+CopyOnWriteArray{List,Set}
+当读操作远远大于写操作的时候，考虑用这个并发集合。例如：维护监听器的集合。注意：其频繁写的效率可能低的惊人。
+
+=== 32 ===
+同步器：四大金刚
+CountDownLatch
+CyclicBarrier
+Semaphore
+Exchanger
+
+=== 33 ===
+闭锁：CountDownLatch
+
+等待启动信号
+线程A获得等待启动信号
+线程B获得等待启动信号
+线程C获得等待启动信号
+
+线程A运行，递减闭锁器的计数
+线程B运行，递减闭锁器的计数
+线程C运行，递减闭锁器的计数
+等待完成信号
+继续
+启动信号+完成信号的模式
+N部分锁存器倒计数模式；
+当线程必须用这种方法反复倒计数时，可改为使用 CyclicBarrier
+
+=== 34 ===
+关卡：CyclicBarrier
+Barrier
+A
+B
+C
+A
+B
+C
+Barrier
+Barrier
+A
+B
+C
+A barrier: A barrier is a coordination mechanosm (an algorithm) that forces process which participate in a concurrent (or distributed) algorithm to wait until each one of them has reached a certain point in its program. The collection of these coordination points is called the barrier. Once all the processes have reached the barrier, they are all permitted to continue past the barrier.
+
+=== 35 ===
+信号量：Semaphore
+获取信号（ acquire();）
+
+=== 36 ===
+交换器：Exchanger
+
+数据分解和数据流分解的一种技巧，可被视为 SynchronousQueue 的双向形式。
+JDK5时支持2个线程之间交换数据，JDK6后支持多个。
+
+=== 37 ===
+互斥锁： ReentrantLock
+Lock 更加灵活，性能更好interface Lock {
+		void lock();
+		void lockInterruptibly() throws InterruptedException;
+		boolean tryLock();
+		boolean tryLock(long timeout, TimeUnit unit)
+					throws InterruptedException;
+		void unlock();
+		Condition newCondition();
+	}
+支持多个Condition
+可以不以代码块的方式上锁
+可以使用tryLock，并指定等待上锁的超时时间
+调试时可以看到内部的owner thread，方便排除死锁
+RenntrantLock支持fair和unfair两种模式
+
+=== 38 ===
+读写锁： ReadWriteLock
+ReadWriteLock 维护了一对相关的锁，一个用于只读操作，另一个用于写入操
+作。只要没有 writer，读取锁可以由多个 reader 线程同时保持。写入锁是独占
+的。
+ReadLock 
+WriteLock 
+线程1
+线程2
+线程3
+ReentrantReadWriteLock
+
+=== 39 ===
+大纲
+
+
+
+  线程
+1
+Concurrent包
+2
+
+
+
+线程监控工具
+3
+
+
+
+1
+  编程思想及实践
+1
+
+
+
+4
+
+=== 40 ===
+线程监控：Jconsole
+
+=== 41 ===
+线程监控：VisualVm
+
+=== 42 ===
+线程监控：Jstack
+命令:  jstack pid > threads.dump
+
+=== 43 ===
+大纲
+
+
+
+  线程
+1
+Concurrent包
+2
+
+
+
+线程监控工具
+3
+
+
+
+1
+  编程思想及实践
+1
+
+
+
+4
+
+=== 44 ===
+编程实践：使用更优的锁
+
+=== 45 ===
+编程实践：使用更优的锁
+
+
+
+
+
+
+ReentrantLock比较内部锁在JDK的性能提升对比
+
+=== 46 ===
+编程实践：使用更优的锁
+
+
+
+
+
+
+读－写锁对比互斥锁ReentrantLock的性能
+
+=== 47 ===
+编程实践：分拆锁
+
+=== 48 ===
+编程实践：分离锁
+分离锁负面作用：对容器加锁，进行独占访问更加困难，并且更加昂贵了。
+
+=== 49 ===
+编程实践：缩小锁的范围
+减少线程把持锁的时间
+避免在临界区进行耗时计算
+常见做法１：缩小同步快
+常见做法２：把一个同步块分拆成多个
+需要保证业务逻辑正确为前提
+
+=== 50 ===
+编程实践：使用不变和Thread Local 的数据
+不变数据，即Immutable类型数据、在其生命周期中始终保持不变，可以安全地在每个线程中复制一份以便快速读取。
+ThreadLocal数据，只被线程本身使用，因此不存在不同线程之间的共享数据的问题。
+
+=== 51 ===
+编程实践：高速缓存计算结果
+利用空间换时间
+避免了重复计算相同的数据
+
+=== 52 ===
+书籍推荐
+
+=== 53 ===
+JAVA并发编程
+Q&A

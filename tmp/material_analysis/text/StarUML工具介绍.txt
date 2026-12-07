@@ -1,0 +1,400 @@
+===== PAGE 1 =====
+
+SSttaarrUUMMLL 工工工工工工工工
+王王王王
+GGMMCC 王王王王王王
+
+===== PAGE 2 =====
+
+前前前前
+内内内内
+
+UUMMLL 基基基基基基基基基基基基
+
+SSttaarrUUMMLLUU 基基基基基基基基
+内内内内内内
+
+内内内内内内
+
+内内内内
+
+===== PAGE 3 =====
+
+目目
+UML 介介
+StarUML 介介介介
+介介介介
+
+===== PAGE 4 =====
+
+11 前前 UUMMLL 前前前前
+
+===== PAGE 5 =====
+
+11..11 UUMMLL 前前前前前前
+Unified Modeling Language
+内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内
+
+UUMMLL 基基基基
+
+UUMMLL 基基基基基基
+内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内
+内内内内内内内内内内内内
+
+===== PAGE 6 =====
+
+11..22 UUMMLL 前前前前前前前前
+用用用
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基 ,, 基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+用用用
+
+基基基基基基基基基基基基基基基基基基基基基基
+用用用
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+
+===== PAGE 7 =====
+
+11..22 UUMMLL 前前前前前前前前
+用用用
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+用用用
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+
+===== PAGE 8 =====
+
+22 前前 SSttaarrUUMMLL 前前前前
+
+===== PAGE 9 =====
+
+22..11 SSttaarrUUMMLL 前前前前
+内内内内 UUMMLL 内内内内内内 DDeellpphhii 内内内内内内内内
+内内内内 UUMMLL22..00 内内内内内内 MMDDAA(( 用用用用用用 ))
+内内内内 JJaavvaa 内内 CC++++ 内内 CC## 内内内内内内内内
+内内 MMSS--OOfficffic(cid:27)(cid:27)ee 内内内内
+内内内内 XXMMII
+22000055 内内内内内内 SSttaarrUUMMLL 55..00 内内内内
+
+===== PAGE 10 =====
+
+22..11 SSttaarrUUMMLL 前前前前
+用用用
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+用用用
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+
+基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+
+===== PAGE 11 =====
+
+22..22 SSttaarrUUMMLL 前前前前前前前前前前前前前前
+
+===== PAGE 12 =====
+
+22..22 SSttaarrUUMMLL 前前前前前前前前前前前前前前
+
+===== PAGE 13 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内
+内内内内内内内内 AA(cid:27)(cid:27)ttoorr 内内
+内内内内内内 OObbjjee(cid:27)(cid:27)tt 内内
+内内内内内内内内 LLiiffeeLLiinnee 内内
+内内内内内内内内内内 FFoo(cid:27)(cid:27)uuss OOff CCoonnttrrooll 内内
+内内内内内内 MMeessssaaggee 内内
+内内内内内内内内内内 IInntteerraa(cid:27)(cid:27)ttiioonn FFrraammee 内内
+内内内内内内 FFrraammee 内内
+
+===== PAGE 14 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内
+
+===== PAGE 15 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内内内内内内内内内内内内内
+
+===== PAGE 16 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内内内内内内内内内内内
+
+===== PAGE 17 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内
+内内内内
+内内内内内内内内
+内内内内内内内内
+内内内内内内
+内内内内
+内内内内
+
+===== PAGE 18 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内内内内内
+
+===== PAGE 19 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内
+介介 介介介介介 介介
+1 alt 选选选选选选选选选选选选选选选选选选选选选选选选选选选选选选选选
+选选选选
+2 opt 选选选选选选选选选
+3 loop 选选选选选选选选选选选选
+4 par 选选选选选选选
+5 region 选选选选选选选选选选选选选选选
+
+===== PAGE 20 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内内内 aalltt 内内
+内内内内内内 CCoommbbiinneedd FFrraaggmmeenntt 内内内内 ooppeerraattoorr 内内内内
+aalltt
+内内 CCoommbbiinneedd FFrraaggmmeenntt 内内内内内内内内 IInntteerraa(cid:27)(cid:27)ttiioonn
+OOppeerraanndd 内内内内内内内内内内内内
+
+===== PAGE 21 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内内内 oopptt 内内
+内内内内 CCoommbbiinneedd FFrraaggmmeenntt 内内内内 ooppeerraattoorr 内内内内
+oopptt 内内内内内内内内内内内内内内
+
+===== PAGE 22 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内内内 lloooopp 内内
+内内内内 CCoommbbiinneedd FFrraaggmmeenntt 内内内内 ooppeerraattoorr 内内内内
+oopptt 内内内内内内内内内内内内内内内内
+
+===== PAGE 23 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+SSttaarrUUMMLL 内内内内内内内内内内内内内内内内内内
+bbrreeaakk 内内内内内内
+aasssseerrtt 内内内内内内
+IIggnnoorree 内内内内内内
+
+===== PAGE 24 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内
+内内内内内内内内内内内内内内内内
+内内内内内内内内内内内内内内内内内内
+ssdd 内内内内内内内内内内内内
+rreeff 内内内内内内内内内内内内
+内内内内内内内内内内内内
+
+===== PAGE 25 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内
+
+===== PAGE 26 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内
+
+===== PAGE 27 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内内内内内
+
+===== PAGE 28 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内
+基基基基基基基基基基基基
+勾勾勾勾勾勾勾勾勾勾
+基基基基基基基基
+NNOONNEE 勾勾勾勾勾勾勾勾勾勾勾勾
+TTYYPPEEOONNLLYY 勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾
+NNAAMMEEOONNLLYY 勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾
+NNAAMMEEAANNDDTTYYPPEE 勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾
+
+===== PAGE 29 =====
+
+22..33 SSttaarrUUMMLL 前前前前前前前前前前前前
+内内内内
+基基基基基基基基基基基基
+勾勾勾勾勾勾勾勾勾勾勾勾勾勾
+基基基基基基基基
+NNOONNEE 勾勾勾勾勾勾勾勾勾勾勾勾
+TTYYPPEEOONNLLYY 勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾
+NNAAMMEEOONNLLYY 勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾
+NNAAMMEEAANNDDTTYYPPEE 勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾勾
+基基基基基基基基基基
+
+===== PAGE 30 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内
+内内内内 CCllaassss 内内
+内内内内内内 IInntteerrffaa(cid:27)(cid:27)ee 内内
+内内内内内内 EEnnuummeerraattiioonn 内内
+内内内内内内 EExx(cid:27)(cid:27)eeppttiioonn 内内
+内内内内内内 RReellaattiioonn 内内
+内内内内 PPaa(cid:27)(cid:27)kkaaggee 内内
+
+===== PAGE 31 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内
+基基基基
+基基基基
+基基基基基基基基
+ConversionRelation
+-recId: GUID
+-unitId: GUID
+-mainBookId: GUID
+-reptBookId: GUID
+-srcVchr: FVoucher
+-conversionVchr: FVoucher
+-trial: ConversionTrial
+-rule: ConversionRule
+-isAutoPost: boolean
+-conversionReport: ActionReports
+<<create>>+ConversionRelation(ctx: Context)
+<<create>>+ConversionRelation(ctx: Context, recid: GUID) ConversionRelationFactory
++convert(): ActionReports
++cancelConvert(): boolean +createRelation(ctx: Context, recid: GUID): ConversionRelation
++getSrcVoucher(): FVoucher +createRelation(ctx: Context, ruleId: GUID, srcVchrID: GUID): ConversionRelation
++getConversionVoucher(): FVoucher
+
+===== PAGE 32 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内
+II(cid:27)(cid:27)oonnii(cid:27)(cid:27)
+NNoonnee
+TTeexxttuuaall
+DDee(cid:27)(cid:27)oorraattiioonn
+
+===== PAGE 33 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内
+内内内内
+
+===== PAGE 34 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内
+*
+Persion Organization
+内内内内
+* 1
+介介介介介介介介介介介介介
+介介介介介介介介介介介介介
+介介介介
+• AB 介介介介介介
+• CD 介介介介介介介介介介
+• EF 介介介介介介介介介介介介介
+• GH 介介介介介介介介 G 介介介 H 介
+• I 介介介介介介介介介介
+介介介 I 介介介 J 介
+
+===== PAGE 35 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内
+Processor Context
+内内内内 +process(ctx, content)
+介介介介介介介介介介
+介介介介介介介介介介介介介
+
+===== PAGE 36 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内
+Employee Company
+内内内内
+介介介介介 has-a 介介
+介介介介介介介 Employee Company
+* 0..1
+介介介介介介介介介
+介介介介介介介介介
+内内内内
+Company Company
+介介介介介 contains-a 介介
+1
+介介介介介介介介介介
+*
+介介介介介介介介介
+介介介介介介介介介 DepartMent DepartMent
+
+===== PAGE 37 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内
+Function
++publicMethod()
+# protectedMethod()
+内内内内 # abstractMethod()
+介介介介
+ZW
+ZBM
+介介介介介介介介介介
+介介介介介介介介介
+内内内内内内内内内内内内
+介介介介介介
+<<interface>>
+Owner
+介介介介介介介介介介
++getOwnerType()
+介介介介介介介介介介
+MasterOwner ItemOwner
+
+===== PAGE 38 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内
+
+===== PAGE 39 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内内内内内内内内内内内
+
+===== PAGE 40 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内内内内内
+Function
+内内内内内内 oobblliiqquuee 内内 +publicMethod()
+# protectedMethod()
+# abstractMethod()
+ZW
+ZBM
+内内内内内内 rree(cid:27)(cid:27)ttiilliinneeaarr 内内
+Function
++publicMethod()
+# protectedMethod()
+# abstractMethod()
+ZW ZBM
+
+===== PAGE 41 =====
+
+22..44 SSttaarrUUMMLL 前前前前前前前前前前
+内内内内内内内内
+内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内
+内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内内
+
+===== PAGE 42 =====
+

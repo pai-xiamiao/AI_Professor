@@ -1,0 +1,217 @@
+[
+  {
+    "page": 1,
+    "text": "K8S 与 Docker \nby  李儒汉",
+    "xml": "ppt/slides/slide1.xml"
+  },
+  {
+    "page": 2,
+    "text": "",
+    "xml": "ppt/slides/slide2.xml"
+  },
+  {
+    "page": 3,
+    "text": "目录\nDocker基于容器技术的轻量级虚拟化解决方案\n• Docker是容器引擎， 把Linux的cgroup、 namespace等容器底层技术进行封装抽象（后面会介绍此两种技术） ， 为用户提供了创建和管理容器的便捷界面（包括命令行和API）\n• Docker 是一个开源项目， 诞生于 201 3 年初， 基于Google 公司  推出的 Go 语言实现\n• 微软， 红帽Linux， IBM， Oracle等主流IT厂商已经在自己的产品里增加对Docker的支持。\n• Google 每周启动超过20亿个容器进行业务服务， 于上个世纪90年代已经开始大规模使用容器技术",
+    "xml": "ppt/slides/slide3.xml"
+  },
+  {
+    "page": 4,
+    "text": "一般的开发部署流程\n（仅包括纯技术部分）\n\n安装AFA5组件\n安装数据库\n分配网络\n搭建开发环境\n\n编码\n测试\n版本管理\n开发测试 \n\n安装AFA5组件\n安装数据库\n分配网络\n上线投产\n\n\n步骤重复",
+    "xml": "ppt/slides/slide4.xml"
+  },
+  {
+    "page": 5,
+    "text": "特性\n虚拟机 \n容器\n隔离级别\n操作系统级别\n进程级\n隔离策略\nHypervisor\nCGroups\n系统资源\n5~15%\n0~5%\n启动时间\n分钟级别\n秒级\n镜像储存\nGB-TB\nKB-MB\n集群规模\n上百个\n上万\n高可用方案\n备份、容灾、迁移\n弹性、负载、动态",
+    "xml": "ppt/slides/slide5.xml"
+  },
+  {
+    "page": 6,
+    "text": "Build（构建镜像） ： 镜像就像是集装箱，包含文件以及运行环境等等资源；\n\n\nShip（运输镜像） ：在宿主机和仓库间进行运输，这里仓库就像是超级码头；\n\n\nRun （运行镜像） ：运行的镜像就是一个容器，容器就是运行程序的地方。",
+    "xml": "ppt/slides/slide6.xml"
+  },
+  {
+    "page": 7,
+    "text": "Docker 架构\n模块1：Docker 客户端\n模块2：Docker 服务端\n模块3：镜像仓库\n\tDocker 客户端通过 socket 或者 restful API 和 Docker 服务端的 Docker daemon 交互，进行诸如拉起容器等操作。服务端根据需要向相关仓库获取镜像。\n\n\n\n\n\n\n\n\n\n\n\n镜像和容器区别？",
+    "xml": "ppt/slides/slide7.xml"
+  },
+  {
+    "page": 8,
+    "text": "以docker为单位的开发测试部署流程,简化了环境搭建的步骤,提高了资源利用效率和开发测试部署的速度,降低了迁移的成本",
+    "xml": "ppt/slides/slide8.xml"
+  },
+  {
+    "page": 9,
+    "text": "",
+    "xml": "ppt/slides/slide9.xml"
+  },
+  {
+    "page": 10,
+    "text": "一个K8S系统，通常称为一个K8S（Cluster）。\n\n\nK8S集群（Cluster）\nMaster节点\nNode节点\nNode节点\nNode节点\nNode节点\n。。。\n这个集群主要包括两个部分：\n\n一个Master节点（主节点）\n一群Node节点（计算节点）",
+    "xml": "ppt/slides/slide10.xml"
+  },
+  {
+    "page": 11,
+    "text": "K8S集群（Cluster）\n\nNode节点\nNode节点\nNode节点\nNode节点\n。。。\nMaster节点\n\nAPI SERVER\nScheduler\nController\nmanager\netcd",
+    "xml": "ppt/slides/slide11.xml"
+  },
+  {
+    "page": 12,
+    "text": "K8S集群（Cluster）\nMaster节点\nNode节点\nNode节点\n。。。\n\nNode节点\nDocker\nKubelet\nKube-proxy\nFluented\nPod\nPod\nPod\nPod\nPod\nPod\nPod\nPod",
+    "xml": "ppt/slides/slide12.xml"
+  },
+  {
+    "page": 13,
+    "text": "",
+    "xml": "ppt/slides/slide13.xml"
+  },
+  {
+    "page": 14,
+    "text": "",
+    "xml": "ppt/slides/slide14.xml"
+  },
+  {
+    "page": 15,
+    "text": "",
+    "xml": "ppt/slides/slide15.xml"
+  },
+  {
+    "page": 16,
+    "text": "",
+    "xml": "ppt/slides/slide16.xml"
+  },
+  {
+    "page": 17,
+    "text": "",
+    "xml": "ppt/slides/slide17.xml"
+  },
+  {
+    "page": 18,
+    "text": "Why Docker\n比虚拟机轻量，启动和消耗资源比虚拟机少。\n镜像化能够保证环境一致，有力支持开发运维一体化。\n技术成熟，社区活跃。",
+    "xml": "ppt/slides/slide18.xml"
+  },
+  {
+    "page": 19,
+    "text": "Docker 常用命令\ndocker build –t ${repository:tag} .  创建新镜像\ndocker tag ${repository:tag} ${repository:newTag}  镜像重命名\ndocker images  列举所有镜像\ndocker push ${repository:tag}  推镜像\ndocker pull ${repository:tag}  拉镜像\n\n\ndocker run –t ${repository:tag} ${CMD}拉起容器\ndocker exec –it ${containerId} /bin/sh 进入容器\ndocker ps –a 列举所有容器",
+    "xml": "ppt/slides/slide19.xml"
+  },
+  {
+    "page": 20,
+    "text": "Docker 常用命令\ndocker save –o image.tar ${imageId1},${imageId2},${imageId3}  导出镜像，对应load导入\ndocker export –o container.tar ${containerId1},${containerId2},${containerId3}  导出容器，对应import导入，import导入之后还需要run命令拉起",
+    "xml": "ppt/slides/slide20.xml"
+  },
+  {
+    "page": 21,
+    "text": "Dockerfile 常用配置\nFROM 提供基础镜像\nARG 传入参数\nLABEL key_value对\nENV 环境变量\nCOPY，ADD\n   i.e. COPY + 目录或文件,ADD + 压缩文件\nRUN 运行命令行\nENTRYPOINT，CMD 启动命令\n   i.e. ENTRYPOINT 命令不可变  CMD 命令可以替换\n        也可以ENTRYPOINT+命令，CMD+相关命令参数",
+    "xml": "ppt/slides/slide21.xml"
+  },
+  {
+    "page": 22,
+    "text": "Dockerfile 例子1\n创建镜像时传参写法参考",
+    "xml": "ppt/slides/slide22.xml"
+  },
+  {
+    "page": 23,
+    "text": "Dockerfile 例子2",
+    "xml": "ppt/slides/slide23.xml"
+  },
+  {
+    "page": 24,
+    "text": "Why K8S\n满足容器化afa项目需求\n脱胎于Google内部的云管理平台，有许多先进的技术理念。\n技术成熟，社区活跃。",
+    "xml": "ppt/slides/slide24.xml"
+  },
+  {
+    "page": 25,
+    "text": "K8S架构简介\netcd 存储k8s配置和状态等原数据\nAPI Server 处理客户端，节点等的restful请求\nScheduler 调度模块\nController Manager 控制模块，包含比如监控容器状态，重启容器或者水平扩容等\n\n\nKubelet 管理工作节点上的容器\nKube-proxy 网络转发\nContainer Runtime 容器真正运行时候的环境",
+    "xml": "ppt/slides/slide25.xml"
+  },
+  {
+    "page": 26,
+    "text": "",
+    "xml": "ppt/slides/slide26.xml"
+  },
+  {
+    "page": 27,
+    "text": "K8S 资源概念\nnode 安装K8S并加入了集群的物理节点（宿主机）\nmaster 主节点，一般每个集群只有一个主节点，主节点上运行着etcd， API Server ， Scheduler， Controller Manager 等重要模块。\npod K8S基本调度单位，单个pod里面的容器共享数据卷和网络等资源。\nlabel 标签，用于查询，过滤要获取的资源，进行资源对应。  \nvolume 数据卷，建立挂载点便于pod和物理节点资源共享，pod里面的容器也通过数据卷进行文件资源共享。",
+    "xml": "ppt/slides/slide27.xml"
+  },
+  {
+    "page": 28,
+    "text": "volume\nemptyDir,hostPath,nfs,awsElasticBlockStore,rbd…\n常用：emptyDir,hostPath\nvolume\n\n\npod1\ndir1\npod2\ndir2",
+    "xml": "ppt/slides/slide28.xml"
+  },
+  {
+    "page": 29,
+    "text": "emptyDir\nK8S 会创建一个临时目录。\nvolume 被 delete 掉，临时目录的内容也会被 delete 掉。\n配置范例:\n           emptyDir:{}",
+    "xml": "ppt/slides/slide29.xml"
+  },
+  {
+    "page": 30,
+    "text": "hostPath\n对宿主机目录进行映射，便于使用宿主机上的资源。\nvolume 被 delete 掉，宿主机上的目录不会被清。\n配置范例:\n           hostPath:\n                path: /etc/localtime",
+    "xml": "ppt/slides/slide30.xml"
+  },
+  {
+    "page": 31,
+    "text": "K8S 资源概念\nnamespace 进行资源隔离，便于管理，命名空间默认是default。\n\nrs (replication) 无状态的pod集合，保证与label selector匹配的pod数量维持在期望状态。 \n   e.g. 同一时刻起5个微服务名为IBS的afa容器。\n\nsvc (service) 服务，端口外暴和映射，负载均衡等功能。\n   i.e. pod在K8S集群ip是不固定的，需要有一个代理来做转发和负载均衡。\n\ndeployment K8S进行调度的主要依据。使集群状态在一个可控的速度下逐步更新成所期望的集群状态。用于灰度升级等场景，保证某一时刻有相当数量的副本提供服务。（一般不会只是创建一个 pod 资源，要创建deployment，里面有对于pod进行描述，常和 rs 一起使用）\n\nstatefulset 有状态的pod集合，e.g. 用于zookeeper集群容器化搭建。",
+    "xml": "ppt/slides/slide31.xml"
+  },
+  {
+    "page": 32,
+    "text": "service\nClusterIP,NodePort,ExternalName,LoadBalancer…\n常用：ClusterIP(集群内),NodePort(集群外)。\n服务名相当于一个域名，K8S 集群内部可以通过这个域名进行\n  socket 通信。\n  使用例子:\n          <ip>${serviceName}</ip>\n          <port>8889</port>",
+    "xml": "ppt/slides/slide32.xml"
+  },
+  {
+    "page": 33,
+    "text": "ClusterIP\n默认的service类型，如果没有配置type，则为ClusterIP",
+    "xml": "ppt/slides/slide33.xml"
+  },
+  {
+    "page": 34,
+    "text": "NodePort\n外暴的端口要在30000以上。\n外网可以通过${eachNodeIP}:${nodePort}",
+    "xml": "ppt/slides/slide34.xml"
+  },
+  {
+    "page": 35,
+    "text": "K8S常用命令\nkubectl apply –f yamlFileName  创建yaml文件声明的资源\nkubectl delete –f yamlFileName 删除yaml文件声明的资源\nkubectl get node/pod/rs/deployment/svc/statefulset –o wide [--all-namespaces=true][--namespace=default] 获取资源情况\n\n\n\n\n\nkubectl describe pod/rs/deployment/svc/statefulset [--all-namespaces=true][--namespace=default] 获取资源详细情况\nkubectl exec ${podId} –it /bin/sh 进入容器\nkubectl logs ${podId} 打印出容器的标准输出或标准错误输出。常用于pod拉起失败无法进入容器时候debug",
+    "xml": "ppt/slides/slide35.xml"
+  },
+  {
+    "page": 36,
+    "text": "yaml文件例子1",
+    "xml": "ppt/slides/slide36.xml"
+  },
+  {
+    "page": 37,
+    "text": "yaml文件例子2",
+    "xml": "ppt/slides/slide37.xml"
+  },
+  {
+    "page": 38,
+    "text": "资料参考\nK8S 官网：\n   https://kubernetes.io/\nDocker 官网：\n   https://docs.docker.com/\n各种版本搜索引擎",
+    "xml": "ppt/slides/slide38.xml"
+  },
+  {
+    "page": 39,
+    "text": "资料参考",
+    "xml": "ppt/slides/slide39.xml"
+  },
+  {
+    "page": 40,
+    "text": "资料参考",
+    "xml": "ppt/slides/slide40.xml"
+  },
+  {
+    "page": 41,
+    "text": "资料参考",
+    "xml": "ppt/slides/slide41.xml"
+  },
+  {
+    "page": 42,
+    "text": "资料参考",
+    "xml": "ppt/slides/slide42.xml"
+  },
+  {
+    "page": 43,
+    "text": "再   见",
+    "xml": "ppt/slides/slide43.xml"
+  }
+]

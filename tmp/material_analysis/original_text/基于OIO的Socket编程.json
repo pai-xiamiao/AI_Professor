@@ -1,0 +1,207 @@
+[
+  {
+    "page": 1,
+    "text": "TCP协议Socket编程\n1\n\n UDP协议Socket编程\n2",
+    "xml": "ppt/slides/slide1.xml"
+  },
+  {
+    "page": 2,
+    "text": "Socket编程\nSocke编程就是指网络编程。\n服务器：提供信息资源的计算机或服务器。\n客户机：请求信息资源的计算机或程序。\n某些情况下当客户机和服务器互相请求，互相提供信息的时候，很难区分谁是服务器，谁是客户机。\n传输协议:\nTCP (Transmission Control Protocol,传输控制协议)：“面向连接 ”，可靠的、基于字节流的传输层（Transport layer）通信协议 。如：打电话。\n面向连接服务要经过三个阶段：数据传数前，先建立连接，连接建立后再传输数据，数据传送完后，释放连接。面向连接服务，可确保数据传送的次序和传输的可靠性。 \nUDP(User Datagram Protocol ,用户数据包协议)：“面向非连接”，在正式通信前不必与对方先建立连接，不管对方状态就直接发送。如：写信。\n无连接服务的特点是：无连接服务只有传输数据阶段。消除了除数据通信外的其它开销。 \nIP（ Internet Protocol ）：计算机网络相互连接进行通信而设计的协议。互联网地址或Internet地址。是用来唯一标识互联网上计算机的逻辑地址。 相当于电话号码。",
+    "xml": "ppt/slides/slide2.xml"
+  },
+  {
+    "page": 3,
+    "text": "OSI七层协议模型",
+    "xml": "ppt/slides/slide3.xml"
+  },
+  {
+    "page": 4,
+    "text": "网络的层次模型",
+    "xml": "ppt/slides/slide4.xml"
+  },
+  {
+    "page": 5,
+    "text": "InetAddress\nInetAddress代表了一个网络目标地址对象，封装了主机名和数字类型的地址信息。\nInetAddress ia=InetAddress.getLocalHost(); //获得本机IP地址情况\nSystem.out.println(ia.getHostName());  //得到主机名\nSystem.out.println(ia.getHostAddress()); //得到主机地址\n\n\nInetAddress ia2=InetAddress.getByName(\"T1\"); //通过主机名获得信息\nSystem.out.println(ia2.getHostAddress());\n\nInetAddress ia3=InetAddress.getByAddress(new byte[]{(byte)192,(byte)168,0,86}); //通过主机IP获得信息\nSystem.out.println(ia3.getHostName());\n\nInetAddress ia4=InetAddress.getByName(\"www.163.com\"); //根据域名到DNS查询Ip\nSystem.out.println(\"163 IP:\"+ia4.getHostAddress());",
+    "xml": "ppt/slides/slide5.xml"
+  },
+  {
+    "page": 6,
+    "text": "网络应用工作流程\n网络应用工作流程\n我们用写信来举例：\nIP确定位置（相当于寄信的地址），端口确定该位置上的服务（具体是寄给哪个人的信）。\nIP可以定位到具体的计算机，端口代表计算机上提供的具体服务。\nIP与端口的组合得出一个套接字（将应用程序和端口连接起来），达到完全分辨网络上运行的程序的作用。",
+    "xml": "ppt/slides/slide6.xml"
+  },
+  {
+    "page": 7,
+    "text": "TCP套接字\n为了区别不同的应用程序进程和连接，许多计算机操作系统为应用程序与TCP／IP协议交互提供了称为套接字(Socket)的接口。 \nSocket可以看作是通信连接两端的收发器。\nSocket可以看成在两个程序进行通讯连接中的一个端点。\nSocket所要完成的通信就是基于连接的通信，建立连接所需的程序分别运行在客户端和服务器端。\n套接字连接就是客户端的套接字对象和服务器端的套接字对象通过输入/输出流连接在一起。\n套接字，Socket是网络上运行的程序之间双向通信链路的端点。",
+    "xml": "ppt/slides/slide7.xml"
+  },
+  {
+    "page": 8,
+    "text": "TCP套接字\nSocket部分\n通过将这3个参数结合起来，与一个Socket绑定，应用层就可以和传输层通过套接字接口，区分来自不同应用程序进程或网络连接的通信，实现数据传输的并发服务。 \n在Java中，套接字（通信端点）被抽象为类，我们只需要创建Socket类的对象，就可以使用套接字。\nSocket中有输入输出流对象，同时能实现服务器之间的数据传输。\n一个程序（Program B ）将一段信息写入Socket中，该Socket将这段信息发送给另外一个Socket（Program A）中，使这段信息能传送到其他程序中。",
+    "xml": "ppt/slides/slide8.xml"
+  },
+  {
+    "page": 9,
+    "text": "Socket工作步骤\n建立连接\n1.在服务器端通过指定一个用来等待的连接的端口号创建一个 ServerSocket实例.\n2.在客户端通过主机和端口号创建一个 socket实例,连到服务器上.\n3.ServerSocket类的accept方法使服务器处于阻塞状态,等待用户请求\n\n数据通信\n建立socket连接后,还应该建立输入输出数据流，客户程序可以向Socket写入请求，服务器程序处理请求，并把处理结果通过Socket返回给客户端，完成通过虚拟通道的数据通信；\n\n拆除连接\n通信结束，将所建立的虚拟连接全部拆除。\n注意：\n在服务器端指定的端口的时候，要注意该端口是否可用，是否已经被占用。\n1~1023已经被系统占用了，应使用1024~65535之间的端口号，避免发生冲突。\n常用网络服务端口 ：",
+    "xml": "ppt/slides/slide9.xml"
+  },
+  {
+    "page": 10,
+    "text": "Socket通信过程\nnew Socket\nnew Socket\nServerSocket\nClient\nServer\nRead/Write Data\nRead/Write Data\nClose Socket\nClose Socket\nwait\nrequest\n\nconnect\n\naccept\n\nsend\n\n\nI/O stream\nreceive\nreceive\nsend\n\nclose\n\n\ndisconnect\nclose\nSocket客户端服务器工作图",
+    "xml": "ppt/slides/slide10.xml"
+  },
+  {
+    "page": 11,
+    "text": "Socket客户端服务器工作图",
+    "xml": "ppt/slides/slide11.xml"
+  },
+  {
+    "page": 12,
+    "text": "ServerSocket和Socket创建\nServerSocket代表服务器端套接字。\nSocket代表客户端套接字。\nServerSocket负责监听TCP连接请求，并为每个连接创建新的Socket实例。就是说，服务端需要同时处理ServerSocket和Socket，而客户端只需要使用Socket实例。\n创建ServerSocket（服务端套接字）：\nServerSocket(int port) 创建绑定到特定端口的服务器套接字。 \nServerSocket(int port, int backlog)创建绑定到特定端口的服务器套接字，并指定最大连接数。\n创建Socket（客户端套接字）：\nSocket(InetAddress address, int port) 创建一个流套接字并将其连接到指定 IP 地址的指定端口号。\nSocket(String host, int port) 创建一个流套接字并将其连接到指定主机上的指定端口号。",
+    "xml": "ppt/slides/slide12.xml"
+  },
+  {
+    "page": 13,
+    "text": "发送和接受流式数据\n为了能随时监听客户端的请求，可以使用accept()方法用来接收客户机程序的连接请求，返回值是一个Socket类型的对象。程序运行到这里处于等待状态。\nSocket对象创建成功后，就可以在客户机与服务器之间建立一个连接，并通过这个连接在两个端口之间传送数据。\nOutputStream os = socket.getOutputStream()   返回此套接字的输出流，发送数据。\nInputStream is = socket.getInputStream()          返回此套接字的输入流，接收数据。  \n下面我们创建一个“回声”的例子：\n客户端向服务器端发送数据，然后服务器端返回客户端发送的数据。\n每一个Socket存在时都占用一定的资源，在通信完成后，应该断开服务器端或客户端上运行的应用程序，即断开其虚拟连接并释放所占用的系统资源。\nclose()方法就能关闭当前套接字，释放资源。",
+    "xml": "ppt/slides/slide13.xml"
+  },
+  {
+    "page": 14,
+    "text": "创建服务器端\n创建服务器端\n\npublic class EhcoServer {\nServerSocket serverSocket;\nprivate final int PORT=8888; //端口\n\npublic EhcoServer() throws IOException{\nserverSocket=new ServerSocket(PORT); //创建服务器端套接字\nSystem.out.println(\"服务器启动。\");\n}\n\n//servic()方法\n\npublic static void main(String[] args) throws IOException {\nnew EhcoServer().servic(); //启动服务\n}\n}",
+    "xml": "ppt/slides/slide14.xml"
+  },
+  {
+    "page": 15,
+    "text": "Service\n\npublic void servic(){\nSocket socket=null;\nwhile(true){\ntry {\nsocket = serverSocket.accept(); //等待并取出用户连接，并创建套接字\nSystem.out.println(\"新连接，连接地址：\"+socket.getInetAddress()+\"：\"+socket.getPort()); //客户端信息\n//输入流，读取客户端信息\nBufferedReader br=new BufferedReader(new InputStreamReader(socket.getInputStream())); \n//输出流，向客户端写信息\nBufferedWriter bw=new BufferedWriter(new OutputStreamWriter(socket.getOutputStream())); \nPrintWriter pw=new PrintWriter(bw,true); //装饰输出流，true,每写一行就刷新输出缓冲区，不用flush\nString info=null; //接收用户输入的信息\nwhile((info=br.readLine())!=null){ \nSystem.out.println(info); //输出用户发送的消息\npw.println(\"you said:\"+info); //向客户端返回用户发送的消息，println输出完后会自动刷新缓冲区\nif(info.equals(\"quit\")){ //如果用户输入“quit”就退出\n           break;\n}\n}\n} //如果客户端断开连接，则应捕获该异常，但不应中断整个while循环，使得服务器能继续与其他客户端通信 \ncatch (IOException e) {e.printStackTrace();}finally{\nif(null!=socket){try {socket.close(); //断开连接\n} catch (IOException e) {e.printStackTrace();}}\n}\n}\n}",
+    "xml": "ppt/slides/slide15.xml"
+  },
+  {
+    "page": 16,
+    "text": "创建客户端\n创建客户端\n\npublic class EhcoClient {\nstatic final int PORT=8888; //连接端口\nstatic final String HOST=\"192.168.0.5\"; //连接地址\nSocket socket;\npublic EhcoClient() throws UnknownHostException, IOException{\nsocket=new Socket(HOST,PORT); //创建客户端套接字\n}\n\n//send()方法\n\npublic static void main(String[] args) throws UnknownHostException, IOException {\nnew EhcoClient().send(); \n}\n}",
+    "xml": "ppt/slides/slide16.xml"
+  },
+  {
+    "page": 17,
+    "text": "send\n\npublic void send() {\ntry {\n\t//客户端输出流，向服务器发消息\nBufferedWriter bw=new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));\n//客户端输入流，接收服务器消息\nBufferedReader br=new BufferedReader(new InputStreamReader(socket.getInputStream()));\nPrintWriter pw=new PrintWriter(bw,true); //装饰输出流，及时刷新\nScanner in=new Scanner(System.in); //接受用户信息\nString msg=null;\nwhile((msg=in.next())!=null){\npw.println(msg); //发送给服务器端\nSystem.out.println(br.readLine()); //输出服务器返回的消息\nif(msg.equals(\"quit\")){\nbreak; //退出\n}\n}\n} catch (IOException e) {\ne.printStackTrace();\n}finally{\nif(null!=socket){try {\nsocket.close(); //断开连接\n} catch (IOException e) {\ne.printStackTrace();\n}}\n}\n}",
+    "xml": "ppt/slides/slide17.xml"
+  },
+  {
+    "page": 18,
+    "text": "测试\n\n可以看到，服务器端显示客户端套接字的地址和本机一致，端口为4371——由操作系统随即产生的，在客户端每创建一个Socket对象，操作系统就会为客户分派一个端口。\n在编写Socket程序时，只需要显式的为服务器程序中的ServerSocket设置端口，客户端的端口不必关心。",
+    "xml": "ppt/slides/slide18.xml"
+  },
+  {
+    "page": 19,
+    "text": "扫描端口\npublic static void main(String[] args) {\nString host = \"192.168.0.5\"; //要扫描的主机\nint scope = 1024; //要扫描的端口范围\nScannerPort.scan(host, scope); //开始扫描\n}\npublic static void scan(String host, int scope) {\nif (scope <= 0 || scope > 65535) {System.out.println(\"端口必须在0-65536之间\");return;}\nSocket socket = null;\nfor (int port = 1; port < scope; port++) {\ntry {\nsocket = new Socket(host, port);\nSystem.out.println(\"端口：\" + port + \",被占用\");\n} catch (UnknownHostException e) {System.out.println(\"主机无法识别！\");\n} catch (IOException e) {System.out.println(\"端口：\" + port + \"不能连接！\");\n} finally {\nif (null != socket) {\ntry {socket.close();} catch (IOException e) {e.printStackTrace();}\n}\n}\n}\n}\nScannerPort：",
+    "xml": "ppt/slides/slide19.xml"
+  },
+  {
+    "page": 20,
+    "text": "设置连接超时时间\n客户端的Socket在请求服务器连接时，可能需要等待一段时间，默认是一直等待永不超时，直到成功或异常。\n超时：由于网络延迟，网络阻塞等原因，造成服务器并未及时响应客户端的一种现象\n如果希望限定等待时间，则可以使用如下方式:\nsocket=new Socket();\nInetSocketAddress socketAddress=new InetSocketAddress(HOST,PORT); //创建Socket地址信息\nsocket.connect(socketAddress,3000); //设置超时时间为3000毫秒\n当超过连接时间，仍然未能与服务器连接上时，就会抛出：java.net.SocketTimeoutException连接超时异常。\nsocket=new Socket();\nInetSocketAddress socketAddress=new InetSocketAddress(\"www.baidu.com\",80);\nsocket.connect(socketAddress,1); //设为1增大超时几率",
+    "xml": "ppt/slides/slide20.xml"
+  },
+  {
+    "page": 21,
+    "text": "设置请求队列\n在服务器端监听客户连接请求时，可以设定客户端连接请求的队列长度.\n//代表创建2个队列长度的客户端请求。\nserverSocket=new ServerSocket(PORT,2);\n默认操作系统会有一个队列的长度限制，一般为50。当队列请求大于最大容量时，服务器进程会拒绝新的连接请求。只有当服务器进程通过accpt()方法从队列中取出连接请求，腾出空位，队列才能加入其它新的连接请求。\n注意：服务器指定的队列长度不能大于系统限定的最大长度或者小于等于0，这些情况下都会默认使用系统队列长度。",
+    "xml": "ppt/slides/slide21.xml"
+  },
+  {
+    "page": 22,
+    "text": "创建服务器端\nint port=8888;\nServerSocket serverSocket;\nstatic int i=0;\npublic MyServer() throws IOException{\nserverSocket=new ServerSocket(port);  //使用系统默认队列长度 50\nSystem.out.println(\"服务启动。\");\n}\n\npublic void service(){\n         Scanner i=new Scanner(System.in);  \n         String msg=i.next(); //让程序等待，服务一直存在\n}\n\npublic static void main(String[] args) throws InterruptedException, IOException {\nnew MyServer(). service();\n}\n这里没有调用服务器Socket的accept()方法，队列中的连接请求永远不会被取出。",
+    "xml": "ppt/slides/slide22.xml"
+  },
+  {
+    "page": 23,
+    "text": "创建客户端\npublic static void main(String[] args) throws InterruptedException {\nfinal int backlog=100;\nString host=\"192.168.0.5\";\nint port=8888;\nSocket[] sockets=new Socket[backlog]; \nfor(int i=0;i<backlog;i++){ //创建100个连接\ntry {\nsockets[i]=new Socket(host,port);\nSystem.out.println(\"第\"+(i+1)+\"次连接成功！\");\n} catch (UnknownHostException e) {\ne.printStackTrace();\n} catch (IOException e) {\nSystem.out.println(\"第\"+(i+1)+\"次连接失败！\");\n}\n}\nfor(Socket s:sockets){ //关闭连接\ntry {\ns.close();\n} catch (IOException e) {\ne.printStackTrace();\n}\n}\n}",
+    "xml": "ppt/slides/slide23.xml"
+  },
+  {
+    "page": 24,
+    "text": "测试\n测试默认系统队列长度：\nserverSocket=new ServerSocket(port,3);\n测试指定队列长度：",
+    "xml": "ppt/slides/slide24.xml"
+  },
+  {
+    "page": 25,
+    "text": "测试\nstatic int i=0;\npublic void service(){\nwhile(true){\nSocket socket=null;\ntry {\ni++;\nsocket=serverSocket.accept();  //接受到此套接字的连接 System.out.println(\"Server> 新连接\"+i+\"：\"+socket.getInetAddress()+\" \"+socket.getPort());\n} catch (IOException e) {e.printStackTrace();\n}finally{if(null!=socket){try {socket.close();} catch (IOException e) {e.printStackTrace();}}\n}\n}\n}\n调用服务器端service()方法。\n\n做如上修改之后，服务器与端口绑定后，就在while循环中不断执行serverSocket.accept()方法，从队列中取出连接，腾出空位，以容纳新的连接请求。",
+    "xml": "ppt/slides/slide25.xml"
+  },
+  {
+    "page": 26,
+    "text": "setSoTimeout设置服务器端超时时间\n当服务器调用accpet()方法，等待客户连接。\n超过指定时间仍然没有客户端连接，则抛出java.net.SocketTimeoutException: Accept timed out异常。\n设置为0，代表无限期等待。\npublic static void main(String[] args) throws IOException,\nInterruptedException {\nServerSocket serverSocket = new ServerSocket(8888);\nserverSocket.setSoTimeout(3000);  //设置等待客户连接时间不超过3秒\nserverSocket.accept();\n}\n3秒钟之后抛出异常。",
+    "xml": "ppt/slides/slide26.xml"
+  },
+  {
+    "page": 27,
+    "text": "setReceiveBufferSize()设置数据缓冲区\n对于传输块大的连续数据块，可以设置较大缓冲区，减少数据传输次数，提高效率。\n而对于交互频繁单次数据量较小的通信(Telnet和网游)，则应采用小的缓冲区，确保及时把小批量数据发送给对方。\nServerSocket serverSocket2=new ServerSocket(); serverSocket2.setReceiveBufferSize(128*1024); //设置缓存区大小为128K\nserverSocket2.bind(new InetSocketAddress(8888)); \n所以这里我们先构造了一个空的ServerSocket，然后设置选项，最后才绑定端口。\n1.构造未绑定端口的的ServerSocket\n2.设置选项\n3.绑定端口\nserverSocket.setReceiveBufferSize(1024);\n当缓冲区大于64KB时，则必须按如下方式，在绑定端口前设置才有效：\n在ServerSocket中有些选项必须在服务器绑定端口之前设置才有效。",
+    "xml": "ppt/slides/slide27.xml"
+  },
+  {
+    "page": 28,
+    "text": "创建多线程服务器\n在前面我们第一个服务器与客户端通信的例子中，当服务器接受到客户端请求后，通信连接打开。\n大家也许已经发现，当如果有多个客户端同时连接服务器的时候，这些客户就必须排队等待服务器响应。\n服务器无法同时与多个客户通信。\n一个具有好的并发性的服务器必须符合两个条件：\n1.能同时接收并处理多个客户端连接\n2.能对每个客户，给出及时的响应\n服务器同时处理的客户端连接数目越多，并且对每个客户做出响应速度越快，就表明并发性能越高。\n通过前面的学习，我们应该能想到，如果主线程负责接收客户连接，然后为每个客户分配一个工作线程，负责处理具体的客户连接。那么这个问题就可以得到很好的解决了。",
+    "xml": "ppt/slides/slide28.xml"
+  },
+  {
+    "page": 29,
+    "text": "多线程的Socket通信\n\n\n\nThread A\nSocket\nThread B\n\n\n\n\nSocket\nServerSocket\nClient A\nClient B\nClient C\n\n\n\n\n\nThread C\n\nSocket",
+    "xml": "ppt/slides/slide29.xml"
+  },
+  {
+    "page": 30,
+    "text": "为每个客户分配一个线程\n服务器主线程接收客户请求，每次接收到一个客户请求，就创建一个工作线程，负责与客户通信。\npublic void service(){\nwhile(true){\nSocket socket=null;\ntry {\nsocket=serverSocket.accept();\nThread work=new Thread(new Handler(socket)); //为客户连接创建工作线程\nwork.start();\n} catch (IOException e) {\ne.printStackTrace();\n}\n}\n}\nHandler是一个线程执行，run()方法负责与单个客户通信。",
+    "xml": "ppt/slides/slide30.xml"
+  },
+  {
+    "page": 31,
+    "text": "Handler\npublic class Handler implements Runnable {  //负责与单个客户通信的线程\nprivate Socket socket;\nBufferedReader br;\nBufferedWriter bw;\nPrintWriter pw;\npublic Handler(Socket socket) {  this.socket = socket;  }\npublic void initStream() throws IOException{  //初始化输入输出流对象方法\nbr=new BufferedReader(new InputStreamReader(socket.getInputStream()));\nbw=new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));\npw=new PrintWriter(bw,true); \n}\npublic void run() {  //执行的内容\ntry {\ninitStream(); //初始化输入输出流对象\nString info=null;\nwhile(null!=(info=br.readLine())){\nSystem.out.println(info);\npw.println(\"you said:\"+info);  //返回用户发送的消息\nif(info.equals(\"quit\")){  //如果用户输入“quit”就退出\n       break;\n}\n}\n} catch (IOException e) {e.printStackTrace();}finally{if(null!=socket){try {socket.close();\n} catch (IOException e) {e.printStackTrace();}}}\n}\n}",
+    "xml": "ppt/slides/slide31.xml"
+  },
+  {
+    "page": 32,
+    "text": "使用线程池\n为每个线程分配一个新的工作线程有以下缺点：\n1.创建，销毁线程的性能开销很大。\n2.毫无控制创建大量线程，导致系统内存空间不足。\n线程池正是为了解决这些缺点。\n线程池：在这个池里，预先创建了一些工作线程，它们不断从工作队列中取出任务，然后执行任务，当线程执行完一个任务时，就会继续执行工作队列中的下一个任务。\n线程池的优点包括：\n1.减少创建，销毁线程的次数，每个工作线程都能重用，执行多个任务。\n2.可根据系统的承载能力，调整线程池中的线程数目，防止消耗过量导致系统崩溃。",
+    "xml": "ppt/slides/slide32.xml"
+  },
+  {
+    "page": 33,
+    "text": "JDK线程池\njava.util.concurrent包提供了现成的线程池实现。\nExecutorService：代表一个线程池维护对象。\n\nExecutors.newFixedThreadPool(int nThreads)：创建一个包含固定数目的线程池对象，空闲线程一直保留。\n\nexecutorService.execute(Runnable command) ： 执行给定的执行命令\nExecutorService executorService;  //线程池\nfinal int POOL_SIZE=4; //单个处理器线程池工作线程数目\n\npublic EchoServer3() throws IOException{ //启动服务器\nserverSocket=new ServerSocket(PORT);\n//创建线程池\n//Runtime的availableProcessors()方法返回当前系统可用处理器的数目\n//由JVM根据系统的情况来决定线程的数量\nexecutorService=Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors()*POOL_SIZE);\nSystem.out.println(\"服务器启动。\");\n}\n注意：工作线程并不是越多越好。适量的工作线程能提高服务器并发性能，但超出负荷反而会降低并发性能。使得多数客户无法快速得到服务器响应。",
+    "xml": "ppt/slides/slide33.xml"
+  },
+  {
+    "page": 34,
+    "text": "使用JDK线程池方式创建多线程服务器\npublic void servic(){\nwhile(true){\ntry {\nsocket = serverSocket.accept(); //等待用户连接\nexecutorService.execute(new Handler(socket)); //把执行交给线程池来维护\n} catch (IOException e) {\ne.printStackTrace();\n} \n}\n}\n这里使用线程池维护对象的execute方法来执行工作任务。\n我们只需要规定线程池的最大线程数量，其他的就都不需要关心了。\n如果将线程池的数量设置为1：\nexecutorService=Executors.newFixedThreadPool(1);\n然后开两个客户端，访问可以发现，和我们没有使用多线程没有区别，这正说明了线程池中只有一个线程。\n测试：",
+    "xml": "ppt/slides/slide34.xml"
+  },
+  {
+    "page": 35,
+    "text": "使用线程池注意点\n虽然使用线程池能大大提高服务器的并发性能，但他也存在一定的风险，比如多线程程序最容易产生的并发和死锁问题。\n1、假设工作线程执行过程中被阻塞（如等待接收用户输入数据，但用户一直不输入，他已经离开了），导致这个工作线程一直阻塞，不可用，名存实亡。如果加入线程池中的所有工作线程都处于这种阻塞状态，那么线程池就无法处理新任务。\n解决策略：\n对于每个客户连接的Socket，调用Socket的setSoTimeout方法，设置等待用户发数据的超时时间\n2、如果任务抛出了异常或错误，但没有捕获处理，该线程就会异常终止。如果所有线程都异常终止，则导致线程池最终变空，无法处理新任务。这种情况称为线程泄露。\n解决策略：\n对于FixedThreadPool（固定线程池），如果在关闭前的执行期间由于失败而导致任何线程终止，那么一个新线程将代替它执行后续的任务（如果需要）。在某个线程被显式地关闭之前，池中的线程将一直存在。 所以可以认为不存在线程泄露。",
+    "xml": "ppt/slides/slide35.xml"
+  },
+  {
+    "page": 36,
+    "text": "UDP\nUDP（User Datagram Protocol，用户数据报协议）是传输层的另一种协议，比TCP具有更高的传输速度，但不可靠。\nServerSocket和Socket建立在TCP协议基础上。TCP协议是安全协议，可以保证数据安全有序（如丢失损坏时重发，恢复数据正确顺序）的到达接收方。\n这种可靠传输是有代价的，建立销毁TCP连接花费很长时间，传输数据速度降低。如果双方通信时间很短，传输数据很少，建立和销毁TCP连接的代价就相当高。\nUDP发送的数据单元称为数据包。\n当网络传输UDP数据包时，无法保证各个数据报一定到达目的地，也无法保证各个数据报按发送顺序达到目的地。\n传输途中可能丢失数据。\nUDP只适用于一次传输少量的数据，或对数据可靠性要求不高的环境。",
+    "xml": "ppt/slides/slide36.xml"
+  },
+  {
+    "page": 37,
+    "text": "UDP工作简介\njava.util.DatagramSocket负责接收和发送UDP数据包。java.util.DatagramPacket表示UDP数据包。\nTCP连接的两个Socket端点之间有一条虚拟通信线路。\nUDP协议是无连接协议，客户端与服务器端不存在一对一对应关系，两者无需建立连接，就能交换数据包。\n接收数据：receive(DatagramPacket dst)。\n发送数据：send(DatagramPacket dst)。\n下面，我们使用UDP实现我们之前客户端向服务器发送消息，服务器返回信息，客户端输出。",
+    "xml": "ppt/slides/slide37.xml"
+  },
+  {
+    "page": 38,
+    "text": "服务器端\n服务器端\npublic class MyServer {\nint port=8888;\nDatagramSocket socket; \npublic MyServer() throws SocketException{\nsocket=new DatagramSocket(port);  //服务端DatagramSocket\nSystem.out.println(\"服务器启动。\");\n}\npublic void service() throws IOException{\nwhile(true){\nDatagramPacket dp=new DatagramPacket(new byte[512],512);\nsocket.receive(dp); //接收客户端信息\nString msg=new String(dp.getData(),0,dp.getLength());\n//获取客户端信息\nSystem.out.println(dp.getAddress()+\":\"+dp.getPort()+\">\"+msg);\ndp.setData((\"you said:\"+msg).getBytes());\nsocket.send(dp);  //回复数据\n}\n}\npublic static void main(String[] args) throws SocketException, IOException {\nnew MyServer().service();\n}\n}",
+    "xml": "ppt/slides/slide38.xml"
+  },
+  {
+    "page": 39,
+    "text": "客户端\n客户端\npublic class MyClient {\nint remotePort=8888; //服务器端口\nString remoteIp=\"192.168.0.5\";  //服务器IP\nDatagramSocket socket; //客户端DatagramSocket\npublic MyClient() throws SocketException{\nsocket=new DatagramSocket(); //随机可用端口，又称匿名端口\n}\npublic void send() throws IOException{\nScanner in=new Scanner(System.in);\nSocketAddress socketAddres=new InetSocketAddress(remoteIp,remotePort); //服务器端地址\nwhile(true){\nString s=in.next(); //获取用户输入\nbyte[] info=s.getBytes();\n//创建数据包，指定服务器地址\nDatagramPacket dp=new DatagramPacket(info,info.length,socketAddres);\nsocket.send(dp); //向服务器端发送数据包\nDatagramPacket inputDp=new DatagramPacket(new byte[512],512);\nsocket.receive(inputDp); //接受服务器返回的信息\nString msg=new String(inputDp.getData(),0,inputDp.getLength());\nSystem.out.println(msg);\nif(s.equals(\"quit\")){\nbreak;\n}\n}\nsocke.colse();\n}\n}",
+    "xml": "ppt/slides/slide39.xml"
+  },
+  {
+    "page": 40,
+    "text": "测试结果\n测试结果\n可以看到，DatagramSocket之间的通信都是通过DatagramPacket（数据包）来承当数据传输载体的。\n载体中指定了数据内容和要发送的字节数。 DatagramSocket通过载体，获得和发送数据。\n而作为接收数据的DatagramPacket无需指定地址（IP和端口）；发送数据的DatagramPacket则必须设定数据到达的目的地址。\n注意：UDP发送数据长度应视环境而定，如果网络非常不可靠，则要选择小的数据量；如果网络非常可靠，而且传输速度很快，就可以尽可能使用大数据包。\n大多数网络下，8K（8192字节）是一个折中方案。",
+    "xml": "ppt/slides/slide40.xml"
+  },
+  {
+    "page": 41,
+    "text": "UDP工作步骤及指定通信对象\n1.创建DatagramSocket\n2.创建发送或接收的数据包（DatagramPacket），填入数据\n3.发送(send)和接收(recevie)创建好的数据包，传递数据\n3.关闭连接\n如果要对特定地址进行数据交换，如点对点通信。\n可以使用connection(InetAddress host,int port)来限制当前DatagramSocket只对参数指定的主机和UDP端口收发数据。\nsocket=new DatagramSocket(port); //服务端DatagramSocket\nSocketAddress socketAddress = new InetSocketAddress(\"192.168.0.5\", 9999);  // 指定连接地址\nsocket.connect(socketAddress);\n在服务端指定通信对象\n客户端使用随机端口和指定9999端口测试：\nsocket=new DatagramSocket(); //随机可用端口\nSystem.out.println(socket.getLocalPort()); //当前端口",
+    "xml": "ppt/slides/slide41.xml"
+  }
+]

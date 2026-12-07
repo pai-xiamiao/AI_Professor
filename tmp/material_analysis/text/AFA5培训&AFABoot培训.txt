@@ -1,0 +1,861 @@
+===== PAGE 1 =====
+
+微微微微微
+AFABoot
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+
+===== PAGE 2 =====
+
+01. 总总总总
+02. 总总总总总
+03. 总总总总
+04. 总总总总
+CONTENTS
+05. DevOps
+06. 总总总总总总
+.2.
+
+===== PAGE 3 =====
+
+1
+总总总总
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.3.
+
+===== PAGE 4 =====
+
+应应应应
+其其其其其其
+其其 Spring Cloud/AFA5 其
+赞赞赞赞 / 赞赞赞赞
+System A System B System C
+赞赞赞赞赞赞 赞赞赞赞赞赞 Gateway/ZUUL
+赞赞 赞赞
+赞赞赞赞赞赞赞 赞 REST 赞
+S1 S2 S3 S4 S5 S6 S7 S8 S9
+赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 AFABoot 赞赞 AFABoot 赞赞 Tomcat Tomcat Tomcat
+AFA5 技技技技 AFA5 技技技技 技技 Spring Cloud 技技技技
+赞赞 赞赞赞赞 赞赞赞赞 赞赞赞赞
+赞赞赞赞
+赞赞赞赞赞赞
+技技技技 技技技技技技 Eureka/Nacos/
+技 Apollo/ZooKeeper 技 ZooKeeper
+赞赞赞赞
+赞赞赞赞
+赞赞
+赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞
+其其其其 技技技技 技技技技 技技技技
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.4.
+
+===== PAGE 5 =====
+
+AFA5 应应应应应
+   
+双双双双 双双双双 双双双双 双双双双
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提 提提提提提提提提提提提提提提提提提提提提提提提提 提提提提提提提提提提提提提提提提提提提提提提提提提提 提提提提提提 SC 提提提提提提提提提提提提提提提
+API 提提
+ 
+双双双双 双双双双双双
+提提提提提提提提提提提提提 AFABoot 提提提提提提提提提提提提提提 提提提提提提提提提提提提提提提提提提提
+
+总总总 双双双双
+ 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+双双双双 /Devops
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+双双双
+提提提提提提提提提提提提提提提提提提提提提提提
+
+双双双双
+提提提 IDE 提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+提提提提提提提提提提提提提提 双双双双
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+总总 总总
+
+双双双双双
+
+双双双双
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提提提 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+双双双双
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.5.
+
+===== PAGE 6 =====
+
+2
+总总总总总
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.6.
+
+===== PAGE 7 =====
+
+服服服服
+应应应应应
+技技技技技技技技技技技技技技技技技技技技技技技技技技技技技技技
+AFA5 技技技技技技 API 技技技技技技技 AFA5 技技技技技技
+技技
+服服服服 服服服服
+技技 SpringCloud 技技技技技技技技技技技技技技技技技技技技技技技技
+技技技技技技技技技技技技技技技 WebServer 技技技技技技技
+技技技技技技技技技技技技技技技技技技技技技技技技技技技技技
+技技技技技技技技 IDE 技技技技技技技技技技技技技技技技技技技技
+技技技技技技技
+服服服服
+服服服服服
+技技技技技技技技技技技技技技技技技技技技技技技 prop 技
+微微微微微
+技技 TCC 技技技技技技技技技技技技技技技技技技技技技技技技
+yaml 技 json 技 xml 技技技技技技技技技技技技技技技
+技技技技
+服服服服服服
+技技技技技技技技技技技技技技技技技技技技技技技技技 crontab 技
+技技技技技技技技技技技
+服服服服服服服
+技技 RocketMQ 技技技技技技技技技技技技技技技技技技
+服服服服
+服服服服服
+技 Sidecar 技技技技技技技技技技技技技技技技技技技技技技技技技技
+技技技技技技技技技技技技技技技技技技技技技技技技技技技技技技技技技技
+技技技技技技技技技技技技
+技技技技
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.7.
+
+===== PAGE 8 =====
+
+应应应应
+• 赞赞 SpringCloud 赞赞赞
+• 赞赞赞 Ribbon 赞 Hystrix 赞 Eureka 赞赞赞赞赞
+• 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+服服
+• 赞赞赞赞赞赞赞赞赞 Web 赞赞赞赞赞 SpringCloud 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞赞赞赞
+SpringCloud AFA 总总总总
+服服 • 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+• 赞赞赞赞赞赞赞 ( 赞赞赞赞 ) 赞赞赞赞赞赞赞赞赞赞赞赞
+• 赞赞赞赞 kubernetes 赞赞赞 k8s 赞赞赞赞赞赞赞赞赞
+• 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+服服
+• 赞赞 AFABoot 赞赞赞赞赞赞 SpringCloud 赞 API 赞赞赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.8.
+
+===== PAGE 9 =====
+
+应应应应 - 应应
+服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服 AFA5 服服服服服服 API 服服服服服服服 AFA5 服服服服
+服服服服服服服服服服服服服服服服服服服服服服服服服服服 AFA5 服服 SC 服服服服服服服服服服服服服服服
+其其其其其其
+服服服服 服服服服
+其其 Spring Cloud/AFA5 其
+技技技技技技技技技技技技技技技技技技技技技技技技 技技技技技技技技技技 Agent 技技技技技技技技
+赞赞赞赞 / 赞赞赞赞 技技技技技技技 IDE 技技技技技技技技技技技技 技技技技技技技技 5000+ 技 Agent 技技技
+赞赞赞赞
+技技技技技技 赞赞赞赞赞赞
+赞赞赞赞 赞赞赞赞 赞赞赞赞
+赞赞赞赞
+服服服服服服服服服服服 服服服
+S4 S5 S5
+业业业业业
+赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 技技技技技技技技技技技技技技技技技 7*24 技技 技技技技技技技技 NIO 技技技技技技技技技技技
+技技技 技技技技技技技技技技技技技
+S1 S2 S3 技技技技技技技技技技技技技技技技技技技技技技技技
+业业业业业
+赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 技技技
+AFA5.0 技技技技
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.9.
+
+===== PAGE 10 =====
+
+应应应应 - 应应应应
+部部
+服服服服服 服服服服服
+其其其其其其 A 其其其其其其 B
+其其其其其其 A 其其其其其其 B
+其其其其 其其其其
+赞赞赞赞 / 赞赞赞赞 赞赞赞赞 / 赞赞赞赞 赞赞赞赞 Agent Agent
+（（（（ （（（（
+赞赞赞赞
+技技技技技技 赞赞赞赞赞赞
+赞赞赞赞
+技技技技技技 赞赞赞赞
+赞赞赞赞 赞赞赞赞 赞赞赞赞 赞赞赞赞 赞赞赞赞
+S4 S5 S5 S4 S5 S5
+业业业业业 业业业业业
+赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞
+S1 S2 S3 S1 S2 S3
+业业业业业 业业业业业
+赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞 赞赞赞赞赞赞
+AFA5 技技技技 AFA5 技技技技
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.10.
+
+===== PAGE 11 =====
+
+应应应应 -IDE
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.11.
+
+===== PAGE 12 =====
+
+AFA4J 应应应应
+其其其其其其其其其其其其其 其其其其其其
+• 技技技
+• 提提提提提提提提提提
+• WEB 技技技技技技
+• 提提提提提提提 >1.8
+• 技 JVM 技技技技技技
+其其其其其其其其其其
+赞赞 其其其
+• 提提提提提提提提
+赞赞赞赞 • 技技技技技技技
+• 提提提提提提提提提
+• 技技技技技技技技技技
+• 提提提提提提提提
+• 提提提提提提
+其其其其其其其其
+其其其其
+• 技技技技技技技技技技技
+• 提提提提提提提提提
+• 技技 Java 技技技技技技
+• 提提提提提提提提提提提提提
+• 技技技技技技技技技
+• 技技 SpringCloud 技 WebServer 技技技技技技技技技技技技
+服服
+• 技技技技技技技技技技技技技技技技技技技技
+Docker/VM 服服服服 服服 • 技技技技技技技技技技技技技技技
+服服 • 技技技技技技技技技技技技技技
+• 技技技技技技技技技技技技技技技技技技技技
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.12.
+
+===== PAGE 13 =====
+
+应应应应
+服服服服服服服
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+服服服服服服服
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+核核核核
+服服服服服服服服
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+基基
+服服服服服服
+ZooKeeper/
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞 IO 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+Apollo
+服服服服服服
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+核核核核
+服服服服服服服
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞 key-value 赞 yaml 赞 json 赞 properties 赞 xml 赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.13.
+
+===== PAGE 14 =====
+
+应应应应应应
+A 其其其其
+服服服服 1
+其其其其其其其其
+基基 Zab 基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+1
+基基
+服服服服 2
+cmc-follower
+AFA 赞赞赞赞
+服服服服 2
+2 Crontab 基基基基基基基基基基基基基基基基基基基 赞赞赞赞赞
+cmc-leader
+3 基基基基基基基基基基基基基基 API 基基基基基基基基 B 其其其其
+HTTP 赞赞
+服服服服 1
+赞赞赞赞赞
+cmc-follower
+4 基基 AFA 基基基基基 HTTP 基基基基基基基基基基 / 基基
+服服服服 2
+服服服服 2
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.14.
+
+===== PAGE 15 =====
+
+应应应应应 ATS
+ 双双双  AT 双双双双  TCC 双双双双  双双双双双双双双  双双双双双双
+服服服服 提提 RAFT 提提提提提提提提提提提提 提提提提提提提提提提提提提提提提提提 提提提提提提 TCC 提提提提 提提提 Dubbo 提 Spring 提提 RAFT 提提提提 Region
+提提提提提提提提 SDK 提提提 提提提提提提提提 提提提提提提提提提提 Cloud 提 Sofa-RPC 提提 RPC 提 Leader 提提提提提提提提提提提提
+提提提提提提提 提
+服服
+服服
+
+双双双双双双
+
+双双双 API
+提提提提提提提提提 JVM 提 OS 提提提
+提提提提提 JDBC 提提提提提提提提提提提提提提 ATS 提提提提
+
+双双双双
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+双双双双双双
+提提提提提提 Spring 提提提提提提提 Java 提提提提提提提提提
+
+双双双双
+提提提提提提提提提提提提提提提提提 基基
+提提 ATS Server 提提提提提提提提提提提提提提提提提提提提提提提
+提提
+
+IDE 双双双双
+
+双双双双双双
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+双双双双双双
+提提提提提提提提提提提提
+
+双双双双双双
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.15.
+
+===== PAGE 16 =====
+
+应应应应应 ATS
+技技技
+ATS-SDK 技技技技技技 / 技技 / 技技
+赞赞 -
+DB-RM 赞赞 -RM
+RM
+技技技
+ATS-SDK
+DB
+技技技技技技 / 技技 / 技技
+DB
+DB-RM DB-RM
+RM
+ATS
+SERVER
+DB DB
+技技技
+ATS-SDK
+DB-RM DB-RM
+赞赞赞赞赞赞 / 赞赞 / 赞赞
+DB DB
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.16.
+
+===== PAGE 17 =====
+
+应应应应应应应 AMQ
+服服 RocketMQ 服
+服服服服服服
+01
+赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+服服服服服
+NameServer 赞赞赞赞赞赞赞 Broker
+02
+赞赞赞赞赞赞赞赞赞赞赞赞赞 Broker 赞
+Producer 赞 Consumer 赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞
+服服服服服
+赞 Master 赞 Slave 赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+03
+赞赞赞赞赞赞赞
+At least Once 赞赞
+服服服服
+04
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞
+服服服服
+05
+赞赞赞赞赞赞赞赞
+Web 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.17.
+
+===== PAGE 18 =====
+
+应应应应应应应
+• 赞赞 OpenTracing 赞赞
+• 赞赞赞赞赞赞赞赞赞赞赞 AFA5 赞赞赞赞赞赞赞赞
+服服 • 赞赞赞赞 SpringCloud 赞赞
+AFATracer
+• 赞赞赞赞赞
+• 赞赞赞赞赞赞
+服服 • 赞赞赞赞赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.18.
+
+===== PAGE 19 =====
+
+应应应应
+基基基基基基基基基基基 Kafkaa 基 Flink
+S1 Filebeat 基基基基
+赞赞赞赞赞赞
+赞赞赞赞
+S2 Filebeat Kafkaa Flink ElasticSearch AFA 赞赞
+赞赞赞赞赞赞
+赞赞赞赞
+• 赞赞赞赞赞赞赞赞
+S3
+• 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+Tomcat Filebeat
+赞赞赞赞
+基基基基基基基 Filebeat + [Kafkaa + Flink] + ElasticSearch + AFA 服服
+赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.19.
+
+===== PAGE 20 =====
+
+3
+总总总总
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.20.
+
+===== PAGE 21 =====
+
+应应应应
+其其 API 其
+（（（（（（（（（ API （（（（（（（
+其其其其 其其其其
+（（（（（（（（（（（（（（ VM （（（ （（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+IaaS （（（（（（（
+其其其其
+其其其其其其其其其
+（（（（（（（（（（（（（（（（（（（（（（（（（
+（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+（
+其其其其
+其其其其其
+（（（（（（（（（（（（（（（（（（（（（（（
+（（（（（（（（（（（（（（（（（（（（（（（（（（
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.21.
+
+===== PAGE 22 =====
+
+应应应应
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.22.
+
+===== PAGE 23 =====
+
+应应应应 - 应应应应
+其其其其其
+赞赞赞赞
+其其其其 1 其其其其 2
+A 业业业业业 B 业业业业业 A 业业业业业 B 业业业业业
+k8s 服服 /vm k8s 服服 /vm k8s 服服 /vm k8s 服服 /vm
+服服 服服 服服 服服
+服服服服服服服 服服服服服服服
+赞赞 A_NS 赞赞 A_NS
+赞赞 B_NS 赞赞 B_NS
+ 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.23.
+
+===== PAGE 24 =====
+
+应应应应 - 应应应应
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.24.
+
+===== PAGE 25 =====
+
+应应应应 - 应应
+1 基基基基基
+服服服服
+2 基基基基基
+1 基基基基
+服服服服
+2 基 TPS 基基基基基基基基
+1 基基基基基
+服服服服
+2 基基基基基
+基基基基基基基基基
+服服服服
+基基基基基基 -> 基基基基
+TPS-> 基基基
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.25.
+
+===== PAGE 26 =====
+
+应应应应 - 应应
+ 赞赞赞赞赞赞赞赞赞赞赞
+ 赞赞赞赞赞赞赞赞赞赞赞赞
+ 赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+ AFAIDE 赞赞赞赞赞赞赞赞赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.26.
+
+===== PAGE 27 =====
+
+应应应应
+赞赞赞 - 赞赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+赞赞赞
+赞赞赞赞赞赞赞赞赞赞赞赞赞 , 赞
+赞赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.27.
+
+===== PAGE 28 =====
+
+4
+总总总总
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.28.
+
+===== PAGE 29 =====
+
+应应应应应应应应应
+基基基 AFA Boot
+AFAIDE
+ 赞赞赞赞赞赞赞赞赞赞  赞赞 SpringBoot 赞赞赞赞
+ 赞赞 SCA 赞赞赞赞赞赞  赞赞赞赞 java 赞赞赞赞赞赞赞赞
+ 赞赞赞赞赞赞赞赞赞赞赞赞赞  赞赞 AFABoot 赞赞赞赞赞赞赞赞赞赞赞赞赞
+ 赞赞赞赞赞赞  赞赞赞赞赞赞赞赞赞赞赞赞赞
+ 赞赞赞赞赞赞
+服服服服服服服服服服服服服服服服服服服服服服 AFA 服服服服服服服服服服服服服服服
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.29.
+
+===== PAGE 30 =====
+
+AFABoot 应应
+AFABoot 基基基 SpringBoot 基基基基基基基基基基基基基基基基基 SpringCloud 基基基基基基 SpringCloud 基基基基基 API 基基基 SpringBoot/SpringCloud 基基基
+基基基基基基基基 AFABoot 基 AFABoot 基基基基基基基基基基基基基基 Spring 基基基基基基基基
+ 技技技技技技技技技技技技技技技技技技技技 Starter 技  技技 AFABoot 技技技技技技技技 AFA5 技技技  技技 AFABoot 技技技技技技技技 AFA5 技技技  技技技技 SpringBoot 技技技技技技技技技技技技技
+技技技技技技技技技技技技技技技技技技技 技技技技技技技技技技技技技技技技技技技 技技技技技技技技技技技技技技技技技技技技 技技技技技
+ 技技技技技技技技技技技技技技技  技技技技技技技技技技技技技技技技  技技技技技技技技技技技技技技技技技技技技技技技技技  技技技技技技技技技技技技技技技技技技技技技技技技技
+ 技技技技技技技 API 技技技技技技技技技技技技技  技技 AFA5 技技技技技技技技  技技技技技技技技技技技技技技 IDE 技技技 Eclipse 技 Intellij idea
+ 技技 AFA5 技技技技技技技技  技技技技技技技技技技技技技技技技技技技技
+开开开开 开开开开 开开开开 开开开开
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.30.
+
+===== PAGE 31 =====
+
+AFABoot 应 SpringBoot 应应应
+AFA5 技技技技技技技
+AFA5 技技技技技技技
+AFA5 技技技技技技技
+AFA5 技技技技技技技
+AFA5 技技技技技技
++ =
+SpringBoot AFABoot
+技技技技技技技技技
+技技技技技技
+技技技技技技技
+技技技技技技
+技技技技技技技技
+技技技技技技
+......
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.31.
+
+===== PAGE 32 =====
+
+AFABoot Starter 应应
+Starter 名名 ArtifactId 名名名名
+AFA5 赞赞赞赞赞赞赞赞赞 afaboot-asf-spring-boot-starter 基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+AFA5 赞赞赞赞赞赞赞赞 afaboot-admin-spring-boot-starter 基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+AFA5 赞赞赞赞赞赞赞 afaboot-ats-spring-boot-starter 基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+AFA5 赞赞赞赞赞赞赞赞赞 afaboot-acf-spring-boot-starter 基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+AFA5 赞赞赞赞赞赞赞赞赞 afaboot-cmc-spring-boot-starter 基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+赞赞赞赞赞赞赞赞 afaboot-batch-spring-boot-starter 基基基基基基基基基基基基基基基基基基基基基基基基
+赞赞赞赞赞赞赞 afaboot-techcpt-spring-boot-starter 基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+赞赞赞赞赞赞赞赞 afaboot-db-spring-boot-starter 基基基基基基基基基基基基基基基基基基基基基基基基基基
+赞赞赞赞赞赞赞赞赞 afaboot-cache-spring-boot-starter 基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基基
+ftp 赞赞赞赞 afaboot-ftp-spring-boot-starter 基基 FTP 基基 SFTP 基基基基基基基基
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.32.
+
+===== PAGE 33 =====
+
+AFABoot 应应应
+AFABoot 赞赞赞赞 SprintBoot 赞赞赞赞赞赞赞赞 Spring Factory 赞赞赞
+AutoConfigguration 赞赞赞赞赞赞赞赞赞赞赞赞赞 Starter
+业业业业业业业业业业 业业 Jpa 业 业业 Dubbo 业
+AFA5 技技 Starter
+业业业 Security 业 Redis Sofa 业 Apollo
+技技技技 Starter 技技 Starter 技技 Starter 技技 Starter
+技技技技 Jar 技技 Jar 技技 Jar 技技 Jar
+AFABoot 业业 业业业业 / 业业业业 Spring 业业 业业业业业业
+AFABoot 服服
+SpringBoot
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.33.
+
+===== PAGE 34 =====
+
+AFABoot 应应应应 - 应应应应
+服服服服服
+1. Springboot 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服 REST 服 controller 服
+2. 服服服服服服服服服服服服服服服 skyworking 服服服服服服服服
+3. 服服服服服服服服服 application-afaboot.yaml 服服服服服服服 afaboot 服服服服服服服服服服服 afaboot 服服服服服服服服服服服服服服服服服服
+application.yaml 服服服服服
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.34.
+
+===== PAGE 35 =====
+
+AFABoot 应应应应 - 应应应应
+赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞 maven 赞 pom 赞赞赞赞赞赞赞赞
+示示 1 示 afaboot 示示示示示示示示示示示示
+<dependency>
+<groupId>cn.com.agree.afa.boot</groupId>
+<artifactId>afaboot-asf-spring-boot-starter</artifactId>
+</dependency>
+示示 2 示 afaboot 示示示示示示示示示示示
+<dependency>
+<groupId>cn.com.agree.afa.boot</groupId>
+<artifactId>afaboot-db-spring-boot-starter</artifactId>
+</dependency>
+示示 3 示 afaboot 示示示示示示示示示示
+<dependency>
+<groupId>cn.com.agree.afa.boot</groupId>
+<artifactId>afaboot-ats-spring-boot-starter</artifactId>
+</dependency>
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.35.
+
+===== PAGE 36 =====
+
+AFABoot 应应应应 - 应应应应
+@AsfController
+赞赞 ABUS 赞赞赞赞 public class ASFController {
+@ScenarioMapping("now")
+public String time(String name) {
+System.out.println("welcome:"+name);
+return new Date().toString();
+}
+}
+赞赞 REST 赞赞赞赞
+@RestController 名名 名名
+@EnableAsfRest
+public class MyApplication {
+@AsfController 服服服服服服服服服服服服服服服服服服服服服服服服服
+@RequestMapping("/hello/{name}")
+public String hello(@PathVariable("name") String name) { @ScenarioMap 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+System.out.println("received hello message:" + name);
+ping 服服
+return "hello:" + name;
+}
+@EnableAsfAb 服服 ASF 服服 ABUS 服服服服服服服
+}
+us
+@EnableAsfRe 开开 ASF 开开 Rest 开开开开开开开
+st
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.36.
+
+===== PAGE 37 =====
+
+AFABoot 应应应应 - 应应应应
+@AsfClient(name = "application",protocol = Protocol.ABUS)
+赞赞 ABUS 赞赞赞赞
+public interface ApplicationCaller {
+@ScenarioMapping("home")
+public String home();
+@ScenarioMapping(value = "stander",timeout = 1000)
+public String stander();
+赞赞 REST 赞赞赞赞
+public String hello( String name);
+}
+@EnableAsfRest(mvc = false,restTemplate = true,feign = true) 名名 名名
+public class MyApplication {
+@Autowired
+@AsfClient 服服服服服服服服服服服服服服
+private ApplicationCaller callerForSpring;
+@Autowired
+private RestTemplate template; @ScenarioMappin 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+g 服服
+@Bean
+@LoadBalanced @EnableAsfClients 服服服服服服服服服
+public RestTemplate restTemplate() {
+return new RestTemplate();
+@EnableAsfRest 服服服服服服服服服服服服服 ASF 服 SpringBoot
+}
+} 服服服服服服服服服服服
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.37.
+
+===== PAGE 38 =====
+
+AFABoot 应应应应 - 应应应应应
+名名 名名
+@GlobalTransactional 服服服服服服服服服服服服服服服服
+@TCC 服服 TCC 服服服服服服服服服服服 1 服服服服服 @TCC, 2 服服服 confirm 服服 , 3 服服
+服 cancel 服服服 4 服 try confirm cancel 服服服服服服服服服服服服服服
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.38.
+
+===== PAGE 39 =====
+
+AFABoot 应应应应 - 应应应应
+赞赞赞赞赞赞赞赞 springboot 赞 batch 赞赞赞 AFABoot 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.39.
+
+===== PAGE 40 =====
+
+AFABoot 应应应应 - 应应应应应
+示示示示示示示示示示示示示示示示示 ID 示示示示示示示示示示示示示示
+示示示示示示示示示示示示示示示示示示示示
+@AFAComponent(value="UID 示示示示 ", level = Level.PLATFORM,
+available = { Platform.AFABOOT,Platform.AFA5})
+public class DefaultUidGenerator implements UidGenerator,
+InitializingBean {
+示示示示示示示示示示示 @Autowired 示示
+@Autowired
+DefaultUidGenerator uidGenerator;
+uidGenerator.getUID();
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.40.
+
+===== PAGE 41 =====
+
+AFABoot 应应应应 - 应应应应应应
+afaboot 中中中中 AFA5 中中中中中中中中中中 afaboot 中中中 bean 中
+中中中中中中中中中中中 bean 中中中
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.41.
+
+===== PAGE 42 =====
+
+AFABoot 应应应应应应应
+虚虚虚虚
+虚虚虚虚虚
+赞赞赞赞赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞赞 CPU 赞赞赞赞赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞赞赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.42.
+
+===== PAGE 43 =====
+
+5
+DevOps
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.43.
+
+===== PAGE 44 =====
+
+Agree DevOps 应应应应
+双双 ( 其其其双
+其其其其 其其
+提提提提
+提提提提
+提提提提 C 提提提提
+提提提提 提提提提
+I
+提提提提提提
+提提提提
+提提提提 提提提提
+提提提提
+提提提提
+提提提提提 提提提提 提提提提
+提提提提提
+双双
+CD 提提提提
+提提提提
+提提提提提提提 提提提提
+提提 / 提提提提提提提
+提提提提
+提提提提
+其其 提提提提 提提提提 提提提提提 提提提提
+提提提提提提提提 提提提提
+提提提提 提提提提提
+提提提提 提提提提 提提提提 提提提提 提提提提
+CO
+提提提提 提提提提
+提提提提提提 提提提提提 提提提提
+提提提提 提提提提
+其其其 提提 提提提提 提提 提提 提提 提提提 提提 提提 提提 提提提提
+其其 提提提提 提提提提
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.44.
+
+===== PAGE 45 =====
+
+应应应应应
+DevOps 技技技技技
+API 赞赞
+赞赞 3A 赞赞赞赞赞赞 \keyloak
+云云云云
+AFAIDE 统统统统 Token
+AWEBIDE
+统统 Mysql
+DevOps 赞赞 统统API 技技技技技技
+...... 统统统统 Redis
+统统统统统统 API\统统统统
+PUSH PUll 云云云云
+统统统统
+统统统统 自自自自自自 服服服服
+统统统统统 统统统统
+云云云云
+Jenkins sonarQub&e
+DEV SIT UAT
+统统统统
+统统统统 统统统统
+Junit Maven
+统统统统 统统统统 统统统统
+统统统统
+GitLab
+API统统\统统统统 1 统统
+统统统统 云云云云云 2 PULL 云云 Prometheus
+云云云云 赞赞 云云云云
+jmeter DEV 赞赞 SIT 赞赞 UAT 赞赞 统统统统统
+统统统统统统 统统统统统统 统统统统统统
+Selenium
+Kafkaa
+服服服服 服服服服 服服服服
+Fortify .....
+.
+WEB统统统统 WEB统统统统 WEB统统统统 统统统统统
+AppScan
+AFA统统统统 AFA统统统统 AFA统统统统
+...... ES
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.45.
+
+===== PAGE 46 =====
+
+应应应应应应应应应
+总总总总 总总总总
+服服 服服 服服 服服服服服服服服服 服服 服服 / 服服服服
+服服 服服 服服服服 服服
+总总 总总总总 总总 总总 总总
+赞赞赞赞赞赞赞赞赞赞赞赞赞 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞 赞赞赞赞赞赞赞赞赞赞赞赞
+赞赞赞赞赞赞赞赞赞赞 赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞赞 赞赞赞赞赞赞
+赞
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.46.
+
+===== PAGE 47 =====
+
+应应应应应
+基基基基基基基基
+Copyright. 2024© 赞赞赞赞赞赞赞赞赞赞
+.47.
+
+===== PAGE 48 =====
+
+基基 · 基基 · 基基 · 基基

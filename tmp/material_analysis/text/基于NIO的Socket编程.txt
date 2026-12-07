@@ -1,0 +1,338 @@
+===== PAGE 1 =====
+
+1 阻阻阻阻阻阻阻阻
+2 阻阻阻阻阻阻阻阻阻
+3 阻阻 NIO 阻阻阻阻阻阻阻阻阻
+
+===== PAGE 2 =====
+
+前前前前前前前前前前前前前前前前前 API 前——前前前前前前前前前前前前前前前前前
+前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前
+前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前 NIO API 前前前前前前前
+前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前
+
+===== PAGE 3 =====
+
+一一一一一一
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在 CPU 在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+InterruptedException 在
+
+===== PAGE 4 =====
+
+1 一一一一一一一一
+一 1 一一一一一一一一一一一一一 在
+在在在在在 Thread.sleep(int n) 在在在在在在在 CPU 在在在 n 在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在 wait() 在在在在在在在在在在在在在在在在在在在在在在在在在 notify() 在
+notifyAll() 在在在在在在在在在在在
+
+===== PAGE 5 =====
+
+在 2 在在在在 Socket 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在 I/O 在
+在 3 在在在在在在在在在在在在在 ServerSocket 在 accept() 在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在 accept() 在在在在在
+
+===== PAGE 6 =====
+
+2 一一一一一一一一一一一一一一一一一一一
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+
+===== PAGE 7 =====
+
+
+
+===== PAGE 8 =====
+
+服服服服服服服服服服服服服服 I/O 服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+服 1 服 Java 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服 Java 服服服服
+服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+服 2 服服服服服服服服服服服服服服服服 I/O 服服服服 Java 服服服服服服服服服服 CPU 服服服服服服服服服服服服服
+服服服服 CPU 服服服 CPU 服服服服服服服服服服服服服服
+服服服服服服服服服服服服服服服服服
+
+===== PAGE 9 =====
+
+二二二二二
+服服服服服服服服服服服
+服服服服服服服服服服服服服服服服服
+服服服服服服服服服
+(a) 服服服服服服服服服服 ;
+(b) 服服服服服 ; // 服服
+(c) 服服服服服服服服服服服服服服 ;
+服服服服服服服服服
+(a) 服服服服服服服服服服服服 ;
+(b) 服服服服服 ; // 服服
+(c) 服服服服服服服服服服 ;
+(d) 服服服服服 ; // 服服
+(e) 服服服服服 ;
+
+===== PAGE 10 =====
+
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在
+
+===== PAGE 11 =====
+
+服服服服服服服服服服 ; // 服服服服服
+服服服服服服服服服服服服 ; // 服服服服
+while( 服服服服服服服服服服服服服服服服服服服服服 ) { // 服服
+if( 服服服 ) {
+服服服服服服服服服服服服服服 ;
+} else if( 服服服 ) {
+服服服服服服服服服服 ;
+} else if( 服服服 ) {
+服服服服服 ;
+}
+}
+
+===== PAGE 12 =====
+
+在在在在在在在在在在在在在在在在在在在在在在“在在在”在“在在在”在“在在在”在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+
+===== PAGE 13 =====
+
+while( 在在在在在在在在在在在在在在在在在在在在在在在在在在在在 ) { // 在在
+if( 在在在在在 ) {
+在在在在在在在 ; // 在在在
+} else if( 在在 Socket 在在在在在在在在在在 ) {
+在在在在在在在在 ; // 在在在
+} else if( 在在 Socket 在在在在在在在在在 ) {
+在在在在在在在 ; // 在在在
+}
+}
+
+===== PAGE 14 =====
+
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在
+
+===== PAGE 15 =====
+
+2 一一一一一一在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+
+===== PAGE 16 =====
+
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 I/O 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 IRC 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+
+===== PAGE 17 =====
+
+服服服服服服 IO 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+服服服服 IO 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服 10000 服服服服服服服服服服服
+服 1000 服服服服服服服服服服服服服服服服服服服服服服服 10000 服服服服服服服服服服服服服服服服服服服服
+服服服服服服服服服服服服服服服服服
+
+===== PAGE 18 =====
+
+在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在 IO 在在在在在在在在在在在在在在在在在在在在 IO 在在在在在在在在在在在
+在在在在在在在在在在在在在 IO 在在在在在在在在在在在在传传 IO 传传传传传传传传传传传传传传传传传传
+传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传传在在在在
+在在在在在在在在在在 IO 在在在在在在在在在在在在在在在
+
+===== PAGE 19 =====
+
+服服服服服服服 IO 服服服服服服服服服服服服服服服服服服服服服服 IO 服服服服服服服服服服服 IO 服服服服服
+服服服服服服服服服服服服服服服服服服 10000 服服服服服服 IO 服服服 10000 服服服服服服服服 1000 服
+服服服服 2000 服服服服服服服服服服服服 IO 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+服服服服服服服 " 服服 " 服服服服服 " 服服 " 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服 IO 服服服服服服服服服服服服服服服服服服服服
+
+===== PAGE 20 =====
+
+1 、 java.nio 、、、、、、、、、、、、、、、、、、、
+(1) ServerSocketChannel 服 ServerSocket 服服服服服服服服服服服服服服服服服服
+(2) SocketChannel 服 Socket 服服服服服服服服服服服服服服服服服服
+(3) Selector 服服 ServerSocketChannel 服服服服服服服服服服服服 SocketChannel 服服服
+服服服服服服服服服服服服服服
+(4) SelectionKey 服服服 ServerSocketChannel 服服 SocketChannel 服 Selector
+服服服服服服服服服服服 SelectionKey 服服服服 Selector 服服服 selected-keys 服服服服服服服服
+服服 SelectionKey 服服服服服服服服服服服
+
+===== PAGE 21 =====
+
+2 、 SocketChannel 、、、、、、、、、、、
+(1) SelectionKey.OP_CONNECT 服服服服服服服服服服服服服服服服服服服服服服服服服服
+(2) SelectionKey.OP_READ 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+(3) SelectionKey.OP_WRITE 服服服服服服服服服服服服服服服服服服服服服服
+
+===== PAGE 22 =====
+
+3 、 SocketChannel 、、、、、、、、、、、、、、
+(1) read(ByteBuffer buffer) 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 ByteBuffer 阻阻
+(2) write(ByteBuffer buffer) 阻阻阻阻阻阻阻 ByteBuffer 阻阻阻阻阻阻阻阻阻
+ByteBuffer 阻阻阻阻阻阻阻阻 SocketChannel 阻 read() 阻 write() 阻阻阻
+阻阻阻 ByteBuffer 阻 ByteBuffer 阻阻阻阻 Buffer 阻阻 ByteBuffer 阻阻阻
+阻阻阻阻阻
+
+===== PAGE 23 =====
+
+4 、 Selector 、、、、、、、 select() 、、、、、、、、、、、
+(1) int select() 服服服服服服服服 Channel 服服服服服服服服服服服服 IO 服服服服服服服服服服服服服服服
+SelectionKey 服服服服服服 SelectionKey 服服服服服服服服服服服 Channel 服服服服
+(2) int select(long timeout) 服服服服服服服服服服 select() 服服服
+(3) int selectNow() 阻服服服服服服服服服 select() 服服服服服服服服服服 select() 服服服服服服服服服
+服服服服服服
+(4) Selector wakeup() 阻服服服服服服服服 select() 服服服服服服服
+
+===== PAGE 24 =====
+
+5 、、、、、、、、 SelectableChannel 、 register() 服服服服服服服服服 Selector 服服服服
+Selector 服服服 SelectableChannel 服服服服服服服 IO 服服服服服服服服服服 Selector 服服服
+select() 服服服服服服服服服服服服服服服 selectedKeys() 服服服服服服服服服 SelectKey 服服——服服服
+服服服服服服服服服服服服服 IO 服服服 SelectableChannel 服服
+SelectableChannel 服服服服服服服服服服服服服服服服服 channel 服服
+服服服服服服服服服服服服服服服服服服服服服服服服服服 IO 服服服
+SelectableChannel 服服服服服服服服服服服服服服服服 Channel 服服服
+服服服
+SelectableChannel configureBlocking(boolean block) 服服服服服服服服
+服服服服
+boolean isBlocking() 服服服服 Channel 服服服服服服服服
+
+===== PAGE 25 =====
+
+阻阻阻 SelectableChannel 阻阻阻阻阻阻阻阻阻阻阻阻 ServerSocketChannel 阻阻阻阻
+ServerSocket 阻阻阻阻阻阻 OP_ACCEPT 阻阻阻
+SelectableChannel 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+int validOps() 阻阻阻阻阻 bit mask 阻阻阻阻阻 channel 阻阻阻阻 IO 阻阻阻
+阻 SelectionKey 阻阻阻阻阻阻阻阻阻阻 4 阻 IO 阻阻阻 OP_READ 阻 1 阻阻 OP_WRITE 阻 4 阻阻
+OP_CONNECT 阻 8 阻阻 OP_ACCEP 阻 16 阻阻阻阻阻阻阻 2 阻阻 3 阻阻 4 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻 2 阻阻 3 阻阻 4 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 validOps() 阻阻阻阻阻阻阻阻阻
+SelectableChannel 阻阻阻阻阻阻阻阻阻阻 5 阻阻阻阻阻阻阻阻阻阻 1 阻阻阻阻 4 阻阻
+Software Engineering
+
+===== PAGE 26 =====
+
+在在在在在 SelectableChannel 在在在在在在在在在在在在在在在在在在在在
+boolean isRegistered() 在在在在 Channel 在在在在在在在在在在在 Selector 在在
+SelectionKey keyFor(Selector sel) 在在在在 Channel 在 sel Selector
+在在在在在在在在在在在在在在在在在在在在在 null 在
+
+===== PAGE 27 =====
+
+Java NIO 服服服服服 SocketChannel 服 ServerSocketChannel 服服服服服服服服服
+服服服服服服服服服服服服 SocketChannel 服 ServerSocketChannel 服服服服服服服服服服服
+服服服服服服 selectable 服服服服服服服服服服服服服服服服服服服服 Java NIO 服
+服服服服服服服服服服服服服服服服服服服服服服服 Thread 服服服服服服 Socket 服服服服服服服 NIO 服
+服服服服服服服服 Socket 服服服服服服服服服服服服服服服 Socket 服服服
+
+===== PAGE 28 =====
+
+1 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 Selector 阻
+Selector selector = Selector.open();
+2 阻阻阻阻阻 ServerSocketChannel
+阻阻阻阻阻阻阻阻阻阻阻阻阻 ServerSocketChannel 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+ServerSocketChannel 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 ServerSocketChannel 阻阻阻阻阻阻
+
+===== PAGE 29 =====
+
+ServerSocketChannel ssc = ServerSocketChannel.open();
+ssc.configureBlocking( false );
+ServerSocket ss = ssc.socket();
+InetSocketAddress address = new InetSocketAddress( ports[i] );
+ss.bind( address );
+服服服服服服服服服 ServerSocketChannel 服服服服服服服服服服服服服服服服服服服服
+ServerSocketChannel 服服服 服服服服 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服 I/O
+服服服服服服
+
+===== PAGE 30 =====
+
+3 阻阻阻阻阻阻阻阻阻阻 ServerSocketChannels 阻阻阻 Selector 阻阻阻阻阻阻阻阻
+ServerSocketChannel.register() 阻阻阻阻阻阻阻阻
+SelectionKey key = ssc.register( selector, SelectionKey.OP_ACCEPT );
+register() 阻阻阻阻阻阻阻阻阻阻 Selector 阻阻阻阻阻阻阻 OP_ACCEPT 阻阻阻阻阻阻阻阻阻阻阻阻 accept
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 ServerSocketChannel 阻阻阻阻阻阻阻阻阻阻阻阻 register()
+阻阻阻阻阻阻阻阻 SelectionKey 阻阻阻阻阻阻阻阻 Selector 阻阻阻阻阻阻阻阻阻阻 Selector 阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻阻 SelectionKey 阻阻阻阻阻 SelectionKey 阻阻阻阻阻阻阻阻阻阻阻阻阻
+
+===== PAGE 31 =====
+
+4 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 I/O 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 Selectors 阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻
+while(true) {
+int num = selector.select();
+Set selectedKeys = selector.selectedKeys();
+Iterator it = selectedKeys.iterator();
+while (it.hasNext()) {
+SelectionKey key = (SelectionKey)it.next();
+// ... deal with I/O event ...
+it.remove();
+}
+}
+
+===== PAGE 32 =====
+
+在在在在在在在 Selector 在 select() 在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在 select() 在在在在在在在在在在在在在在在在在在在在在在在 Selector
+在 selectedKeys() 在在在在在在在在在在在在 SelectionKey 在在在在在 在在 在
+在在在在在在 SelectionKeys 在在在在在在在 SelectionKey 在在在在在在在在在在在
+SelectionKey 在在在在在在在在在在在 I/O 在在在在在在在在在在在在在 I/O 在在在
+
+===== PAGE 33 =====
+
+5 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 ServerSocketChannel 阻阻阻阻阻阻阻阻“阻阻”阻阻阻阻阻阻阻阻阻阻阻阻
+阻 SelectionKey 阻阻 isAcceptable() 阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+if (key. isAcceptable()) {
+// Accept the new connection
+// ...
+}
+
+===== PAGE 34 =====
+
+6 阻阻阻阻阻阻阻 : 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 accept()
+阻阻阻阻阻阻
+ServerSocketChannel ssc = (ServerSocketChannel)key.channel();
+SocketChannel sc = ssc.accept();
+阻阻阻阻阻阻阻阻阻 SocketChannel 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻 SocketChannel 阻阻阻 Selector 阻阻阻阻阻阻阻
+sc.configureBlocking( false );
+SelectionKey newKey = sc.register( selector, SelectionKey.OP_READ );
+阻阻阻阻阻阻 register() 阻 OP_READ 阻阻阻阻 SocketChannel 阻阻阻阻 阻阻 阻阻阻 阻阻 阻阻阻阻
+
+===== PAGE 35 =====
+
+7 阻阻阻阻 I/O 阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 I/O 阻阻阻阻阻阻阻阻阻阻阻阻阻阻 Selector.select() 阻阻阻阻阻阻阻阻
+阻阻 I/O 阻阻阻阻阻阻阻 SelectionKey 阻阻阻阻阻 OP_READ 阻阻阻阻阻阻阻阻
+} else if (key. isReadable()) {
+// Read the data
+SocketChannel sc = (SocketChannel)key.channel();
+// ...
+}
+阻阻阻阻阻阻阻阻阻阻阻阻 I/O 阻阻阻阻阻阻阻阻阻阻
+
+===== PAGE 36 =====
+
+8 阻阻阻阻阻阻阻 SelectionKey
+阻阻阻 SelectionKey 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 SelectionKey 阻阻阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻 remove() 阻阻阻阻阻阻阻阻阻 SelectionKey 阻
+it.remove();
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 ( 阻阻阻阻阻阻阻 I/O 阻阻 ) 阻阻
+
+===== PAGE 37 =====
+
+9 阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻 Selector 阻 select() 阻阻阻阻阻阻阻阻 SelectionKey 阻阻阻阻阻阻阻阻
+I/O 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 SelectionKey 阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 I/O 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻 Selector
+阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻
+阻阻阻阻 I/O 阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻阻

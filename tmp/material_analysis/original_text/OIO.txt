@@ -1,0 +1,555 @@
+=== 1 ===
+
+
+=== 2 ===
+在计算机中，“流”的概念是1984年由C语言第一次引入的。 “流”可以看作是一个流动的数据缓冲区，数据从数据源流向数据目的地。
+
+=== 3 ===
+I/O是程序设计中的重要问题，大部分的应用程序都需要I/O操作，比如从键盘获得用户输入、在屏幕输出运行结果、对磁盘文件进行读写等等。应用程序只有通过I/O操作才能实现与用户的交互及数据的处理及存储. 
+在Java语言中，将不同类型的I/O抽象为流。所谓“流（stream）”，可以看作是数据在文件或程序之间的传递
+
+=== 4 ===
+一般来说，流有两种基本形式：输入流和输出流，根据程序是作为数据流的目的端还是源端来划分。程序首先要打开一个流，才能与数据文件进行通信。 
+通过输入流，程序可以从数据文件读取数据，但不可向输入流中写入数据；反之，通过输出流，程序可以向数据文件中写入数据。程序与其他设备间的I/O也可以使用流，这时可将设备看作是一个数据文件。
+
+=== 5 ===
+
+
+=== 6 ===
+在Java开发环境中，主要是由包java.io中提供的一系列的类和接口来实现输入/输出处理。而标准输入/输出处理则是由包java.lang中提供的类来处理的，这些类又都是从包java.io中的类继承而来的。
+I/O类提供了低层次和高层次的界面。每一种介质都有一对与之相关联的输入输出类，它们提供低层次的面向数据序列（字符、字节）的界面。与介质相关的各个类都分别是输入输出抽象流类的子类，它们通常具有与介质相关的构造器及方法。
+I/O抽象类为所有与介质相关的具体输入输出类提供了一个统一的界面。反过来各个具体的与介质相关的输入输出类也扩展了抽象类，通过它们可以实现在具体介质上的输入输出操作
+
+=== 7 ===
+构造一个与介质相关的I/O对象，以提供一种低层次的方法将数据输入或输出到相应的介质；
+将与介质相关的对象强制类型转换为它的父类（即抽象I/O类），并利用该对象构造一个流对象。这样便建立起了流类对象与介质相关对象的关联；
+这时就可利用流对象的I/O方法进行相应介质上的数据读写。
+
+=== 8 ===
+从流中传输的数据单位分为两类：
+字节流
+	从InputStream和OutputStream派生出来的一系列类，以字节(byte)为基本处理单位。
+字符流
+	从Reader和Writer派生出的一系列类，以16位的Unicode码表示的字符为基本处理单位。
+
+=== 9 ===
+
+
+=== 10 ===
+InputStream类定义了一套所有字节输入流所需的方法 
+方法
+描述
+read()
+将数据读入流中
+skip()
+跳过流中的若干字节
+available()
+返回当前流中的可用字节
+mark()
+在流中标记一个位置
+reset()
+返回到流中的标记位置
+markSupported()
+返回一个boolean值，描述流是否支持标记和复位
+close()
+关闭流
+
+=== 11 ===
+OutputStream类定义了一套所有字节输出流所需的方法。 
+方法
+描述
+write()
+写数据到流
+flush()
+强制将被缓冲的内容写到输出
+close()
+关闭流
+
+=== 12 ===
+
+
+=== 13 ===
+Reader类的相关方法：
+void close()
+void mark(int readAheadLimit)
+boolean markSupported()
+int read() 
+int read(char[] cbuf) 
+int read(char[] cbuf, int off, int len) 
+boolean ready() 
+void reset() 
+long skip(long n) 
+
+Writer类的相关方法：
+void close() 
+void flush() 
+void write(char[] cbuf) 
+void write(char[] cbuf, int off, int len) 
+void write(int c) 
+void write(String str) 
+void write(String str, int off, int len)
+
+=== 14 ===
+I/O类型
+流
+作用
+内存
+CharArrayReader
+CharArrayWriter
+ByteArrayInputStream
+ByteArrayOutputStream
+用来从内存读取数据或向内存写入数据
+
+StringReader
+StringWriter
+StringBufferInputStream
+从内存里的某个String或StringBuffer读
+字符或字节
+管道
+PipedReader
+PipedWriter
+PipedInputStream
+PipedOutputStream
+实现一个输入、输出管道。管道可用于
+一个线程的输出连接到另一个线程的输入
+
+=== 15 ===
+文件
+FileReader
+FileWriter
+FileInputStream
+FileOutputStream
+用于对本机文件系统上的一个
+件行读写
+联结
+N/A
+SequenceInputStream
+将多个输入流联结成为一个输
+入流
+对象串行化
+N/A
+ObjectInputStream
+ObjectOutputStream
+将对象串行化
+数据转换
+N/A 
+DataInputStream
+DataOutputStream
+以一种与机器无关的格式读写
+原始数据类型
+
+=== 16 ===
+计数
+LineNumberReader
+LineNumberInputStream
+在读取时记录行数
+预览
+PushbackReader
+PushbackInputStream
+带有“回推(pushback)”缓冲区的输入流
+打印
+PrintWriter
+PrintStream
+包含便捷的打印方法的流。
+
+=== 17 ===
+缓冲
+BufferedReader
+BufferedWriter
+BufferedInputStream
+BufferedOutputStream
+缓冲流，用于在读写时进行数据缓冲
+过滤
+FilterReader
+FilterWriter
+FilterInputStream
+FilterOutputStream
+过滤流的抽象类接口。数据读写时对
+数据进行过滤
+在字节和
+字符之间
+转换
+InputStreamReader
+OutputStreamWriter
+字节流和字符类间的转换桥梁
+
+=== 18 ===
+要对本机文件系统上的文件进行读写，需要使用文件流。Java的文件流类包括字符流的FileReader、FileWriter和字节流的FileInputStream、FileOutputStream。
+
+=== 19 ===
+而要进行文件流操作，首先必须清楚java中关于文件的基本操作，下面我们进行详细介绍。
+
+=== 20 ===
+File类并不用来进行文件的读/写操作，它用来描述文件对象的属性，既可以表示文件，也可以表示目录。使用它提供的方法，我们可以得到所指对象的描述信息，包括名称、存在否、读/写权限、路径等等。
+
+=== 21 ===
+需要注意的是，当我们在Windows环境使用路径时，其分隔符不能是单一的“\”符号，因为与C/C++相同，符号“\”已经被转意了。例如：
+c:\jbuilder3\java\bin
+路径是非法的，系统不会识别，正确的应该为
+c:\\jbilder3\\java\\bin
+   或者直接使用反斜杠/来作为路径分隔符。如c:/jbilder3/java/bin
+
+=== 22 ===
+类File提供了一种与机器无关的方式来描述一个文件对象的属性。
+文件的生成
+public File(String path)；
+public File(String path,String name)；
+		public File(File dir,String name)；
+
+=== 23 ===
+文件名的处理
+String getName( ); //得到一个文件的名称（不包括路径）
+String getPath( ); //得到一个文件的路径名
+String getAbsolutePath( ); //得到一个文件的绝对路径名
+String getParent( ); //得到一个文件的上一级目录名
+String renameTo(File newName); /*将当前文件名更名为给定文件的完整路径*/
+
+=== 24 ===
+文件属性判断
+boolean exists( ); /*判断当前File对象所指示的文件是否存在*/
+boolean canWrite( ); //判断当前文件是否可写
+boolean canRead( ); //判断当前文件是否可读
+boolean isFile( ); /*判断当前文件是否是文件（不是目录）*/
+boolean isDirectory( ); /*判断当前文件是否是目录*/
+
+=== 25 ===
+普通文件信息和工具
+long lastModified( ); /*得到文件最近一次修改的时间*/
+long length( ); //得到文件的长度，以字节为单
+boolean delete( ); //删除当前文件
+
+目录操作
+boolean mkdir( ); /*根据当前对象生成一个由该对象指定的路径*/
+String list( ); //列出当前目录下的文件
+
+=== 26 ===
+方法及变量名
+
+
+功能描述
+
+
+public File(File dir,String name)
+
+
+由指定的目录、名字创建该对象
+
+
+public File(String path,String name)
+
+
+由指定的路径、名字创建该对象
+
+
+public File(String path)
+
+
+由指定路径创建该对象
+
+
+public staticfinal String pathSeparator
+
+
+返回系统的路径分隔符
+
+
+public boolean canRead()
+
+
+如果文件可读为真
+
+
+public boolean canWrite()
+
+
+如果文件可写为真
+
+
+public boolean delete()
+
+
+删除文件
+
+
+public boolean equals(Object obj)
+
+
+文件比较，如是同一个文件则为真
+
+
+public boolean exists()
+
+
+指定的文件存在返回真
+
+=== 27 ===
+public String getAbsolutePath()
+
+
+得到文件的绝对路径
+
+
+public String getName()
+
+
+得到文件名
+
+
+public String getParent()
+
+
+得到父目录的名字
+
+
+public String getPath()
+
+
+返回路径
+
+
+public int hashCode()
+
+
+返回一个哈希码
+
+
+public nativeboolean isAbsolute()
+
+
+如果是绝对路径返回真
+
+
+public boolean isDirectory()
+
+
+如果是目录则返回真
+
+
+public boolean isFile()
+
+
+如果是文件则返回真
+
+
+public long lastModified()
+
+
+返回最近一次修改时间
+
+
+public long length()
+
+
+返回文件长度
+
+=== 28 ===
+public String[] list(FilenameFilter filter)
+
+
+返回指定格式的目录中的文件名
+
+
+public String[] list()
+
+
+返回当前目录中的所有文件名
+
+
+public boolean mkdir()
+
+
+创建目录，成功返回真
+
+
+public boolean mkdirs()
+
+
+创建路径中所有目录，成功则返回真
+
+
+public static final char pathSeparatorChar
+
+
+返回路径分隔符
+
+
+public boolean renameTo(Filedest)
+
+
+文件更名，成功返回真
+
+
+public static final char separatorChar
+
+
+返回文件分隔符
+
+
+public String toString()
+
+
+返回对象的字符串表示
+
+=== 29 ===
+list方法用于列出一个目录中所有的文件或与某个模式相匹配的文件。
+列出目录中与某种模式相匹配的文件：
+   public String[] list(FilenameFilter filter);
+   在接口 FilenameFilter中定义的方法只有：
+	boolean accept(File dir,String name);
+
+=== 30 ===
+该类的结构如图7.1所示，我们主要用其中的FileOutputStream和FileInputStream类，它们的父类为InputStream和OutputStream。主要的方法有：
+ ●  InputStream
+int read()
+int read(byte buf[])
+int read(byte buf[],int offset, int length)
+close()
+
+=== 31 ===
+●  OutputStream
+int write(int c)
+int write(byte buf[])
+int write(byte buf[],int offset,int length)
+close()
+
+=== 32 ===
+如果要读取与机器无关的基本数据类型的数据，如整型或浮点型的二进制数，就要用到二进制数据文件流DataInputStream、DataOutputStream。实际使用中，类DataInputStream和DataOutputStream必须和一个输入类(InputStream)或输出类(OutputStream)联接起来，不能直接用文件名或文件对象(File)对其直接初始化
+
+=== 33 ===
+对于InputStream/OutputStream、Reader/Writer类来说，它们都是顺序访问流，只能进行顺序读写。而所谓随机读写，是指读写完上一个字节后，不只能读写其后继的字节，还可以读写文件中任意的字节，就好象文件中有一个随意移动的指针一样。	
+Java语言提供了类RandomAccessFile来进行随机文件的读取。在生成一个RandomAccessFile对象时，不仅要说明文件对象或文件名，同时还需指明访问模式，即“只读方式”(r)或“读写方式”(rw)，这类似于C/C++中的fopen() 函数。
+
+=== 34 ===
+RandomAccessFile类的构造函数使用了两个参数，第一个参数表示要操作的文件，可以使用字符串类型的文件名也可以使用一个文件对象；第二个字符串类型的参数mode表示了对文件的操作方式：mode为 ”r” 时表示可以从文件读取；mode 为 ”rw” 时表示既可以从文件读取也可以向文件写入 
+RandomAccessFile类通过实现DataInput和DataOutPut的方法来实现文件数据的读写，这些方法允许使用二进制编码形式将基本的Java类型写入或读出文件。在RandomAccessFile类中还提供了一些操作文件指针的方法，如通过seek方法可以将文件指针移动到其参数所制定的位置。
+
+=== 35 ===
+RandomAccessFile类的功能类似于DataOutputStream类和DataInputStream类的功能合并，即实现了在一个流中进行读、写两种功能。其常用的方法如表7.2所示。
+
+=== 36 ===
+方法名
+
+
+功能描述
+
+
+long getFilePointer()
+
+
+返回当前文件指针
+
+
+long length()
+
+
+返回文件长度
+
+
+boolean readBoolean()
+
+
+读入一个布尔值
+
+
+int readInt()
+
+
+读入一个整数
+
+
+string readLine()
+
+
+读入一行字符串
+
+
+void seek(long pos)
+
+
+文件指针移到指定位置
+
+
+int skipBytes(int n)
+
+
+文件指针向前移n个字节
+
+void write(byte b[])
+
+
+把数组内容写入文件
+
+
+void writeBoolean(boolean v)
+
+
+写入一个布尔值
+
+void writeInt(int v)
+
+
+写入一个整数
+
+=== 37 ===
+内存IO流总结起来有以下两类：
+(1) 对应字节内存读/写的有ByteArrayInputStream、ByteArrayOutputStream及StringBufferInputStream。它们可以从字节数组中读取数据或向字节数组中写入数据。
+ (2) 对应字符内存读/写的有CharArrayReader、CharArrayWriter、StringReader及StringWriter。它们可以从字符数组中读取数据或向字符数组中写入数据。
+
+=== 38 ===
+管道流(PipedStream)可用来把一个程序、线程或代码段的输出直接连接到另一个程序、线程或代码段的输入。Java中管道的类有PipedReader、PipedWriter、PipedInputStream及PipedOutputStream。
+
+=== 39 ===
+使用过程中，管道输入流作为一个通信管道的接收端，进行数据的读取，管道输出流则作为发送端，进行数据的传送。
+管道流必须是输入输出并用，也就是说在使用管道前，两者必须进行连接。
+
+=== 40 ===
+在某些情况下，对于由程序写入或读取的数据，需要在写入或读取之前对其进行处理或者过滤 
+总的来说，过滤器的作用是对相关输入输出流中的数据进行处理，而对于程序而言，这些过滤器是透明的。
+
+=== 41 ===
+过滤流在读/写数据的同时可以对数据进行处理。Java提供了多个具有过滤功能的输入/输出类，字节类过滤流的父类均为FilterInputStream、FilterOutputStream。
+
+=== 42 ===
+类型
+类
+作用
+字节
+FilterInputStream
+FilterOutputStream
+字节类型的过滤器类的抽象父类
+
+BufferedInputStream
+BufferedOutputStream
+缓冲过滤器流，用于提高输入输出效率
+
+PushBackInputStream
+允许将已读取的数据“压回”到流中
+
+GZIPInputStream
+GZIPOutputStream
+ZipInputStream
+ZipOutputStream
+对数据进行zip格式或gzip格式的压缩
+字符
+FilterReader
+FilterWriter
+字符类型过滤器类的抽象父类
+
+BufferedReader
+BufferedWriter
+缓冲过滤器流，用于提高输入输出效率
+
+PushBackReader
+允许将已读取的数据“压回”到流中
+
+LineNumberReader
+用计数器统计从输入中读取的数据行数
+
+=== 43 ===
+所谓对象串行化是指读写对象的过程，其关键之处在于以串行的流的形式来表示结构化的对象。为了实现完整对象的输入输出，java.io包中提供了两个类：ObjectOutputStream和ObjectInputStream。这两个流类与其他的字节流类的功能类似，其特殊之处在于通过它们可以读写对象。对象的串行化通常在下面两个方式下使用：
+远程方法调用（RMI）——在远程方法调用时，需要在客户机与服务器之间传递各种对象。
+对象持久性保存——允许对象在创建它们的程序的生命周期结束后仍然存在保存，供以后的程序调用。
+
+=== 44 ===
+并非所有对象都是可串行化的，如果要对某对象进行串行化，该对象的类必须实现Serializable接口 
+Serializable接口是一个空接口，也就是说，它不包含任何方法的声明，该接口的作用只是表明这个类的对象可以被串行化

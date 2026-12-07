@@ -1,0 +1,719 @@
+===== PAGE 1 =====
+
+1 TCP 协协 Socket 协协
+2 UDP 协协 Socket 协协
+
+===== PAGE 2 =====
+
+Socket 编编
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+Socke 编编编编编编编编编编
+提提提提提提提提提提提提
+服服服服提提提提提提提提提提提提提提提
+服服服服提提提提提提提提提提提提提提
+服服服服 :
+TCP (Transmission Control Protocol, 服服服服服服 ) 服“服服服服 ”提提提提提提提提提提提提提提
+提 Transport layer 提提提提提 提提提提提提提
+提提提提提提提提提提提提提提提提提提提提服服服服服提提提提提提提服服服服提提提提提提提提服服服服提提提提提提提提提提提提提提提提提提提提提提提提提提
+UDP(User Datagram Protocol , 服服服服服服服 ) 服“服服服服服”提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提
+提提提提提提提提提提提提提提提提提服服服服提提提提提提提提提提提提提提提提提提
+IP 提 Internet Protocol 提提提提提服服服服服服提提提提提提提提提提提提提提提提提 Internet 提提提提提提提提提提提提提提提提提提提提提
+提提 提提提提提提提提
+
+===== PAGE 3 =====
+
+OSI 七七七七七七
+
+===== PAGE 4 =====
+
+七七七七七七七
+
+===== PAGE 5 =====
+
+InetAddress
+InetAddress 代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+InetAddress ia=InetAddress.getLocalHost(); // 服服服服 IP 服服服服
+System.out.println(ia.getHostName()); // 服服服服服
+System.out.println(ia.getHostAddress()); // 服服服服服服
+InetAddress ia2=InetAddress.getByName("T1"); // 服服服服服服服服服
+System.out.println(ia2.getHostAddress());
+InetAddress ia3=InetAddress.getByAddress(new byte[]{(byte)192,(byte)168,0,86}); // 服服服服 IP 服服服服
+System.out.println(ia3.getHostName());
+InetAddress ia4=InetAddress.getByName("www.163.com"); // 服服服服服 DNS 服服 Ip
+System.out.println("163 IP:"+ia4.getHostAddress());
+
+===== PAGE 6 =====
+
+编编编编编编编编
+编编编编编编编编
+IP客 port
+ftp
+21
+客 客 客 客 客 Socket 80 http proxy
+…… ……
+客 客
+客 客 客 客 客
+I/O客 客 客
+服服服服服服服服服
+IP 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+IP 服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+IP 提提提提提提提提提提服服服提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+===== PAGE 7 =====
+
+TCP 编编编
+代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代 TCP 代 IP 代代代代代代代代代代代代 (Socket) 代代代代
+Socket 可可可可可可可可可可可可可可可可
+Socket 提提提提提提提提提提提服服服服服
+服服服服服服
+服服服提 Socket 服服服服服服服服
+服服服服服服服服服服服服服
+Socket 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提 / 提提提提提提提提提
+
+===== PAGE 8 =====
+
+TCP 编编编
+代 Java 代代代代代代代代代代代代代代代代代代代代代代代代 Socket 代代代代代代代代代代代代代代
+Socket 代代可可可可可可可代代代代代代代代代代代代可可可可代
+客客客客 客客客客
+客 客 客 客 客
+Socket 服服
+提提提提 3 服服服提提提提提提提提 Socket 提提提提提提
+客 客 客 客 IP 客 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+客 客
+客 提提提提提提提提提提提提提提提提提
+客 客 客 客 客 (TCP客 UDP)
+客
+客
+Program A
+客 客 客 NET
+Host A
+代代代代代 Program B 代代代代代代代代 Socket 代代代 Socket 代代代代代代代代代代代代 Socket 代 Program A 代
+代代代代代代代代代代代代代代代代代
+
+===== PAGE 9 =====
+
+Socket 编编编编
+
+服服服服
+1. 提提提提提提提提提提提提提提提提提提提提提提提提提提 ServerSocket 服服 .
+2. 提提提提提提提提提提提提提提提提 socket 服服 , 提提提提提提 .
+3.ServerSocket 提提 accept 提提提提提提提提提提提提 , 提提提提提提
+
+服服服服
+提提 socket 提提提 , 提提提提提提提提提提提提提提提提提提提提 Socket 提提提提提提提提提提提提提提提提提提提提提提提 Socket 提提提提提提提提提提提提
+提提提提提提提提提
+
+服服服服
+提提提提提提提提提提提提提提提提提提提
+服服服
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+1~1023 提提提提提提提提提提提提 1024~65535 提提提提提提提提提提提提提提
+服服服服服服服服 提
+
+===== PAGE 10 =====
+
+SSoocckkeett编编编编编编编编编编编编编
+Server
+Client
+ServerSocket wait
+request new Socket c
+o
+n
+n
+e
+c
+t
+new Socket accept
+send
+Read/Write Data
+I/O
+s
+receive
+tre
+a
+m
+receive
+Read/Write Data
+send
+d
+is
+c
+o
+close Close Socket n n
+e
+c
+t
+Close Socket close
+
+===== PAGE 11 =====
+
+Socket 编编编编编编编编编
+SSeerrvveerr
+CClliieenntt
+SSeerrvveerrSSoocckkeett((ppoorrtt ##)) SSoocckkeett((hhoosstt,, ppoorrtt ##))
+SSeerrvveerr SSoocckkeett..aacccceepptt(())
+AAtttteemmpptt tthhee ccoonnnneeccttiioonn
+SSoocckkeett(())
+客 客 客 客 客 客 OOuuttppuuttSSttrreeaamm OOuuttppuuttSSttrreeaamm
+客 客 客 客 客 客 客 客 IInnppuuttSSttrreeaamm
+IInnppuuttSSttrreeaamm
+Socket
+客 客 客 客 Socket
+客 客 客 客 客 客 客 客 客 CClloossee SSoocckkeett
+CClloossee SSoocckkeett
+客 客 客 客 客
+客 客 客 客
+Socket 客 客 客 客 客 客 客 客 客 客
+客 客 客 客 客 客 客
+客 客 Socket
+客 客 客 客
+InputStream InputStream
+OutputStream OutputStream
+客 客 客 客
+客 客 客 客
+客 客 Socket 客 客 Socket
+
+===== PAGE 12 =====
+
+ServerSocket 编 Socket 编编
+ServerSocket 可可可可可可可可可可
+Socket 可可可可可可可可可
+ServerSocket 代代代代 TCP 代代代代代代代代代代代代代代代 Socket 代代代代代代代代代代代代代代代代
+ServerSocket 代 Socket 代代代代代代代代代代 Socket 代代代
+服服 ServerSocket 服服服服服服服服服
+ServerSocket(int port) 提提提提提提提提提提提提提提提提提
+ServerSocket(int port, int backlog) 提提提提提提提提提提提提提提提提提提提提提提提提提提
+服服 Socket 服服服服服服服服服
+Socket(InetAddress address, int port) 提提提提提提提提提提提提提提提提 IP 提提提提提提提提提
+Socket(String host, int port) 提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+===== PAGE 13 =====
+
+编编编编编编编编编
+提提提提提提提提提提提提提提提提提提 accept() 提提提提提提提提提提提提提提提提提提提提提提提 Socket 提提提提提提服服服服服服
+服服服服服服服服
+Socket 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+OutputStream os = socket.getOutputStream() 提提提提提提提提提提提提提提提提
+InputStream is = socket.getInputStream() 提提提提提提提提提提提提提提提提
+提提提 Socket 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提
+close() 提提提提提提提提提提提提提提提提提
+提提提提提提提提“提提”提提提提
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+===== PAGE 14 =====
+
+编编编编编编
+服服服服服服
+public class EhcoServer {
+ServerSocket serverSocket;
+private final int PORT=8888; // 服服
+public EhcoServer() throws IOException{
+serverSocket=new ServerSocket(PORT); // 服服服服服服服服服
+System.out.println(" 提提提提提提 ");
+}
+//servic() 服服
+public static void main(String[] args) throws IOException {
+new EhcoServer().servic(); // 服服服服
+}
+}
+
+===== PAGE 15 =====
+
+Service
+public void servic(){
+Socket socket=null;
+while(true){
+try {
+socket = serverSocket.accept(); // 等等等等等等等等等等等等等等等等
+System.out.println(" 新新新新新新新新新 "+socket.getInetAddress()+" 新 "+socket.getPort()); // 等等等等等
+// 等等等等等等等等等等等
+BuffeeredReader br=new BuffeeredReader(new InputStreamReader(socket.getInputStream()));
+// 等等等等等等等等等等等
+BuffeeredWriter bw=new BuffeeredWriter(new OutputStreamWriter(socket.getOutputStream()));
+PrintWriter pw=new PrintWriter(bw,true); // 等等等等等等 true, 等等等等等等等等等等等等等等等 flush
+String info=null; // 等等等等等等等等等
+while((info=br.readLine())!=null){
+System.out.println(info); // 等等等等等等等等等
+pw.println("you said:"+info); // 等等等等等等等等等等等等等等 println 等等等等等等等等等等等等
+if(info.equals("quit")){ // 等等等等等等“ quit” 等等等
+break;
+}
+}
+} // 等等等等等等等等等等等等等等等等等等等等等等等等等 while 等等等等等等等等等等等等等等等等等等等
+catch (IOException e) {e.printStackTrace();}finally{
+if(null!=socket){try {socket.close(); // 等等等等
+} catch (IOException e) {e.printStackTrace();}}
+}
+}
+}
+
+===== PAGE 16 =====
+
+编编编编编
+服服服服服
+public class EhcoClient {
+static final int PORT=8888; // 服服服服
+static final String HOST="192.168.0.5"; // 服服服服
+Socket socket;
+public EhcoClient() throws UnknownHostException, IOException{
+socket=new Socket(HOST,PORT); // 服服服服服服服服
+}
+//send() 服服
+public static void main(String[] args) throws UnknownHostException,
+IOException {
+new EhcoClient().send();
+}
+}
+
+===== PAGE 17 =====
+
+send
+public void send() {
+try {
+// 等等等等等等等等等等等等等等
+BuffeeredWriter bw=new BuffeeredWriter(new OutputStreamWriter(socket.getOutputStream()));
+// 等等等等等等等等等等等等等等
+BuffeeredReader br=new BuffeeredReader(new InputStreamReader(socket.getInputStream()));
+PrintWriter pw=new PrintWriter(bw,true); // 等等等等等等等等等等
+Scanner in=new Scanner(System.in); // 等等等等等等
+String msg=null;
+while((msg=in.next())!=null){
+pw.println(msg); // 等等等等等等等
+System.out.println(br.readLine()); // 等等等等等等等等等等
+if(msg.equals("quit")){
+break; // 等等
+}
+}
+} catch (IOException e) {
+e.printStackTrace();
+}finally{
+if(null!=socket){try {
+socket.close(); // 等等等等
+} catch (IOException e) {
+e.printStackTrace();
+}}
+}
+}
+
+===== PAGE 18 =====
+
+编编
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提 4371—— 提提提提提提提提提提提提提提提提提提提提 Socket 提提提提提提提提提提提提提提提提
+提提提
+服服服 Socket 服服服服服服服服服服服服服服服服服服 ServerSocket 服服服服服服服服服服服服服服服服
+
+===== PAGE 19 =====
+
+编编编编
+ScannerPort ：
+public static void main(String[] args) {
+String host = "192.168.0.5"; // 等等等等等等
+int scope = 1024; // 等等等等等等等等
+ScannerPort.scan(host, scope); // 等等等等
+}
+public static void scan(String host, int scope) {
+if (scope <= 0 || scope > 655535) {System.out.println(" 新新新新新 0-655536 新新 ");return;}
+Socket socket = null;
+for (int port = 1; port < scope; port++) {
+try {
+socket = new Socket(host, port);
+System.out.println(" 新新新 " + port + ", 新新新 ");
+} catch (UnknownHostException e) {System.out.println(" 新新新新新新新 ");
+} catch (IOException e) {System.out.println(" 新新新 " + port + " 新新新新新 ");
+} finally {
+if (null != socket) {
+try {socket.close();} catch (IOException e) {e.printStackTrace();}
+}
+}
+}
+}
+
+===== PAGE 20 =====
+
+编编编编编编编编
+提提提提 Socket 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提提 :
+socket=new Socket();
+InetSocketAddress socketAddress=new InetSocketAddress(HOST,PORT); // 服服 Socket 服服服服
+socket.connect(socketAddress,3000); // 服服服服服服服 3000 服服
+提提提提提提提提提提提提提提提提提提提提提提提提提提 java.net.SocketTimeoutException 提提提提提提提
+socket=new Socket();
+InetSocketAddress socketAddress=new InetSocketAddress("www.baidu.com",80);
+socket.connect(socketAddress,1); // 可可 1 可可可可可可
+
+===== PAGE 21 =====
+
+编编编编编编
+代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代 .
+// 可可可可 2 可可可可可可可可可可可可
+serverSocket=new ServerSocket(PORT,2);
+代代代代代代代代代代代代代代代代代代代代代 50 代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+accpt() 代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+可可可代代代代代代代代代代代代代代代代代代代代代代代代代代代代代 0 代代代代代代代代代代代代代代代代代代代
+
+===== PAGE 22 =====
+
+编编编编编编
+int port=8888;
+ServerSocket serverSocket;
+static int i=0;
+public MyServer() throws IOException{
+serverSocket=new ServerSocket(port); // 服服服服服服服服服服 50
+System.out.println(" 提提提提提 ");
+}
+public void service(){
+Scanner i=new Scanner(System.in);
+String msg=i.next(); // 服服服服服服服服服服服服
+}
+public static void main(String[] args) throws InterruptedException, IOException {
+new MyServer(). service();
+}
+代代代代代代代代代 Socket 代 accept() 代代代代代代代代代代代代代代代代代代代
+
+===== PAGE 23 =====
+
+编编编编编
+public static void main(String[] args) throws InterruptedException {
+final int backlog=100;
+String host="192.168.0.5";
+int port=8888;
+Socket[] sockets=new Socket[backlog];
+for(int i=0;i<backlog;i++){ // 服服 100 服服服
+try {
+sockets[i]=new Socket(host,port);
+System.out.println(" 提 "+(i+1)+" 提提提提提提 ");
+} catch (UnknownHostException e) {
+e.printStackTrace();
+} catch (IOException e) {
+System.out.println(" 提 "+(i+1)+" 提提提提提提 ");
+}
+}
+for(Socket s:sockets){ // 服服服服
+try {
+s.close();
+} catch (IOException e) {
+e.printStackTrace();
+}
+}
+}
+
+===== PAGE 24 =====
+
+编编
+提提提提提提提提提提提
+提提提提提提提提提
+serverSocket=new ServerSocket(port,3);
+
+===== PAGE 25 =====
+
+编编
+可可可可可可 service() 可可可
+static int i=0;
+public void service(){
+while(true){
+Socket socket=null;
+try {
+i++;
+socket=serverSocket.accept(); // 可可可可可可可可可可
+System.out.println("Server> 代代代 "+i+" 代 "+socket.getInetAddress()+"
+"+socket.getPort());
+} catch (IOException e) {e.printStackTrace();
+}finally{if(null!=socket){try {socket.close();} catch (IOException e)
+{e.printStackTrace();}}
+}
+}
+}
+代代代代代代代代代代代代代代代代代代代代 while 代代代代代代代 serverSocket.accept() 代代代可可可可可可可可可可可可可可
+可可可可可可可可可可
+
+===== PAGE 26 =====
+
+setSoTimeout 设设设设设设设设设设
+提提提提提提 accpet() 提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提 java.net.SocketTimeoutException: Accept timed out 提提提
+提提提 0 提提提提提提提提提
+public static void main(String[] args) throws IOException,
+InterruptedException {
+ServerSocket serverSocket = new ServerSocket(8888);
+serverSocket.setSoTimeout(3000); // 可可可可可可可可可可可可可 3 可
+serverSocket.accept();
+}
+3 代代代代代代代代代
+
+===== PAGE 27 =====
+
+setReceiveBuffeerSize() 设设设设设设设
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提提提提 (Telnet 提提提 ) 提提提提提提提提提提提提提提提提提提提提提提提提提提提
+serverSocket.setReceiveBufferSize(1024);
+提提提提提提 64KB 提提提提提提提提提提提提提提提提提提提提提提提
+ServerSocket serverSocket2=new ServerSocket();
+serverSocket2.setReceiveBuffeerSize(128*1024); // 可可可可可可可可 128K
+serverSocket2.bind(new InetSocketAddress(8888));
+服 ServerSocket 服服服服服服服服服服服服服服服服服服服服服服服
+提提提提提提提提提提提提提提 ServerSocket 提提提提提提提提提提提提提提提提
+1. 服服服服服服服服服 ServerSocket
+2. 服服服服
+3. 服服服服
+
+===== PAGE 28 =====
+
+设设设设设设设设
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+服服服服服服服服服服服服服服服
+提提提提提提提提提提提提提提提提提提提提提提
+1. 提提提提提提提提提提提提提提提
+2. 提提提提提提提提提提提提提提
+服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+===== PAGE 29 =====
+
+Socket
+多多多多 多多
+Socket
+Thread A
+Client A
+Socket
+Thread B
+ServerSocket
+Client B
+Thread C
+Socket
+Client C
+
+===== PAGE 30 =====
+
+设设设设设设设设设设设
+代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+public void service(){
+while(true){
+Socket socket=null;
+try {
+socket=serverSocket.accept();
+Thrread work=new Thrread(new Handler(socket)); // 服服服服服服服服服
+服服
+work.start();
+} catch (IOException e) {
+e.printStackTrace();
+}
+}
+}
+Handler 提提提提提提提提 run() 提提提提提提提提提提提提
+
+===== PAGE 31 =====
+
+Handler
+public class Handler implements Runnable { // 等等等等等等等等等等等等
+private Socket socket;
+BuffeeredReader br;
+BuffeeredWriter bw;
+PrintWriter pw;
+public Handler(Socket socket) { this.socket = socket; }
+public void initStream() throws IOException{ // 等等等等等等等等等等等等
+br=new BuffeeredReader(new InputStreamReader(socket.getInputStream()));
+bw=new BuffeeredWriter(new OutputStreamWriter(socket.getOutputStream()));
+pw=new PrintWriter(bw,true);
+}
+public void run() { // 等等等等等
+try {
+initStream(); // 等等等等等等等等等等
+String info=null;
+while(null!=(info=br.readLine())){
+System.out.println(info);
+pw.println("you said:"+info); // 等等等等等等等等等
+if(info.equals("quit")){ // 等等等等等等“ quit” 等等等
+break;
+}
+}
+} catch (IOException e) {e.printStackTrace();}finally{if(null!=socket){try {socket.close();
+} catch (IOException e) {e.printStackTrace();}}}
+}
+}
+
+===== PAGE 32 =====
+
+设设设设设
+可可可可可可可可可可可可可可可可可可可可可
+1. 代代代代代代代代代代代代代代代
+2. 代代代代代代代代代代代代代代代代代代代代代代
+代代代代代代代代代代代代代代
+可可可可代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+代代代代代代
+代代代代代代代代代
+1. 代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+2. 代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+
+===== PAGE 33 =====
+
+JDK 设设设
+java.util.concurrent 可可可可可可可可可可可可可
+ExecutorService 可代代代代代代代代代代代代
+Executors.newFixedThreadPool(int nThreads) 可代代代代代代可可可可代代代代代代代代代代
+代代代代代代
+executorService.execute(Runnable command) 可 代代代代代代代代代
+服服提服服服服服服服服服服服服提提提提提提
+ExecutorService executorService; // 服服服
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+final int POOL_SIZE=4; // 服服服服服服服服服服服服服服
+提提提提提提提提提提提提提提提提
+public EchoServer3() throws IOException{ // 提提提提提
+serverSocket=new ServerSocket(PORT);
+// 服服服服服
+//Runtime 服 availableProcessors() 服服服服服服服服服服服服服服服服
+// 服 JVM 服服服服服服服服服服服服服服服
+executorService=Executors.newFixedThrreadPool(Runtime.getRuntime().availableProce
+ssors()*POOL_SIZE);
+System.out.println(" 提提提提提提 ");
+}
+
+===== PAGE 34 =====
+
+设设 JDK 设设设设设设设设设设设设设
+public void servic(){
+while(true){
+try {
+socket = serverSocket.accept(); // 服服服服服服
+executorService.execute(new Handler(socket)); // 服服服服服服服服服服服
+} catch (IOException e) {
+e.printStackTrace();
+}
+}
+}
+提提提提提提提提提提提提 execute 提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+服服服
+提提提提提提提提提提提提 1 提
+executorService=Executors.newFixedThreadPool(1);
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+
+===== PAGE 35 =====
+
+设设设设设设设设
+代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+1 服提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+服服服服服
+提提提提提提提提提 Socket 提提提 Socket 服 setSoTimeout 提提提提提提提提提提提提提提提提提
+2 服提提提提提提提提提提提提提提提提提提提提提提提提提提服服服服提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提服服服服提
+服服服服服
+提提 FixedThreadPool 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提提提提提提提提提提提 提提提提提提提提提提提提提提
+
+===== PAGE 36 =====
+
+UDP
+ServerSocket 提 Socket 提提提 TCP 提提提提提提 TCP 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提
+提提提提提提提提提提提提提提提提 TCP 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提 TCP 提提提提提
+提提提提提
+UDP 提 User Datagram Protocol 提提提提提提提提提提提提提提提提提提提提提 TCP 提提服服服服服服服提提提提提提
+UDP 提提提提提提提提提提提提提
+提提提提提 UDP 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提提提提提
+UDP 服服服服服服服服服服服服服服服服服服服服服服服服服服服服服
+
+===== PAGE 37 =====
+
+UDP 编编编编
+java.util.DatagramSocket 代代代代代代代 UDP 代代代代 java.util.DatagramPacket 代代
+UDP 代代代代
+TCP 代代代代代 Socket 代代代代代代代代代代代代代代
+UDP 代代代可可可可可代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+代代代代代 receive(DatagramPacket dst) 代
+代代代代代 send(DatagramPacket dst) 代
+代代代代代代代 UDP 代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代代
+
+===== PAGE 38 =====
+
+编编编编
+服服服服
+public class MyServer {
+int port=8888;
+DatagramSocket socket;
+public MyServer() throws SocketException{
+socket=new DatagramSocket(port); // 等等等 DatagramSocket
+System.out.println(" 新新新新新新 ");
+}
+public void service() throws IOException{
+while(true){
+DatagramPacket dp=new DatagramPacket(new byte[512],512);
+socket.receive(dp); // 等等等等等等等
+String msg=new String(dp.getData(),0,dp.getLength());
+// 等等等等等等等
+System.out.println(dp.getAddress()+":"+dp.getPort()+">"+msg);
+dp.setData(("you said:"+msg).getBytes());
+socket.send(dp); // 等等等等
+}
+}
+public static void main(String[] args) throws SocketException, IOException {
+new MyServer().service();
+}
+}
+
+===== PAGE 39 =====
+
+编编编
+提提提
+public class MyClient {
+int remotePort=8888; // 等等等等等
+String remoteIp="192.168.0.5"; // 等等等 IP
+DatagramSocket socket; // 等等等 DatagramSocket
+public MyClient() throws SocketException{
+socket=new DatagramSocket(); // 等等等等等等等等等等等等等
+}
+public void send() throws IOException{
+Scanner in=new Scanner(System.in);
+SocketAddress socketAddres=new InetSocketAddress(remoteIp,remotePort); // 等等等等等等
+while(true){
+String s=in.next(); // 等等等等等等
+byte[] info=s.getBytes();
+// 等等等等等等等等等等等等等
+DatagramPacket dp=new DatagramPacket(info,info.length,socketAddres);
+socket.send(dp); // 等等等等等等等等等等
+DatagramPacket inputDp=new DatagramPacket(new byte[512],512);
+socket.receive(inputDp); // 等等等等等等等等等等
+String msg=new String(inputDp.getData(),0,inputDp.getLength());
+System.out.println(msg);
+if(s.equals("quit")){
+break;
+}
+}
+socke.colse();
+}
+}
+
+===== PAGE 40 =====
+
+编编编编
+提提提提
+提提提提提 DatagramSocket 提提提提提提提提提 DatagramPacket 提提提提提提提提提提提提提提提提
+服服服服服服服服服服服服服服服服服服服 DatagramSocket 提提提提提提提提提提提提提
+服服服服服服服服 DatagramPacket 服服服服服服服 IP 服服服服服服服服服服 DatagramPacket
+服服服服服服服服服服服服服服服
+提提提 UDP 提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提提
+提提提提提提提 8K 提 8192 提提提提提提提提提提提
+
+===== PAGE 41 =====
+
+UDP 编编编编编编编编编编编
+1. 提提 DatagramSocket
+2. 提提提提提提提提提提提提 DatagramPacket 提提提提提提
+3. 提提 (send) 提提提 (recevie) 提提提提提提提提提提提提
+3. 提提提提
+提提提提提提提提提提提提提提提提提提提提提提
+提提提提 connection(InetAddress host,int port) 提提提提提 DatagramSocket 提提提提提提提提提提
+UDP 提提提提提提提
+提提提提提提提提提提
+socket=new DatagramSocket(port); // 服服服 DatagramSocket
+SocketAddress socketAddress = new InetSocketAddress("192.168.0.5", 9999); // 服服服服服服
+socket.connect(socketAddress);
+提提提提提提提提提提提提 9999 提提提提提
+socket=new DatagramSocket(); // 可可可可可可
+System.out.println(socket.getLocalPort()); // 可可可可

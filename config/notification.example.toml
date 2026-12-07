@@ -1,0 +1,24 @@
+timezone = "Asia/Shanghai"
+sender_email = "ai-professor-reminder@gmail.com"
+recipient_email = "your-personal-email@example.com"
+signin_time = "08:55"
+checkpoints = ["09:00", "15:00", "21:30"]
+day_end_time = "23:30"
+
+[escalation]
+first_minutes = 30
+second_minutes = 90
+
+[serverchan]
+daily_limit = 5
+timeout_seconds = 10
+
+[delivery]
+catch_up_hours = 4
+max_attempts = 5
+
+[study]
+# Leave blank to make the first successful `enable` date Day 1.
+start_date = ""
+plan_path = "config/study_plan.json"
+

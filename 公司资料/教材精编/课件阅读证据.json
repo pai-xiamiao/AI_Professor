@@ -1,0 +1,558 @@
+{
+  "version": "1.0",
+  "created_on": "2026-11-24",
+  "purpose": "公司课件精编的页码证据与候选纠错清单；仅为AI备课输入，不作为学习者掌握证据。",
+  "scope": "10份后端基础预习课件；筛选可迁移到Python/FastAPI/PostgreSQL任务系统的工程机制，并记录需要官方复核的陈述。",
+  "reading_method": {
+    "pptx": "读取原始PPTX包内ppt/presentation.xml的幻灯片关系顺序，再从对应slide XML按段落提取a:t文本。",
+    "legacy_ppt": "使用已有LibreOffice转换副本tmp/material_analysis/converted_pptx/*.pptx，再以同一XML方法提取；没有重复转换。",
+    "extracted_text": "tmp/material_analysis/original_text/*.json",
+    "script": "tmp/material_analysis/extract_original.py",
+    "page_number_rule": "page为原演示文稿中的一基页码，不是PDF文本页码。",
+    "limitations": [
+      "旧tmp/material_analysis/ppt_pdf和text存在中文缺失，本文件不以其为断言依据。",
+      "XML无文本或正文仅存在于图片中的页面标为未核验，不猜测图片内容。",
+      "图表中只有坐标、图例或标题被提取而数据点在图片内时，不依据图形作定量结论。",
+      "候选问题只是进入官方校验或内部确认队列，不在本文件中直接裁定为错误。"
+    ]
+  },
+  "materials": [
+    {
+      "name": "JAVA并发编程",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/JAVA并发编程.pptx",
+      "total_pages": 53,
+      "highlights": [
+        {
+          "page": 15,
+          "topic": "互斥与可见性",
+          "original_meaning": "synchronized既提供同一时刻单线程进入临界区，也让释放锁前的修改对随后获得锁的线程可见。",
+          "project_use": "用于解释单进程临界区、状态更新与内存锁边界；不能推广为多进程或数据库并发保护。"
+        },
+        {
+          "page": 16,
+          "topic": "volatile的能力边界",
+          "original_meaning": "volatile主要保证可见性，不为复合读改写操作提供原子性。",
+          "project_use": "可映射为‘看见最新值’与‘一次业务修改不可分割’是不同问题。"
+        },
+        {
+          "page": 23,
+          "topic": "线程池生命周期与容量",
+          "original_meaning": "展示ThreadPoolExecutor构造、任务队列、关闭和异常退出记录。",
+          "project_use": "引出池大小、排队、关闭和过载策略；原示例的无界LinkedBlockingQueue还需补充风险。"
+        },
+        {
+          "page": 49,
+          "topic": "缩小锁范围",
+          "original_meaning": "减少持锁时间，避免在临界区做耗时计算，但必须保持业务逻辑正确。",
+          "project_use": "可用于解释事务/锁范围不是越大或越小越好，而取决于必须共同保护的不变量。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 14,
+          "original_text": "所有的变量都存储在主内存中……每个线程有自己独立的工作内存，它保存了被该线程使用的变量的主内存拷贝",
+          "reason": "这是Java内存模型的教学抽象，容易被理解成每个变量都有物理内存副本；成稿应限定为线程间动作、可见性与happens-before语义。"
+        },
+        {
+          "page": 23,
+          "original_text": "new ThreadPoolExecutor(nThreads, nThreads, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>())",
+          "reason": "无界队列会使maximumPoolSize基本不起扩容作用，并可能持续积压；需补有界容量与拒绝/背压条件。"
+        },
+        {
+          "page": 36,
+          "original_text": "JDK5时支持2个线程之间交换数据，JDK6后支持多个。",
+          "reason": "Exchanger每次exchange仍在两个线程之间配对；即使许多线程共享同一Exchanger，也不等于一次多方交换。"
+        },
+        {
+          "page": 37,
+          "original_text": "Lock 更加灵活，性能更好",
+          "reason": "灵活性可由可中断、超时、公平性和多个Condition说明，但‘性能更好’没有版本、竞争模式和基准条件，不能泛化。"
+        },
+        {
+          "page": 45,
+          "original_text": "ReentrantLock比较内部锁在JDK的性能提升对比",
+          "reason": "性能图的数据、JDK版本和工作负载没有从XML文本得到；现代实现会变化，图中结论须以当前基准重新验证。"
+        }
+      ],
+      "unreadable_pages": []
+    },
+    {
+      "name": "JVM简介",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/JVM简介.pptx",
+      "total_pages": 43,
+      "highlights": [
+        {
+          "page": 21,
+          "topic": "线程本地分配缓冲区",
+          "original_meaning": "TLAB将一部分对象分配放在线程自己的Eden分配缓冲区，减少分配路径上的同步。",
+          "project_use": "作为‘减少共享热点’的机制案例，不扩展为Python内存课程。"
+        },
+        {
+          "page": 24,
+          "topic": "存活判定与引用类型",
+          "original_meaning": "对比引用计数的循环引用问题与从GC Roots追踪可达性，并列出强、软、弱、虚引用。",
+          "project_use": "只用于识别资源生命周期与对象可达性，不把Java GC细节作为主线能力。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 12,
+          "original_text": "Bootstrap ClassLoader……完成$JAVA_HOME中jre/lib/rt.jar（Sun JDK的实现）中所有class文件的加载",
+          "reason": "描述面向旧JDK的rt.jar和扩展类加载器布局；现代模块化JDK需按目标版本重述。"
+        },
+        {
+          "page": 22,
+          "original_text": "class、常量等信息jvm直接加载进持久代",
+          "reason": "永久代是旧HotSpot实现；现代HotSpot使用元空间，且‘class、常量’的存放不能用一句话覆盖。"
+        },
+        {
+          "page": 24,
+          "original_text": "引用计数法……不实用，几乎没有主流的编程语言用这种GC判断算法",
+          "reason": "跨语言泛化过强；CPython以引用计数为主要机制并配合循环垃圾回收。"
+        },
+        {
+          "page": 32,
+          "original_text": "CMS……-XX:+UseConcMarkSweepGC",
+          "reason": "CMS及其选项属于旧JDK收集器知识，现代JDK中已移除；只能作为历史背景。"
+        }
+      ],
+      "unreadable_pages": []
+    },
+    {
+      "name": "K8S与Docker入门",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/K8S与Docker入门.pptx",
+      "total_pages": 43,
+      "highlights": [
+        {
+          "page": 6,
+          "topic": "镜像与容器",
+          "original_meaning": "以Build、Ship、Run区分构建镜像、传输镜像和运行容器。",
+          "project_use": "用于解释可复制运行环境；不把容器等同于虚拟机。"
+        },
+        {
+          "page": 21,
+          "topic": "Dockerfile构建与启动指令",
+          "original_meaning": "列出FROM、ARG、ENV、COPY/ADD、RUN、ENTRYPOINT和CMD。",
+          "project_use": "适合引出构建时动作与容器启动命令的区别，但原页关于ENTRYPOINT的绝对表述需纠偏。"
+        },
+        {
+          "page": 35,
+          "topic": "最小发布诊断",
+          "original_meaning": "kubectl get/describe/logs/exec分别用于查看资源、细节、日志和进入容器。",
+          "project_use": "仅作观察路径类比；本轮项目不扩展为Kubernetes实作。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 5,
+          "original_text": "系统资源 5~15% / 0~5%；启动时间 分钟级别 / 秒级；镜像储存 GB-TB / KB-MB；集群规模 上百个 / 上万",
+          "reason": "固定量化对比缺少硬件、镜像、负载、隔离方案和测量方法，不能作为通用事实。"
+        },
+        {
+          "page": 20,
+          "original_text": "docker save –o image.tar ${imageId1},${imageId2},${imageId3}；docker export –o container.tar ${containerId1},${containerId2},${containerId3}",
+          "reason": "逗号分隔多对象写法可疑；docker export的标准接口面向单个容器，且不包含挂载卷内容。"
+        },
+        {
+          "page": 21,
+          "original_text": "ENTRYPOINT 命令不可变 CMD 命令可以替换",
+          "reason": "过度绝对化；运行时可用--entrypoint覆盖ENTRYPOINT，CMD与ENTRYPOINT的组合还受shell/exec形式影响。"
+        },
+        {
+          "page": 27,
+          "original_text": "master 主节点，一般每个集群只有一个主节点",
+          "reason": "把早期教学拓扑当作常态；生产高可用控制平面通常不应描述成单一主节点硬限制。"
+        },
+        {
+          "page": 34,
+          "original_text": "外暴的端口要在30000以上。",
+          "reason": "默认NodePort范围通常为30000–32767，但范围可配置；还应说明上界和集群配置条件。"
+        }
+      ],
+      "unreadable_pages": [2, 9, 13, 14, 15, 16, 17, 26]
+    },
+    {
+      "name": "OBASE简介201708",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/OBASE简介201708.pptx",
+      "total_pages": 38,
+      "highlights": [
+        {
+          "page": 10,
+          "topic": "冗余、选主、WAL与Quorum",
+          "original_meaning": "用多副本、自动选主、WAL和多数提交解释高可用的若干机制。",
+          "project_use": "可提炼‘故障条件必须写清楚’，不采用该内部产品的能力宣称作为当前事实。"
+        },
+        {
+          "page": 30,
+          "topic": "能力比较维度",
+          "original_meaning": "用SQL、更新、事务、索引、约束、JDBC、扩缩容等维度比较多个系统。",
+          "project_use": "可作为方案比较表的结构示例；具体产品能力是2017年快照，必须重验。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 10,
+          "original_text": "在<3台同时损坏的场景下不丢数据、不停服务",
+          "reason": "没有同时给出集群节点数、副本放置、故障域、同步进度和多数派条件；与同页‘不丢失多数节点’表述也需统一。"
+        },
+        {
+          "page": 18,
+          "original_text": "OBASE 17000TPS；DB2 1500TPS；12倍性能差距",
+          "reason": "两组环境的应用服务器数量、内存、操作系统/硬件类型不对等，不能把结果单独归因于数据库。"
+        },
+        {
+          "page": 30,
+          "original_text": "OBASE/TDH/CDH功能测试结果能力表",
+          "reason": "2017年产品版本和测试环境未在本页充分标识；不能作为2026年现况或选型结论。"
+        }
+      ],
+      "unreadable_pages": []
+    },
+    {
+      "name": "AFA5培训&AFABoot培训",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/AFA5培训&AFABoot培训.pptx",
+      "total_pages": 48,
+      "highlights": [
+        {
+          "page": 13,
+          "topic": "配置分类与变更治理",
+          "original_meaning": "区分运行资源、服务治理和业务配置，并包含版本、比较、回滚、灰度、多环境与多集群视图。",
+          "project_use": "用于设计任务系统的配置边界和变更记录；平台现有能力不作公开验证。"
+        },
+        {
+          "page": 25,
+          "topic": "限流维度",
+          "original_meaning": "从服务/场景、并发/TPS、集群/节点和计数器/令牌桶几个维度描述限流。",
+          "project_use": "用于解释保护入口容量，不等同于下游故障隔离。"
+        },
+        {
+          "page": 26,
+          "topic": "熔断与降级",
+          "original_meaning": "按服务或场景设置集群/节点阈值，触发后进入降级流程。",
+          "project_use": "与限流对照：限流控制进入量，熔断在依赖持续失败时停止或降级调用。"
+        },
+        {
+          "page": 34,
+          "topic": "项目结构与配置分层",
+          "original_meaning": "以Spring Boot目录为基础分开启动、业务、数据访问、REST、运维插件和业务/框架配置。",
+          "project_use": "映射为FastAPI模块边界与配置分层，而不是照搬Java包结构。"
+        },
+        {
+          "page": 46,
+          "topic": "流水线暂停、恢复、重试与断点",
+          "original_meaning": "列出手动/定时/钩子触发及恢复、异常重试、断点、暂停、停止。",
+          "project_use": "作为状态机与恢复语义案例；不能据此认定平台当前行为或幂等保证。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 44,
+          "original_text": "Agree DevOps功能架构（CI、CD、发布、监控、故障自愈等）",
+          "reason": "属于内部能力蓝图/产品材料，不能从课件文本验证功能是否已上线、适用版本和实际边界。"
+        },
+        {
+          "page": 45,
+          "original_text": "平台部署图（GitLab、Jenkins、SonarQube、Prometheus、Kafka、ES等）",
+          "reason": "可作系统边界案例，但拓扑、组件版本和公司现况均未核验，不能写成当前标准部署。"
+        },
+        {
+          "page": 46,
+          "original_text": "恢复继续运行暂停状态下的流水线；异常重试",
+          "reason": "没有说明已完成动作是否重放、外部副作用如何去重、重试起点与授权复核，需作为待设计问题。"
+        }
+      ],
+      "unreadable_pages": [48]
+    },
+    {
+      "name": "NIO",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/NIO.ppt",
+      "converted_copy": "tmp/material_analysis/converted_pptx/NIO.pptx",
+      "total_pages": 32,
+      "highlights": [
+        {
+          "page": 6,
+          "topic": "Channel与Buffer",
+          "original_meaning": "NIO数据通过Channel传输，并先进入或来自Buffer。",
+          "project_use": "映射到网络/文件I/O的缓冲与有效数据范围。"
+        },
+        {
+          "page": 15,
+          "topic": "循环完成写入",
+          "original_meaning": "复制示例在flip后用while(buffer.hasRemaining())反复write，直到缓冲区有效数据写完。",
+          "project_use": "直接支持‘一次write不保证完整写完’的纠偏。"
+        },
+        {
+          "page": 17,
+          "topic": "Buffer状态变量",
+          "original_meaning": "position、limit、capacity共同描述缓冲区当前状态。",
+          "project_use": "用于解释不能把整个底层数组都当成有效消息。"
+        },
+        {
+          "page": 22,
+          "topic": "flip语义",
+          "original_meaning": "flip把limit设为当前position，再把position设为0，使刚写入Buffer的数据可供读取/发送。",
+          "project_use": "解释写入模式与读取模式的转换。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 9,
+          "original_text": "通道与流的不同之处在于通道是双向的。",
+          "reason": "过度概括；并非所有Channel都同时可读可写，应按具体Readable/Writable/ByteChannel类型说明。"
+        },
+        {
+          "page": 13,
+          "original_text": "最后一步是写入缓冲区中：buffer.flip(); fc.write(buffer);",
+          "reason": "单次write示例若被当作通用模板会遗漏部分写；同课件p15才展示hasRemaining循环。"
+        },
+        {
+          "page": 29,
+          "original_text": "getByte()……putByte()",
+          "reason": "ByteBuffer的字节方法通常是get()/put()；getByte()/putByte()名称需按目标JDK API复核。"
+        }
+      ],
+      "unreadable_pages": [1]
+    },
+    {
+      "name": "OIO",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/OIO.ppt",
+      "converted_copy": "tmp/material_analysis/converted_pptx/OIO.pptx",
+      "total_pages": 44,
+      "highlights": [
+        {
+          "page": 8,
+          "topic": "字节流与字符流",
+          "original_meaning": "按传输单位区分字节流和字符流。",
+          "project_use": "用于解释网络字节、文本解码和编码边界。"
+        },
+        {
+          "page": 17,
+          "topic": "缓冲与字节字符桥接",
+          "original_meaning": "列出Buffered流与InputStreamReader/OutputStreamWriter。",
+          "project_use": "用于说明缓冲和编码转换是两件不同的事。"
+        },
+        {
+          "page": 30,
+          "topic": "读取返回值",
+          "original_meaning": "InputStream提供read()、read(byte[])与read(byte[], offset, length)。",
+          "project_use": "提醒读取调用有返回长度，业务不能假定数组全部填满。"
+        },
+        {
+          "page": 33,
+          "topic": "顺序访问与随机访问",
+          "original_meaning": "普通流按顺序处理，RandomAccessFile提供位置可移动的文件访问。",
+          "project_use": "用于区分流式处理和可寻址文件，不延伸为数据库随机访问类比。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 2,
+          "original_text": "‘流’的概念是1984年由C语言第一次引入的。",
+          "reason": "历史断言缺少来源且与工程机制无关，不应进入精编正文。"
+        },
+        {
+          "page": 21,
+          "original_text": "Windows环境使用路径时，其分隔符不能是单一的‘\\’符号",
+          "reason": "这是Java字符串字面量转义问题，不是Windows路径本身不能使用反斜杠；表述需限定上下文。"
+        }
+      ],
+      "unreadable_pages": [1, 5, 9, 12]
+    },
+    {
+      "name": "基于NIO的Socket编程",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/基于NIO的Socket编程.ppt",
+      "converted_copy": "tmp/material_analysis/converted_pptx/基于NIO的Socket编程.pptx",
+      "total_pages": 37,
+      "highlights": [
+        {
+          "page": 15,
+          "topic": "非阻塞读取的部分结果",
+          "original_meaning": "操作未就绪会立即返回；输入不足时只读取当前已有数据再返回。",
+          "project_use": "支撑‘一次read不等于一条完整消息’，调用方必须保留未完成帧。"
+        },
+        {
+          "page": 20,
+          "topic": "Selector相关对象",
+          "original_meaning": "ServerSocketChannel、SocketChannel、Selector和SelectionKey形成就绪事件处理结构。",
+          "project_use": "用于类比事件循环：少量线程监控很多I/O就绪事件。"
+        },
+        {
+          "page": 23,
+          "topic": "select的阻塞与非阻塞变体",
+          "original_meaning": "select可等待事件、带超时等待、立即返回，wakeup可唤醒等待。",
+          "project_use": "解释‘非阻塞通道’不代表事件循环永不阻塞；select本身可等待。"
+        },
+        {
+          "page": 31,
+          "topic": "Selector主循环",
+          "original_meaning": "select后遍历selectedKeys处理事件并移除已处理key。",
+          "project_use": "用于解释就绪通知、状态维护和避免重复处理。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 16,
+          "original_text": "在非阻塞套接字通信中，该方法能够处理的唯一错误是网络超时。",
+          "reason": "错误类型显著不止超时，还包括连接关闭、重置和其他I/O异常；原句不可采用。"
+        },
+        {
+          "page": 19,
+          "original_text": "因为非阻塞IO处理连接是异步的。",
+          "reason": "把非阻塞/就绪多路复用和异步I/O混为一谈；Selector通常仍由应用线程在就绪后主动read/write。"
+        },
+        {
+          "page": 27,
+          "original_text": "一个或者很少几个Socket线程就可以处理成千上万个活动的Socket连接。",
+          "reason": "只在每连接工作量、事件循环不被阻塞、内存与系统限制等条件成立时可能；不能作为无条件容量承诺。"
+        },
+        {
+          "page": 29,
+          "original_text": "必须……configureBlocking(false)，否则异步 I/O 就不能工作。",
+          "reason": "这里应称Selector非阻塞模式/就绪多路复用，不是Java异步通道API。"
+        },
+        {
+          "page": 34,
+          "original_text": "有一个传入连接在等待，所以可以安全地接受它；也就是说，不用担心accept()操作会阻塞。",
+          "reason": "通道已设为非阻塞，accept本就不会阻塞且可能返回null；就绪通知后仍应防御空结果和竞争/虚假就绪情形。"
+        }
+      ],
+      "unreadable_pages": [7]
+    },
+    {
+      "name": "基于OIO的Socket编程",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/基于OIO的Socket编程.ppt",
+      "converted_copy": "tmp/material_analysis/converted_pptx/基于OIO的Socket编程.pptx",
+      "total_pages": 41,
+      "highlights": [
+        {
+          "page": 9,
+          "topic": "TCP连接生命周期",
+          "original_meaning": "按建立连接、基于输入输出流通信、关闭连接组织Socket程序。",
+          "project_use": "作为连接生命周期骨架，需另补TCP没有应用消息边界。"
+        },
+        {
+          "page": 13,
+          "topic": "TCP是流式接口",
+          "original_meaning": "Socket通过InputStream/OutputStream收发数据，并需要显式关闭释放资源。",
+          "project_use": "用于引出行分隔、长度前缀或定长帧等应用层消息协议。"
+        },
+        {
+          "page": 26,
+          "topic": "accept超时",
+          "original_meaning": "ServerSocket.setSoTimeout为accept等待设置上限，超时抛出SocketTimeoutException。",
+          "project_use": "区分等待连接的超时与请求处理/业务事务超时。"
+        },
+        {
+          "page": 32,
+          "topic": "线程池的复用与容量",
+          "original_meaning": "线程池通过复用工作线程减少创建销毁开销，并限制线程数量。",
+          "project_use": "配合队列容量、任务超时和过载策略，而不是只设线程数。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 9,
+          "original_text": "1~1023已经被系统占用了，应使用1024~65535之间的端口号",
+          "reason": "低端口是知名/特权端口的简化说明，并非全部永远被占用；高端口也可能冲突，绑定结果才是判断。"
+        },
+        {
+          "page": 13,
+          "original_text": "发送和接受流式数据（随后直接用readLine/println实现回声）",
+          "reason": "示例隐含换行符作为消息边界，却没有明确TCP本身不保留消息边界；精编应显式补充协议约定。"
+        },
+        {
+          "page": 27,
+          "original_text": "交互频繁单次数据量较小的通信……应采用小的缓冲区，确保及时把小批量数据发送给对方。",
+          "reason": "接收缓冲区大小不能单独保证发送及时性，且吞吐、延迟与协议栈行为相关；需具体基准。"
+        },
+        {
+          "page": 34,
+          "original_text": "我们只需要规定线程池的最大线程数量，其他的就都不需要关心了。",
+          "reason": "忽略任务队列、拒绝策略、阻塞任务、超时、异常、关闭和资源上限，是危险的过度简化。"
+        },
+        {
+          "page": 35,
+          "original_text": "所以可以认为不存在线程泄露。",
+          "reason": "线程替换不等于不存在资源/任务泄漏；永久阻塞、未关闭Socket、队列积压等风险仍存在。"
+        }
+      ],
+      "unreadable_pages": []
+    },
+    {
+      "name": "StarUML工具介绍",
+      "source": "公司资料/转行全栈_解析源/后端基础预习资料/StarUML工具介绍.ppt",
+      "converted_copy": "tmp/material_analysis/converted_pptx/StarUML工具介绍.pptx",
+      "total_pages": 42,
+      "highlights": [
+        {
+          "page": 13,
+          "topic": "时序图组成",
+          "original_meaning": "时序图包含参与者、对象、生命线、控制焦点、消息、交互片段和框图。",
+          "project_use": "用于画出创建任务、审批、执行、失败和恢复的时间顺序。"
+        },
+        {
+          "page": 17,
+          "topic": "时序消息类型",
+          "original_meaning": "列出创建、同步调用、异步调用、自调用、返回和销毁消息。",
+          "project_use": "用于区分等待返回的调用和异步交接，但具体语义仍需文字契约。"
+        },
+        {
+          "page": 30,
+          "topic": "类图组成",
+          "original_meaning": "类图包含类、接口、枚举、异常、关系和包。",
+          "project_use": "可简化为任务、用户、审批、执行记录等领域对象及其关系。"
+        },
+        {
+          "page": 34,
+          "topic": "关联与可导航性",
+          "original_meaning": "用实线关联和方向表达对象之间可导航关系。",
+          "project_use": "帮助区分数据关系与运行时调用；不把UML箭头当数据库外键本身。"
+        },
+        {
+          "page": 35,
+          "topic": "依赖",
+          "original_meaning": "用虚线箭头表示使用方对被依赖方的依赖。",
+          "project_use": "可表达API层依赖服务层、服务层依赖存储接口。"
+        },
+        {
+          "page": 36,
+          "topic": "聚合与组合",
+          "original_meaning": "以部分能否脱离整体独立存在区分聚合和组合。",
+          "project_use": "可用于讨论任务与执行记录的生命周期归属，但不要求在教材中展开完整UML。"
+        }
+      ],
+      "candidate_issues": [
+        {
+          "page": 34,
+          "original_text": "关联：在类图使用带箭头的实线表示",
+          "reason": "关联可无导航箭头或双向；不应把带箭头实线写成所有关联的唯一画法。"
+        },
+        {
+          "page": 36,
+          "original_text": "菱形从局部指向整体",
+          "reason": "更准确的说法是菱形放在整体端；‘从局部指向整体’容易把菱形误解为普通箭头。"
+        },
+        {
+          "page": 37,
+          "original_text": "泛化（实现） 接口与类实现",
+          "reason": "UML中类继承的generalization与接口realization应区分，虽然箭头形状相似但线型和语义不同。"
+        }
+      ],
+      "unreadable_pages": [42]
+    }
+  ],
+  "core_highlights_for_editor": [
+    {"material": "JAVA并发编程", "page": 15, "summary": "synchronized同时涉及互斥和可见性；映射到任务状态更新时必须限定在单进程内存锁边界。"},
+    {"material": "JAVA并发编程", "page": 23, "summary": "线程池要同时讨论池大小、排队、关闭和过载；原示例无界队列需纠偏。"},
+    {"material": "NIO", "page": 15, "summary": "hasRemaining循环说明一次write不保证把Buffer全部写完。"},
+    {"material": "NIO", "page": 17, "summary": "position、limit、capacity决定Buffer中的有效数据范围。"},
+    {"material": "基于NIO的Socket编程", "page": 15, "summary": "非阻塞read可只返回当前已有数据，因此一次读取不等于一条完整消息。"},
+    {"material": "基于NIO的Socket编程", "page": 23, "summary": "select可阻塞、超时或立即返回，非阻塞通道不等于事件循环从不等待。"},
+    {"material": "基于OIO的Socket编程", "page": 13, "summary": "Socket暴露字节流；示例用换行隐式分帧，教材必须显式讲TCP消息边界。"},
+    {"material": "StarUML工具介绍", "page": 13, "summary": "用生命线、消息和交互片段画任务创建、审批、执行、失败、恢复。"},
+    {"material": "AFA5培训&AFABoot培训", "page": 25, "summary": "限流按服务/场景、并发/TPS、节点/集群分维度，适合和熔断对照。"},
+    {"material": "AFA5培训&AFABoot培训", "page": 46, "summary": "暂停、恢复、重试和断点是状态机案例，但副作用去重与授权仍需另行设计。"},
+    {"material": "K8S与Docker入门", "page": 21, "summary": "Dockerfile可用于区分构建指令与启动命令；ENTRYPOINT并非绝对不可覆盖。"},
+    {"material": "OBASE简介201708", "page": 18, "summary": "性能比较必须核对硬件、应用服务器、数据和工作负载；该页环境不对等，不能直接下12倍结论。"}
+  ]
+}

@@ -1,0 +1,340 @@
+=== 1 ===
+K8S 与 Docker 
+by  李儒汉
+
+=== 2 ===
+
+
+=== 3 ===
+目录
+Docker基于容器技术的轻量级虚拟化解决方案
+• Docker是容器引擎， 把Linux的cgroup、 namespace等容器底层技术进行封装抽象（后面会介绍此两种技术） ， 为用户提供了创建和管理容器的便捷界面（包括命令行和API）
+• Docker 是一个开源项目， 诞生于 201 3 年初， 基于Google 公司  推出的 Go 语言实现
+• 微软， 红帽Linux， IBM， Oracle等主流IT厂商已经在自己的产品里增加对Docker的支持。
+• Google 每周启动超过20亿个容器进行业务服务， 于上个世纪90年代已经开始大规模使用容器技术
+
+=== 4 ===
+一般的开发部署流程
+（仅包括纯技术部分）
+
+安装AFA5组件
+安装数据库
+分配网络
+搭建开发环境
+
+编码
+测试
+版本管理
+开发测试 
+
+安装AFA5组件
+安装数据库
+分配网络
+上线投产
+
+
+步骤重复
+
+=== 5 ===
+特性
+虚拟机 
+容器
+隔离级别
+操作系统级别
+进程级
+隔离策略
+Hypervisor
+CGroups
+系统资源
+5~15%
+0~5%
+启动时间
+分钟级别
+秒级
+镜像储存
+GB-TB
+KB-MB
+集群规模
+上百个
+上万
+高可用方案
+备份、容灾、迁移
+弹性、负载、动态
+
+=== 6 ===
+Build（构建镜像） ： 镜像就像是集装箱，包含文件以及运行环境等等资源；
+
+
+Ship（运输镜像） ：在宿主机和仓库间进行运输，这里仓库就像是超级码头；
+
+
+Run （运行镜像） ：运行的镜像就是一个容器，容器就是运行程序的地方。
+
+=== 7 ===
+Docker 架构
+模块1：Docker 客户端
+模块2：Docker 服务端
+模块3：镜像仓库
+	Docker 客户端通过 socket 或者 restful API 和 Docker 服务端的 Docker daemon 交互，进行诸如拉起容器等操作。服务端根据需要向相关仓库获取镜像。
+
+
+
+
+
+
+
+
+
+
+
+镜像和容器区别？
+
+=== 8 ===
+以docker为单位的开发测试部署流程,简化了环境搭建的步骤,提高了资源利用效率和开发测试部署的速度,降低了迁移的成本
+
+=== 9 ===
+
+
+=== 10 ===
+一个K8S系统，通常称为一个K8S（Cluster）。
+
+
+K8S集群（Cluster）
+Master节点
+Node节点
+Node节点
+Node节点
+Node节点
+。。。
+这个集群主要包括两个部分：
+
+一个Master节点（主节点）
+一群Node节点（计算节点）
+
+=== 11 ===
+K8S集群（Cluster）
+
+Node节点
+Node节点
+Node节点
+Node节点
+。。。
+Master节点
+
+API SERVER
+Scheduler
+Controller
+manager
+etcd
+
+=== 12 ===
+K8S集群（Cluster）
+Master节点
+Node节点
+Node节点
+。。。
+
+Node节点
+Docker
+Kubelet
+Kube-proxy
+Fluented
+Pod
+Pod
+Pod
+Pod
+Pod
+Pod
+Pod
+Pod
+
+=== 13 ===
+
+
+=== 14 ===
+
+
+=== 15 ===
+
+
+=== 16 ===
+
+
+=== 17 ===
+
+
+=== 18 ===
+Why Docker
+比虚拟机轻量，启动和消耗资源比虚拟机少。
+镜像化能够保证环境一致，有力支持开发运维一体化。
+技术成熟，社区活跃。
+
+=== 19 ===
+Docker 常用命令
+docker build –t ${repository:tag} .  创建新镜像
+docker tag ${repository:tag} ${repository:newTag}  镜像重命名
+docker images  列举所有镜像
+docker push ${repository:tag}  推镜像
+docker pull ${repository:tag}  拉镜像
+
+
+docker run –t ${repository:tag} ${CMD}拉起容器
+docker exec –it ${containerId} /bin/sh 进入容器
+docker ps –a 列举所有容器
+
+=== 20 ===
+Docker 常用命令
+docker save –o image.tar ${imageId1},${imageId2},${imageId3}  导出镜像，对应load导入
+docker export –o container.tar ${containerId1},${containerId2},${containerId3}  导出容器，对应import导入，import导入之后还需要run命令拉起
+
+=== 21 ===
+Dockerfile 常用配置
+FROM 提供基础镜像
+ARG 传入参数
+LABEL key_value对
+ENV 环境变量
+COPY，ADD
+   i.e. COPY + 目录或文件,ADD + 压缩文件
+RUN 运行命令行
+ENTRYPOINT，CMD 启动命令
+   i.e. ENTRYPOINT 命令不可变  CMD 命令可以替换
+        也可以ENTRYPOINT+命令，CMD+相关命令参数
+
+=== 22 ===
+Dockerfile 例子1
+创建镜像时传参写法参考
+
+=== 23 ===
+Dockerfile 例子2
+
+=== 24 ===
+Why K8S
+满足容器化afa项目需求
+脱胎于Google内部的云管理平台，有许多先进的技术理念。
+技术成熟，社区活跃。
+
+=== 25 ===
+K8S架构简介
+etcd 存储k8s配置和状态等原数据
+API Server 处理客户端，节点等的restful请求
+Scheduler 调度模块
+Controller Manager 控制模块，包含比如监控容器状态，重启容器或者水平扩容等
+
+
+Kubelet 管理工作节点上的容器
+Kube-proxy 网络转发
+Container Runtime 容器真正运行时候的环境
+
+=== 26 ===
+
+
+=== 27 ===
+K8S 资源概念
+node 安装K8S并加入了集群的物理节点（宿主机）
+master 主节点，一般每个集群只有一个主节点，主节点上运行着etcd， API Server ， Scheduler， Controller Manager 等重要模块。
+pod K8S基本调度单位，单个pod里面的容器共享数据卷和网络等资源。
+label 标签，用于查询，过滤要获取的资源，进行资源对应。  
+volume 数据卷，建立挂载点便于pod和物理节点资源共享，pod里面的容器也通过数据卷进行文件资源共享。
+
+=== 28 ===
+volume
+emptyDir,hostPath,nfs,awsElasticBlockStore,rbd…
+常用：emptyDir,hostPath
+volume
+
+
+pod1
+dir1
+pod2
+dir2
+
+=== 29 ===
+emptyDir
+K8S 会创建一个临时目录。
+volume 被 delete 掉，临时目录的内容也会被 delete 掉。
+配置范例:
+           emptyDir:{}
+
+=== 30 ===
+hostPath
+对宿主机目录进行映射，便于使用宿主机上的资源。
+volume 被 delete 掉，宿主机上的目录不会被清。
+配置范例:
+           hostPath:
+                path: /etc/localtime
+
+=== 31 ===
+K8S 资源概念
+namespace 进行资源隔离，便于管理，命名空间默认是default。
+
+rs (replication) 无状态的pod集合，保证与label selector匹配的pod数量维持在期望状态。 
+   e.g. 同一时刻起5个微服务名为IBS的afa容器。
+
+svc (service) 服务，端口外暴和映射，负载均衡等功能。
+   i.e. pod在K8S集群ip是不固定的，需要有一个代理来做转发和负载均衡。
+
+deployment K8S进行调度的主要依据。使集群状态在一个可控的速度下逐步更新成所期望的集群状态。用于灰度升级等场景，保证某一时刻有相当数量的副本提供服务。（一般不会只是创建一个 pod 资源，要创建deployment，里面有对于pod进行描述，常和 rs 一起使用）
+
+statefulset 有状态的pod集合，e.g. 用于zookeeper集群容器化搭建。
+
+=== 32 ===
+service
+ClusterIP,NodePort,ExternalName,LoadBalancer…
+常用：ClusterIP(集群内),NodePort(集群外)。
+服务名相当于一个域名，K8S 集群内部可以通过这个域名进行
+  socket 通信。
+  使用例子:
+          <ip>${serviceName}</ip>
+          <port>8889</port>
+
+=== 33 ===
+ClusterIP
+默认的service类型，如果没有配置type，则为ClusterIP
+
+=== 34 ===
+NodePort
+外暴的端口要在30000以上。
+外网可以通过${eachNodeIP}:${nodePort}
+
+=== 35 ===
+K8S常用命令
+kubectl apply –f yamlFileName  创建yaml文件声明的资源
+kubectl delete –f yamlFileName 删除yaml文件声明的资源
+kubectl get node/pod/rs/deployment/svc/statefulset –o wide [--all-namespaces=true][--namespace=default] 获取资源情况
+
+
+
+
+
+kubectl describe pod/rs/deployment/svc/statefulset [--all-namespaces=true][--namespace=default] 获取资源详细情况
+kubectl exec ${podId} –it /bin/sh 进入容器
+kubectl logs ${podId} 打印出容器的标准输出或标准错误输出。常用于pod拉起失败无法进入容器时候debug
+
+=== 36 ===
+yaml文件例子1
+
+=== 37 ===
+yaml文件例子2
+
+=== 38 ===
+资料参考
+K8S 官网：
+   https://kubernetes.io/
+Docker 官网：
+   https://docs.docker.com/
+各种版本搜索引擎
+
+=== 39 ===
+资料参考
+
+=== 40 ===
+资料参考
+
+=== 41 ===
+资料参考
+
+=== 42 ===
+资料参考
+
+=== 43 ===
+再   见

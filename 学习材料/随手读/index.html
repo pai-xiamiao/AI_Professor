@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>随手读 · 一条 API 测试通过，证明了什么？</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f8f7f3;
+      --ink: #212b2a;
+      --muted: #516365;
+      --accent: #245e58;
+      --line: #cbd8d4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #1b2423;
+        --ink: #eef3ef;
+        --muted: #b6c8c4;
+        --accent: #9ed9ca;
+        --line: #506663;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.8 system-ui, -apple-system, "PingFang SC", sans-serif;
+    }
+    main {
+      max-width: 43rem;
+      margin: auto;
+      padding: clamp(1.25rem, 6vw, 3.5rem);
+    }
+    h1 { font-size: clamp(1.65rem, 5vw, 2.4rem); line-height: 1.3; }
+    h2 { font-size: 1.05rem; margin: 1.6rem 0 0.4rem; }
+    p { margin: 0.55rem 0; }
+    a { color: var(--accent); overflow-wrap: anywhere; }
+    .meta, footer { color: var(--muted); font-size: 0.94rem; }
+    .takeaway {
+      border-inline-start: 3px solid var(--accent);
+      padding-inline-start: 0.9rem;
+      font-weight: 650;
+    }
+    .flow { color: var(--accent); font-weight: 600; }
+    details, footer { border-block-start: 1px solid var(--line); margin-top: 1.6rem; padding-top: 0.8rem; }
+    summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <header>
+        <p class="meta">随手读 · 第一期 · 约 5 分钟</p>
+        <h1>一条 API 测试通过，证明了什么？</h1>
+        <p class="takeaway">测试通过，只能证明它检查的事情成立。检查响应内容和检查数据落库，是两条不同的断言。</p>
+      </header>
+      <section>
+        <h2>先看请求经过哪里</h2>
+        <p>FastAPI 官方最小示例把应用直接交给 <code>TestClient</code>。测试发出一次 GET 请求，路由返回一个固定对象，测试再检查状态码和 JSON。整条路径在测试进程内完成。</p>
+        <p class="flow">测试请求 → FastAPI 路由 → 响应 → 断言</p>
+        <p>沿着这条路径看，官方示例确实验证了路由响应，路由里也没有数据库步骤。以后读别人的测试时，可以先找两件事：代码实际经过哪里，断言实际看到了什么。</p>
+      </section>
+      <section>
+        <h2>放到我们的任务系统</h2>
+        <p>如果创建任务的接口返回成功和一个任务 ID，浏览器就可以显示提交结果。要确认任务已经保存，可以在响应之后用新的数据库会话按 ID 查询，再断言查到了预期的那一行。这样，响应和持久化各有自己的证据。第一期的入口验证就会用到这个区别。</p>
+      </section>
+      <details>
+        <summary>有空再想一题</summary>
+        <p>假如接口返回了成功和一个 ID，但查库时没有这条任务，你会先检查接口中的哪一步？在心里想一下就可以。</p>
+      </details>
+      <footer>
+        <p>来源为 FastAPI 公开教程，2026 年 11 月 25 日查阅。卡片转述官方最小示例，落库场景为项目改编。FastAPI 和 HTTPX 的实际版本在入口验证时登记。</p>
+        <a href="https://fastapi.tiangolo.com/tutorial/testing/#using-testclient">FastAPI 官方教程 · Using TestClient</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

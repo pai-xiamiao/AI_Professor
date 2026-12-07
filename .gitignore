@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration and runtime state
+config/notification.toml
+config/google-oauth-client.json
+state/
+logs/
+

@@ -1,0 +1,401 @@
+===== PAGE 1 =====
+
+简简
+JVM
+林林
+
+===== PAGE 2 =====
+
+大大
+11 JVM 林林
+2 JVM 体体体体
+3 JVM 体体体体
+4 JVM 体体体体体体
+15 JVM 林林林林林林林
+16 JVM 林林林林林林林
+
+===== PAGE 3 =====
+
+大大
+JVM
+HotSpot VM （ SUN -> Oracle （
+Jrockit VM （ BEA -> Oracle （
+J9 VM （ IBM （
+
+===== PAGE 4 =====
+
+大大
+11 JVM 林林
+2 JVM 体体体体
+3 JVM 体体体体
+4 JVM 体体体体体体
+15 JVM 林林林林林林林
+16 JVM 林林林林林林林
+
+===== PAGE 5 =====
+
+JVM 体体体体
+
+===== PAGE 6 =====
+
+大大
+11 JVM 林林
+2 JVM 体体体体
+3 JVM 体体体体
+4 JVM 体体体体体体
+15 JVM 林林林林林林林
+16 JVM 林林林林林林林
+
+===== PAGE 7 =====
+
+JVM 体体体体
+（ 1 （ JVM （（（（（
+（（（（（ Java （（（（（（ JVM （（（（（（（（（（（（（ public static void main(String[] args) （
+（（ class （（（（（ JVM （（（（（（（
+（ 2 （ JVM （（（（（
+main() （（（（（（（（（（（（（（（（（（（（（（（（（（（ JVM （（（（（（（（（（（（（（（（（（（ main() （（（
+（（（（（（（（（（（（ JVM （（（（（ java （（（（（（（（（（（（（（（（（（（（
+（ 3 （ JVM （（（（（
+（（（（（（（（（（（（（（（（（ JVM （（（（（（（（（（（（（（ （（（（（（ Runtime （（（ System.exit()
+（（（（
+
+===== PAGE 8 =====
+
+大大
+11 JVM 林林
+2 JVM 体体体体
+3 JVM 体体体体
+4 JVM 体体体体体体
+15 JVM 林林林林林林林
+16 JVM 林林林林林林林
+
+===== PAGE 9 =====
+
+JVM 体体体体体体
+（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+（ JVM （（（（（（（（（（（（（（（（（（（（ => （（（（（（（（（（（
+（（（（（（（（（（
+
+===== PAGE 10 =====
+
+JVM 体体体体体体 - 体体体体体
+（ 1 （（（
+装装装装装装装装装装装装装装装装装装 JVM 装装 JVM 装装装装装装装装 ClassLoader 装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装
++ 装装 +ClassLoader 装装 ID 装
+（ 2 （（（
+装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装 装装装装装装装装 JVM 装装装装装装装装装装装装装装装装装装装装装装装装装装
+装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装 public 装 private 装装装装装装装装装
+NoSuchMethodError 装 NoSuchFieldError 装装装装装装
+（ 3 （（（（
+装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装装
+装装装 new 装装装装装装装装装装装装装装装装装装装装装 JVM 装装装装装装装装装装装装装
+
+===== PAGE 11 =====
+
+JVM 体体体体体体 - 体体体
+
+===== PAGE 12 =====
+
+JVM 体体体体体体 - 体体体
+（（ JVM （（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+（（（ JVM （（（（（（（（（（（（（（（（（（ Java （（（（（（（（（（
+ClassLoader （（（（（
+（（ （（（（（（（（（
+(1) Bootstrap ClassLoader
+装装 JVM 装装 ClassLoader 装装装装 C++ 装装装装 JVM 装装装装装装装 ClassLoader 装装装装 ClassLoader 装装
+$JAVA_HOME 装 jre/lib/rt.jar 装 Sun JDK 装装装装装装装 class 装装装装装装装装 jar 装装装装 java 装装装装装装装装装装装装装装
+(2) Extension ClassLoader
+JVM 装装 classloader 装装装装装装装装装装 jar 装
+(3) System ClassLoader
+JVM 装装 classloader 装装装装装装装装装装装 Classpath 装装 jar 装装装装装装装 Sun JDK 装 ClassLoader 装装装装装装
+AppClassLoader 装
+(4) User-Defined ClassLoader
+User-DefinedClassLoader 装 Java 装装装装装装 ClassLoader 装装装装装装装装 ClassLoader 装装装装装装装
+ClassLoader 装装装装装装 Classpath 装装 jar 装装装装
+
+===== PAGE 13 =====
+
+大大
+11 JVM 林林
+2 JVM 体体体体
+3 JVM 体体体体
+4 JVM 体体体体体体
+15 JVM 林林林林林林林
+16 JVM 林林林林林林林
+
+===== PAGE 14 =====
+
+JVM 体体体体体体体
+
+===== PAGE 15 =====
+
+JVM 体体体体体体体
+（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+（ 1 （（（（（（（（ JVM
+（ 2 （（（（（ JIT （（（（（ JVM
+（ 3 （（（（（（（（（ Sun （ HotspotJVM （（（（（（（（（（（（（ JVM （（（（ JVM （（（（（（（（（（（（（
+（ 4 （（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+
+===== PAGE 16 =====
+
+大大
+11 JVM 林林
+2 JVM 体体体体
+3 JVM 体体体体
+4 JVM 体体体体体体
+15 JVM 林林林林林林林
+16 JVM 林林林林林林林
+
+===== PAGE 17 =====
+
+JVM 体体体体体体体
+（（（（（（（（（（（（（（（（（（ C （ C++ （（（ Java （（（（（（（（
+（（（（（ ( （ new （（（（（（（（（（（ delete) （（（ JVM （（（（（（（
+（（（（（（（（（（（（（（（（（（（（（（ (new （（（（（（（（（（（
+（（（（（（（（（（ ) （（（（（（（ JVM （（（（（（（（（（（（（（（
+（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（（
+（（（（（（（
+
+===== PAGE 18 =====
+
+JVM 体体体体体体体 - 体体体体
+jvm 的的的的的的的的的的的
+jvm 的的的的的的的的的的的的
+的的的的的的的的的的的的的的的
+的的的的的的的的
+jvm （（（
+class （
+meta-data （
+的的的的的的的的 jvm
+（（（（（（（（
+stack 的的的的的的的的
+的的的的的的的的的的的
+java 的的的的的的的的
+的的的的的的的的的的的
+的的的
+的的的的的的的的的的的
+的的的的的的的的的的的
+的的的
+
+===== PAGE 19 =====
+
+JVM 体体体体体体体 - 体体体体
+
+===== PAGE 20 =====
+
+JVM 体体体体体体体 -HEAP
+Old Generation Young Generation
+S1
+S0
+Tenured （（（（（ Jvm HeapE Sdpeanc（e（（（（（ （（
+（（（（
+（（ 1 （
+2 （
+-Xmx/-Xms
+-XX:SurvivorRatio （（（（（（（ Eden （（
+Survivor （（（（（（（
+-XX:NewRatio( （（（（（（（（（（（ )
+
+===== PAGE 21 =====
+
+JVM 体体体体体体体 - 体体体体体体
+• bump-the-pointer
+– JVM 内内内内内内内内 P 内内内内内内内内内内内内内内内内内内内内内内内内内内内
+内内内内内内内内内内内内内内内内内内内内内“内”内内内内内内 P 内内内内内内内内内
+• TLAB （ Thread-Local Allocation Buffers （
+– 内内内内内内内内内内内内内内内内内内内内内内内内内内内内
+– 内内 TLAB 内内 bump-the-pointer 内内内内内内
+– 内内内内内内内内内内内内内内内内内内内内
+
+===== PAGE 22 =====
+
+JVM 体体体体体体体 - 体体体体体体
+• （（（（（
+– 内内内内内 Eden 内内内内
+– 内内内内内内内内内内
+– 内内内内内内内内内内内内内
+– class 内内内内内内 jvm 内内内内内内内内
+
+===== PAGE 23 =====
+
+JVM 体体体体体体体 -GC 体体
+• GC （（（
+– 内内内 (live object) 内内内内内内内
+– 内内内内 (garbage/dead object) 内内内内内内内内内
+– 内内内内内内内内内内内内内内内内内内内内
+• GC （（（
+– 内内内内
+– 内内内内内内内内内内内
+– 内内内内内内内
+
+===== PAGE 24 =====
+
+JVM 体体体体体体体 -GC 体体
+•
+对对对对对对对
+–
+引引引引引引 Reference Counting 引
+•
+新新新新 +1 新新新新新 -1
+•
+新新新新新新新新新新
+•
+新新新新新新新新新新新新新新新新新新 GC 新新新新
+–
+引引引引引引 GC Roots Tracing 引
+•
+新新新新新新新“ GC Roots” 新新新新新新新新新新新新新新新新新新新 GC Roots 新新新新新新新新新新新新新新新新新新新
+新新新新 dead
+•
+Java 新 C# 新新新新新
+•
+Java 对对对对
+–
+引引引引 Strong Reference 引
+•
+Object o = new Object(); 新新新新新新新新新新新新新新
+–
+引引引引 Soft Reference 引
+•
+新新新新新新新新新新新新新新新新新新 cache 新新
+–
+引引引引 Weak Reference 引
+•
+新新新新新新新新新新新新新新新新新新新
+–
+引引引引 Phantom Reference 引
+•
+新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新
+
+===== PAGE 25 =====
+
+JVM 体体体体体体体 -GC 体体
+• （（（（ (Copying)
+（（（
+（（（（
+（（（（
+（（（（（
+（（（（
+（（（（
+
+===== PAGE 26 =====
+
+JVM 体体体体体体体 -GC 体体
+• （（ - （（ (Mark-Sweep)
+（（（（
+（（（（
+（（（（（
+（（（（
+（（（
+
+===== PAGE 27 =====
+
+JVM 体体体体体体体 -GC 体体
+• （（ - （（ (Mark-Compact)
+（（（（
+（（（（
+（（（（（
+（（（（
+（（（
+
+===== PAGE 28 =====
+
+JVM 体体体体体体体 -GC 体体
+• （（（（（（ (Generational Collection)
+– 新新新新新新新新新新新新新新新新新新新新新新新新新新
+– 新新新新新新新新新新新新新新新新新新新新新新新新新新新新新新“新新 - 新新”新“新新 - 新新”新新
+新新新新
+
+===== PAGE 29 =====
+
+JVM 体体体体体体体 - 体体体体体
+• Serial 内内内内内内内内内内内内内内内
+-XX:+UseSerialGC
+• SerialOld 内 SerialOld 内内内内 Client 内内内内内内内内内内内内内内
+内 -XX:+UseSerialOldGC
+
+===== PAGE 30 =====
+
+JVM 体体体体体体体 - 体体体体体
+• ParNew 内 Serial 内内内内内内内内内
+-XX:+UseParNewGC
+
+===== PAGE 31 =====
+
+JVM 体体体体体体体 - 体体体体体
+• Parallel Scavenge 内 mark-compact 内 内内内内内内内内内内内内
+-XX:+UseParallelGC
+内内内
+• Parallel Old 内 mark-compact 内 内内内内内内内内内内内内内内内内内
+内内内内内内内内内内内内内内内内内内 -XX:+UseParallelOldGC
+
+===== PAGE 32 =====
+
+JVM 体体体体体体体 - 体体体体体
+• CMS 内 CMS 内内内内内内内内 ( 内内内内内内 ) 内内内内内内内内内内内内内内内内
+内内内内 - 内内内内
+-XX:+UseConcMarkSweepGC
+
+===== PAGE 33 =====
+
+JVM 体体体体体体体 - 体体体体体
+（（（
+Serial
+ParNew Parallel Scavenge
+G1
+（（（
+CMS Serial Old Parallel Old
+
+===== PAGE 34 =====
+
+JVM 体体体体体体体 - 体体体体体
+
+===== PAGE 35 =====
+
+JVM 体体体体体体体 -GC 体体
+
+===== PAGE 36 =====
+
+JVM 体体体体体体体 -GC 体体
+
+===== PAGE 37 =====
+
+JVM 体体体体体体体 -GC 体体
+
+===== PAGE 38 =====
+
+JVM 体体体体体体体 -GC 体体
+
+===== PAGE 39 =====
+
+JVM 体体体体体体体 - 体体体体
+• JConsole
+
+===== PAGE 40 =====
+
+JVM 体体体体体体体 - 体体体体
+• JVisualVM
+
+===== PAGE 41 =====
+
+JVM 体体体体体体体 - 体体体体
+• （（（（（
+– Jstack 内内内内内内内内 java stack 内 native stack 内内内内内内内
+内 java 内内内内内内 hang 内内 jstack 内内内内内
+– Jinfo 内内内 java 内内内内内内内
+– Jmap 内内内 java 内内 heap 内内内内内内内内内内内内 dump 内内
+hprof 内内内内内内内内内内内内内
+– Jstat 内内内 gc 内内内内内
+
+===== PAGE 42 =====
+
+书书书书
+
+===== PAGE 43 =====
+
+简简
+JVM
+Q&A

@@ -1,0 +1,336 @@
+===== PAGE 1 =====
+
+K8S 与 Docker
+by 李李李
+
+===== PAGE 2 =====
+
+
+
+===== PAGE 3 =====
+
+目目
+• Docker 基基基基基基基基基基基基基基基基基
+• Docker 基基基基基基 基 Linux 基 cgroup 基 namespace 基基基基基基基基基基基基基基基基基基基基
+基基基基基 基 基基基基基基基基基基基基基基基基基基基基基基基基基 API 基
+• Docker 基基基基基基基基 基基基 201 3 基基基 基基 Google 基基 基基基 Go 基基基基
+• 基基基 基基 Linux 基 IBM 基 Oracle 基基基 IT 基基基基基基基基基基基基基基 Docker 基基基基
+• Google 基基基基基基 20 基基基基基基基基基基基 基基基基基 90 基基基基基基基基基基基基基基基
+
+===== PAGE 4 =====
+
+一一一一一一一一一
+一一一一一一一一一一
+安安安安安安 安安安安 安安安安
+安安 AFA5 安安 安安 安安 AFA5 安安
+安安安安安
+安安安安安 安安
+安安安安
+安安安安 安安安安
+安安安安
+
+===== PAGE 5 =====
+
+特特 特特特 特特
+安安安安 安安安安安安 安安安
+安安安安 Hypervisor CGroups
+安安安安 5~15% 0~5%
+安安安安 安安安安 安安
+安安安安 GB-TB KB-MB
+安安安安 安安安 安安
+安安安安安 安安安安安安安安 安安安安安安安安
+
+===== PAGE 6 =====
+
+Build （（（（（（ （ （（（（（（（（（（（（（
+（（（（（（（（（（（
+Ship （（（（（（ （（（（（（（（（（（（（（（
+（（（（（（（（（（（
+Run （（（（（（ （（（（（（（（（（（（（（
+（（（（（（（（（（（
+
+===== PAGE 7 =====
+
+Docker 目目
+• 模模 1 模 Docker 模模模
+• 模模 2 模 Docker 模模模
+• 模模 3 模模模模模
+Docker 模模模模模 socket 模模 restful API 模 Docker 模模模模 Docker daemon 模模模模模模模模模模模模模模模模模模模模模模模模模模模模模模模模
+安安安安安安安安
+
+===== PAGE 8 =====
+
+• （ docker （（（（（（（（（（（（ , （（（（（（（（（（ , （（（（（（（（（（（（（（（
+（（（（ , （（（（（（（（
+
+===== PAGE 9 =====
+
+
+
+===== PAGE 10 =====
+
+• 基基 K8S 基基基基基基基基基
+K8S 基基基 Cluster 基
+K8S 基 Cluster 基基
+Master 安安
+基基基基基基基基基基基基基
+• 基基 Master 基基基基基基基
+• 基基 Node 基基基基基基基基
+Node Node Node Node
+安安安
+安安 安安 安安 安安
+
+===== PAGE 11 =====
+
+K8S 基基基 Cluster 基
+Master 安安
+API Controller
+Scheduler
+SERVER manager
+etcd
+Node 安安 Node 安安 Node 安安 安安安 Node 安安
+
+===== PAGE 12 =====
+
+K8S 基基基 Cluster 基
+Master 安安
+Node
+Node 安安
+安安
+Pod Pod Pod Pod
+Pod
+Pod Pod Pod 安安安
+Kube-
+Docker Kubelet Fluented
+proxy Node
+安安
+
+===== PAGE 13 =====
+
+
+
+===== PAGE 14 =====
+
+
+
+===== PAGE 15 =====
+
+
+
+===== PAGE 16 =====
+
+
+
+===== PAGE 17 =====
+
+
+
+===== PAGE 18 =====
+
+Why Docker
+• 基基基基基基基基基基基基基基基基基基基基
+• 基基基基基基基基基基基基基基基基基基基基基基基基
+• 基基基基基基基基基基
+
+===== PAGE 19 =====
+
+Docker 目目目目
+• docker build –t ${repository:tag} . 安安安安安
+• docker tag ${repository:tag} ${repository:newTag} 安安安安安
+• docker images 安安安安安安
+• docker push ${repository:tag} 安安安
+• docker pull ${repository:tag} 安安安
+• docker run –t ${repository:tag} ${CMD} 安安安安
+• docker exec –it ${containerId} /bin/sh 安安安安
+• docker ps –a 安安安安安安
+
+===== PAGE 20 =====
+
+Docker 目目目目
+• docker save –o image.tar ${imageId1},${imageId2},${imageId3} 基基基基基基基
+load 基基
+• docker export –o container.tar ${containerId1},${containerId2},$
+{containerId3} 基基基基基基基 import 基基基 import 基基基基基基基 run 基基基基
+
+===== PAGE 21 =====
+
+Dockerfil(cid:13)e 目目目目
+•
+FROM 基基基基基基
+•
+ARG 基基基基
+•
+LABEL key_value 基
+•
+ENV 基基基基
+•
+COPY 基 ADD
+i.e. COPY + 基基基基基 ,ADD + 基基基基
+•
+RUN 基基基基基
+•
+ENTRYPOINT 基 CMD 基基基基
+i.e. ENTRYPOINT 基基基基基 CMD 基基基基基基
+基基基 ENTRYPOINT+ 基基基 CMD+ 基基基基基基
+
+===== PAGE 22 =====
+
+Dockerfil(cid:13)e 目目 1
+安安安安安安安安安安安
+
+===== PAGE 23 =====
+
+Dockerfil(cid:13)e 目目 2
+
+===== PAGE 24 =====
+
+Why K8S
+• 基基基基基 afa 基基基基
+• 基基基 Google 基基基基基基基基基基基基基基基基基基基基
+• 基基基基基基基基基基
+
+===== PAGE 25 =====
+
+K8S 目目目目
+• etcd 存存 k8s 存存存存存存存存存
+• API Server 存存存存存存存存存存 restful 存存
+• Scheduler 存存存存
+• Controller Manager 存存存存存存存存存存存存存存存存存存存存
+存存存存存存存
+• Kubelet 存存存存存存存存存存
+• Kube-proxy 存存存存
+• Container Runtime 存存存存存存存存存存存
+
+===== PAGE 26 =====
+
+
+
+===== PAGE 27 =====
+
+K8S 目目目目
+• node 基基 K8S 基基基基基基基基基基基基基基基基
+• master 基基基基基基基基基基基基基基基基基基基基基基基基基 etcd 基 API Server 基
+Scheduler 基 Controller Manager 基基基基基基
+• pod K8S 基基基基基基基基基 pod 基基基基基基基基基基基基基基基基基
+• label 基基基基基基基基基基基基基基基基基基基基基基基基
+• volume 基基基基基基基基基基基 pod 基基基基基基基基基基 pod 基基基基基基基基基基基基基基基基基基基基
+
+===== PAGE 28 =====
+
+vo(cid:13)ume
+• emptyDir,hostPath,nfs,awsElasticBlockStore,rbd…
+• 基基基 emptyDir,hostPath
+pod1 pod2
+dir1 dir2
+volume
+
+===== PAGE 29 =====
+
+emptyDir
+• K8S 存存存存存存存存存存
+• volume 存 delete 存存存存存存存存存存存存 delete 存存
+• 存存存存 :
+emptyDir:{}
+
+===== PAGE 30 =====
+
+hostPath
+• 存存存存存存存存存存存存存存存存存存存存存存存
+• volume 存 delete 存存存存存存存存存存存存存存
+• 存存存存 :
+hostPath:
+path: /etc/localtime
+
+===== PAGE 31 =====
+
+K8S 目目目目
+•
+namespace 进进进进进进进进进进进进进进进进进进进 default 进
+•
+rs (replication) 进进进进 pod 进进进进进进 label selector 进进进 pod 进进进进进进进进进进
+e.g. 进进进进进 5 进进进进进进 IBS 进 afa 进进进
+•
+svc (service) 进进进进进进进进进进进进进进进进进进进
+i.e. pod 进 K8S 进进 ip 进进进进进进进进进进进进进进进进进进进进进进进
+•
+deployment K8S 进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进进
+进进进进进进进进进进进进进进进进进进 pod 进进进进进进 deployment 进进进进进进 pod 进进进进进进进 rs 进进进进进
+•
+statefulset 进进进进 pod 进进进 e.g. 进进 zookeeper 进进进进进进进进
+
+===== PAGE 32 =====
+
+service
+• ClusterIP,NodePort,ExternalName,LoadBalancer…
+• 基基基 ClusterIP( 基基基 ),NodePort( 基基基 ) 基
+• 基基基基基基基基基基基 K8S 基基基基基基基基基基基基基基
+socket 基基基
+基基基基 :
+<ip>${serviceName}</ip>
+<port>8889</port>
+
+===== PAGE 33 =====
+
+C(cid:13)usterIP
+• 存存存 service 存存存存存存存存存 type 存存存 ClusterIP
+
+===== PAGE 34 =====
+
+NodePort
+• 存存存存存存存 300000 存存存
+• 存存存存存存 ${eachNodeIP}:${nodePort}
+
+===== PAGE 35 =====
+
+K8S 目目目目
+•
+kubectl apply –f yamlFileName 李李 yaml 李李李李李李李
+•
+kubectl delete –f yamlFileName 李李 yaml 李李李李李李李
+•
+kubectl get node/pod/rs/deployment/svc/statefulset –o wide [--all-
+namespaces=true][--namespace=default] 李李李李李李
+•
+kubectl describe pod/rs/deployment/svc/statefulset [--all-namespaces=true][--
+namespace=default] 李李李李李李李李
+•
+kubectl exec ${podId} –it /bin/sh 李李李李
+•
+kubectl logs ${podId} 李李李李李李李李李李李李李李李李李李李李李 pod 李李李李李李李李李李李李 debug
+
+===== PAGE 36 =====
+
+yam(cid:13) 目目目目 1
+
+===== PAGE 37 =====
+
+yam(cid:13) 目目目目 2
+
+===== PAGE 38 =====
+
+资资资资
+• K8S 基基基
+httpps://kubernetes.io/
+• Docker 基基基
+httpps://docs.docker.com/
+• 基基基基基基基基
+
+===== PAGE 39 =====
+
+目目目目
+
+===== PAGE 40 =====
+
+目目目目
+
+===== PAGE 41 =====
+
+目目目目
+
+===== PAGE 42 =====
+
+目目目目
+
+===== PAGE 43 =====
+
+再 再

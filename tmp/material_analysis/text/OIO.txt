@@ -1,0 +1,472 @@
+===== PAGE 1 =====
+
+
+
+===== PAGE 2 =====
+
++ 在在在在在在“在”在在在在 1984 在在 C 在在在在在在在在在 “在”在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在
+
+===== PAGE 3 =====
+
++ I/O 是是是是是是是是是是是是是是是是是是是是是是是 I/O 是是是是是是是是是是是是是是是是是是是是是是
+是是是是是是是是是是是是是是是是是是是是是是是 I/O 是是是是是是是是是是是是是是是是是是是是是 .
++ 是 Java 是是是是是是是是是是 I/O 是是是是是是是“是是 stream 是”是是是是是是是是是是是是是是是
+是是是是
+数
+数 数
+数 数 数
+数
+数
+
+===== PAGE 4 =====
+
++ 一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一
+一一一一一一一一一一一一一一一一一一一一一一一
++ 一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一
+一一一一一一一一一一一一一一一一一一一一一一一 I/O 一一一一一一一一一一一一一一一一
+一一一一一一一
+
+===== PAGE 5 =====
+
+输 输 输 输 输 输 输
+输 输
+数 数
+数 数 数
+数 数
+输 输 输 输 输
+输 输 输 输 输
+
+===== PAGE 6 =====
+
++ 在 Java 在在在在在在在在在在在 java.io 在在在在在在在在在在在在在在在在在 / 在在在在在在在在在在 / 在在
+在在在在在在 java.lang 在在在在在在在在在在在在在在在在在在 java.io 在在在在在在在在在
++ I/O 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
++ I/O 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在
+
+===== PAGE 7 =====
+
++ 在在在在在在在在在在 I/O 在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在
++ 在在在在在在在在在在在在在在在在在在在在在在在在 I/O 在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在
++ 在在在在在在在在在在 I/O 在在在在在在在在在在在在在在在
+
+===== PAGE 8 =====
+
++ 在在在在在在在在在在在在在在在
++ 在在在
+一 InputStream 一 OutputStream 一一一一一一一一一一一一一
+(byte) 一一一一一一一一
++ 在在在
+一 Reader 一 Writer 一一一一一一一一一一 16 一一 Unicode 一一一一一一
+一一一一一一一一
+
+===== PAGE 9 =====
+
+StringBufferInputStream
+SequenceInputStream
+ByteArrayInputStream
+InputStream
+FileInputStream
+BufferedInputStream
+PipedInputStream
+FilterInputStream LineNumberInputStream
+PushbackInputStream
+RandomAccessFile
+DataInputStream
+java.lang.Object
+StreamTokenizer
+File
+ByteArrayOutputStream
+FileDescriptor
+PipedOutputStream
+OutputStream FileOutputStream
+FilterOutputStream
+DataOutputStream PrintStream BufferOutputStream
+
+===== PAGE 10 =====
+
++ InputStream 类类类类类类类类类类类类类类类类类类
++ 类类 + 类类
++ read() + 类类类类类类类
++ skip() + 类类类类类类类类类
++ available() + 类类类类类类类类类类类
++ mark() + 类类类类类类类类类
++ reset() + 类类类类类类类类类类
++ markSupp
++ 类类类类 boolean 类类类类类类类类类类类类类类
+orted()
++ close() + 类类类
+
+===== PAGE 11 =====
+
++ OutputStream 是是是是是是是是是是是是是是是是是是是
+是是 是是
+write() 是是是是是
+fluush() 是是是是是是是是是是是是是
+close() 是是是
+
+===== PAGE 12 =====
+
+
+
+===== PAGE 13 =====
+
++ Reader 在在在在在在在
+– void close()
+– void mark(int readAheadLimit)
+– boolean markSupported()
+– int read()
+– int read(char[] cbuf)
+– int read(char[] cbuf, int off, int len)
+– boolean ready()
+– void reset()
+– long skip(long n)
++ Writer 在在在在在在在
+– void close()
+– void flush()
+– void write(char[] cbuf)
+– void write(char[] cbuf, int off, int len)
+– void write(int c)
+– void write(String str)
+– void write(String str, int off, int len)
+
+===== PAGE 14 =====
+
+I/O 类类 类 类类
+CharArrayReader
+CharArrayWriter
+类类类类类类类类类类类类类类类类类
+ByteArrayInputStream
+ByteArrayOutputStream
+类类
+StringReader
+StringWriter 类类类类类类类 String 类 StringBuffeer 类
+StringBuffeerInputStream 类类类类类
+PipedReader
+PipedWriter 类类类类类类类类类类类类类类类类类
+类类
+PipedInputStream 类类类类类类类类类类类类类类类类类类
+PipedOutputStream
+
+===== PAGE 15 =====
+
+FileReader
+FileWriter
+文文文文文文文文文文文文文
+文文 FileInputStream
+文文文文
+FileOutputStream
+N/A
+文文文文文文文文文文文文文
+文文 SequenceInputStream
+文文
+N/A
+ObjectInputStream
+文文文文文 文文文文文文
+ObjectOutputStream
+N/A
+DataInputStream 文文文文文文文文文文文文文
+文文文文
+DataOutputStream 文文文文文文
+
+===== PAGE 16 =====
+
+LineNumberReader
+LineNumberInputStream
+类类 类类类类类类类类
+PushbackReader
+PushbackInputStream
+类类 类类“类类 (pushback)” 类类类类类类类
+PrintWriter
+PrintStream
+类类 类类类类类类类类类类类类
+
+===== PAGE 17 =====
+
+BuffeeredReader
+BuffeeredWriter
+BuffeeredInputStream
+文文 文文文文文文文文文文文文文文文文
+BuffeeredOutputStream
+FilterReader
+FilterWriter
+FilterInputStream
+文文文文文文文文文文文文文文文文
+文文
+FilterOutputStream
+文文文文文文
+InputStreamReader
+文文文文
+OutputStreamWriter
+文文文文 文文文文文文文文文文文文文
+文文
+
+===== PAGE 18 =====
+
++ 在在在在在在在在在在在在在在在在在在在在在在在在在 Java 在在在在在在在在
+在在在 FileReader 在 FileWriter 在在在在在
+FileInputStream 在 FileOutputStream 在
+
+===== PAGE 19 =====
+
++ 在在在在在在在在在在在在在在在在 java 在在在在在在在在在在在在在在在在在
+在在在在在
+
+===== PAGE 20 =====
+
++ File 在在在在在在在在在在在 / 在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在 / 在在在在在在在在在
+
+===== PAGE 21 =====
+
+需需需需需需需需需需需 Windows 需需需需需需需需需需需需需需需需需
+需“ \” 需需需需需需 C/C++ 需需需需需“ \” 需需需需需需需需需需
++ c:\jbuilder3\java\bin
++ 需需需需需需需需需需需需需需需需需需需需
++ c:\\jbilder3\\java\\bin
+需需需需需需需需需 / 需需需需需需需需需需 c:/jbilder3/java/bin
+
+===== PAGE 22 =====
+
++ 在 File 在在在在在在在在在在在在在在在在在在在在在在在在在在
++ 在在在在在
+public File(String path) 一
+public File(String path,String name) 一
+public File(File dir,String name) 一
+
+===== PAGE 23 =====
+
++ 在在在在在在
++ String getName( ); // 一一一一一一一一一一一一一一一一
++ String getPath( ); // 一一一一一一一一一一
++ String getAbsolutePath( ); // 一一一一一一一一一一一一
++ String getParent( ); // 一一一一一一一一一一一一一
++ String renameTo(File newName); /* 一一一一一一一一一一一一一一一
+一一一 */
+
+===== PAGE 24 =====
+
++ 在在在在在在
++ boolean exists( ); /* 一一一一 File 一一一一一一一一一一一一 */
++ boolean canWrite( ); // 一一一一一一一一一一
++ boolean canRead( ); // 一一一一一一一一一一
++ boolean isFile( ); /* 一一一一一一一一一一一一一一一一一 */
++ boolean isDirectory( ); /* 一一一一一一一一一一一 */
+
+===== PAGE 25 =====
+
++ 在在在在在在在在在
++ long lastModified( ); /* 一一一一一一一一一一一一一 */
++ long length( ); // 一一一一一一一一一一一一一
++ boolean delete( ); // 一一一一一一
++ 一一一一
++ boolean mkdir( ); /* 一一一一一一一一一一一一一一一一一一一 */
++ String list( ); // 一一一一一一一一一一
+
+===== PAGE 26 =====
+
+方方方方方方 方方方方
+public File(File dir,String name) 方方方方方方方方方方方方方方
+public File(String path,String name) 方方方方方方方方方方方方方方
+public File(String path) 方方方方方方方方方方
+public staticfinal String pathSeparator 方方方方方方方方方方
+public boolean canRead() 方方方方方方方方
+public boolean canWrite() 方方方方方方方方
+public boolean delete() 方方方方
+public boolean equals(Object obj) 方方方方方方方方方方方方方方方
+public boolean exists() 方方方方方方方方方方
+
+===== PAGE 27 =====
+
+public String getAbsolutePath() 类类类类类类类类类
+public String getName() 类类类类类
+public String getParent() 类类类类类类类类
+public String getPath() 类类类类
+public int hashCode() 类类类类类类类
+public nativeboolean isAbsolute() 类类类类类类类类类类
+public boolean isDirectory() 类类类类类类类类类
+public boolean isFile() 类类类类类类类类类
+public long lastModified() 类类类类类类类类类类
+public long length() 类类类类类类
+
+===== PAGE 28 =====
+
+public String[] list(FilenameFilter filter) 方方方方方方方方方方方方方方
+public String[] list() 方方方方方方方方方方方方方
+public boolean mkdir() 方方方方方方方方方方
+public boolean mkdirs() 方方方方方方方方方方方方方方方方
+public static final char pathSeparatorChar 方方方方方方方
+public boolean renameTo(Filedest) 方方方方方方方方方方
+public static final char separatorChar 方方方方方方方
+public String toString() 方方方方方方方方方方
+
+===== PAGE 29 =====
+
++ list 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
++ 在在在在在在在在在在在在在在在在在
+public String[] list(FilenameFilter filter);
+在在在 FilenameFilter 在在在在在在在在在
+boolean accept(File dir,String name);
+
+===== PAGE 30 =====
+
++ 是 是 是 是 是 是 是 7.1 是 是 是 是 是 是 是 是 是 是 是 FileOutputStream 是
+FileInputStream 是 是 是 是 是 是 是 是 InputStream 是
+OutputStream 是是是是是是是是
++ ● InputStream
++ int read()
++ int read(byte buf[])
++ int read(byte buf[],int offset, int length)
++ close()
+
+===== PAGE 31 =====
+
++ ● OutputStream
++ int write(int c)
++ int write(byte buf[])
++ int write(byte buf[],int offset,int length)
++ close()
+
+===== PAGE 32 =====
+
++ 是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是
+DataInputStream 是 DataOutputStream 是 是 是 是 是 是 是 是
+DataInputStream 是 DataOutputStream 是 是 是 是 是 是 是 是
+(InputStream) 是是是是 (OutputStream) 是是是是是是是是是是是是是是是是是是
+(File) 是是是是是是是
+
+===== PAGE 33 =====
+
++ 是是 InputStream/OutputStream 是 Reader/Writer 是是是是是是是是
+是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是
+是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是
++ Java 是 是 是 是 是 是 RandomAccessFile 是 是 是 是 是 是 是 是 是 是 是 是 是 是 是 是
+RandomAccessFile 是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是“是
+是是是” (r) 是“是是是是” (rw) 是是是是是 C/C++ 是是 fopen() 是是是
+
+===== PAGE 34 =====
+
++ RandomAccessFile 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在在在在在在 mode 在在在在在在在在在在在在 mode 在 ” r” 在在
+在在在在在在在在在 mode 在 ” rw” 在在在在在在在在在在在在在在在在在在在
++ RandomAccessFile 在在在在在 DataInput 在 DataOutPut 在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在 Java 在在在在在在在在在在在 RandomAccessFile 在在在在
+在在在在在在在在在在在在在在在在在 seek 在在在在在在在在在在在在在在在在在在在在在在
+
+===== PAGE 35 =====
+
++ RandomAccessFile 在在在在在在在
+DataOutputStream 在在 DataInputStream 在在
+在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在 7.2
+在在在
+
+===== PAGE 36 =====
+
+类类类 类类类类
+long getFilePointer()
+类类类类类类类类
+long length()
+类类类类类类
+boolean readBoolean()
+类类类类类类类
+int readInt()
+类类类类类类
+string readLine()
+类类类类类类类
+void seek(long pos)
+类类类类类类类类类类
+int skipBytes(int n)
+类类类类类类类 n 类类类
+void write(byte b[])
+类类类类类类类类类
+void writeBoolean(boolean v)
+类类类类类类类
+void writeInt(int v)
+类类类类类类
+
+===== PAGE 37 =====
+
++ 是是 IO 是是是是是是是是是是是
++ (1) 是 是 是 是 是 是 是 / 是 是 是 ByteArrayInputStream 是
+ByteArrayOutputStream 是 StringBufferInputStream 是是是是是
+是是是是是是是是是是是是是是是是是是是是是是
++ (2) 是是是是是是是 / 是是是 CharArrayReader 是 CharArrayWriter 是
+StringReader 是 StringWriter 是是是是是是是是是是是是是是是是是是是是是是是是
+是是是
+
+===== PAGE 38 =====
+
++ 在在在 (PipedStream) 在在在在在在在在在在在在在在在在在在在在
+在 在 在 在 在 在 在 在 在 在 在 在 在 在 在 在 在 在 在 Java 在 在 在 在 在 在
+PipedReader 在 PipedWriter 在
+PipedInputStream 在 PipedOutputStream 在
+
+===== PAGE 39 =====
+
++ 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在
++ 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+输 输 输 输 输 输
+输 输 输 pi pe)
+
+===== PAGE 40 =====
+
++ 一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一
++ 一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一
+一一一一
+数 数 数
+输 输 输
+数 数 数
+
+===== PAGE 41 =====
+
++ 在在在在在 / 在在在在在在在在在在在在在在在在 Java 在在在在在在在在
+在 在 在 在 在 在 / 在 在 在 在 在 在 在 在 在 在 在 在 在 在 在
+FilterInputStream 在 FilterOutputStream 在
+
+===== PAGE 42 =====
+
+类类 类 类类
+FilterInputStream
+类类类类类类类类类类类类类类
+FilterOutputStream
+BufferedInputStream
+类类类类类类类类类类类类类类类类类
+BufferedOutputStream
+类类 PushBackInputStream 类类类类类类类类类“类类”类类类
+GZIPInputStream
+GZIPOutputStream
+类类类类类 zip 类类类 gzip 类类类类类
+ZipInputStream
+ZipOutputStream
+FilterReader
+类类类类类类类类类类类类类
+FilterWriter
+BufferedReader
+类类类类类类类类类类类类类类类类类
+类类
+BufferedWriter
+PushBackReader 类类类类类类类类类“类类”类类类
+LineNumberReader 类类类类类类类类类类类类类类类类类
+
+===== PAGE 43 =====
+
++ 一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一
+一一一一一一一一一一一一一 java.io 一一一一一一一一一
+ObjectOutputStream 一 ObjectInputStream 一一一一一一一一
+一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一
+一一一一一一
+– 是是是是是是是 RMI 是——是是是是是是是是是是是是是是是是是是是是是是是是是是是是
+– 是是是是是是是——是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是是
+
+===== PAGE 44 =====
+
++ 在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+Serializable 在在
++ Serializable 在在在在在在在在在在在在在在在在在在在在在在在在在在在在
+在在在在在在在在在在在在在在在在在在在在

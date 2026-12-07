@@ -1,0 +1,248 @@
+=== 1 ===
+阻塞与非阻塞通讯
+1
+非阻塞通讯的几个类
+2
+
+
+
+使用NIO编写高性能的服务器
+3
+
+=== 2 ===
+前面介绍的网络通信程序是基于阻塞式API的——即当程序执行输入、输出操作后，在这些操作返回之前会一直阻塞该线程，所以服务器必须为每个客户端都提供一条独立线程进行处理，当服务器需要同时处理大量客户端时，这种做法会导致性能下降。使用NIO API则可以让服务器使用一个或有限几个线程来同时处理连接到服务器上的所有客户端。
+
+=== 3 ===
+一、线程阻塞
+       在生活中，最常见的阻塞现象是公路上汽车的堵塞。汽车在公路上快速运行，如果前方交通受阻，就只好停下来等待，等到公路顺畅，才能恢复运行。
+        线程在运行中也会因为某些原因而阻塞。所有处于阻塞状态的线程的共同特征是：放弃CPU，暂停运行，只有等到导致阻塞的原因消除，才能恢复运行；或者被其他线程中断，该线程会退出阻塞状态，并且抛出InterruptedException。
+
+=== 4 ===
+1．线程阻塞的原因
+（1）线程执行了阻塞线程的方法 ：
+        线程执行了Thread.sleep(int n)方法，线程放弃CPU，睡眠n毫秒，然后恢复运行。
+         线程要执行一段同步代码，由于无法获得相关的同步锁，只好进入阻塞状态，等到获得了同步锁，才能恢复运行。
+线程执行了一个对象的wait()方法，进入阻塞状态，只有等到其他线程执行了该对象的notify()或notifyAll()方法，才可能将其唤醒。
+
+=== 5 ===
+（2）当通过Socket的输入流和输出流来读写数据时，都可能进入阻塞状态。这种可能出现阻塞的输入和输出操作被称为阻塞I/O。 
+（3）在服务器程序中，线程执行ServerSocket的accept()方法，等待客户的连接，直到接收到了客户连接或者超时，才从accept()方法返回。
+
+=== 6 ===
+2．服务器程序用多线程处理阻塞通信的局限
+        下图显示了服务器程序用多线程来同时处理多个客户连接的工作流程。主线程负责接收客户的连接。在线程池中有若干工作线程，它们负责处理具体的客户连接。每当主线程接收到一个客户连接，主线程就会把与这个客户交互的任务交一个空闲的工作线程去完成，主线程继续负责接收下一个客户连接。
+
+=== 7 ===
+
+
+=== 8 ===
+服务器程序用多线程来处理阻塞I/O，尽管能满足同时响应多个客户请求的需求，但是有以下局限：
+（1）Java虚拟机会为每个线程分配独立的堆栈空间，工作线程数目越多，系统开销就越大，而且增加了Java虚拟机调度线程的负担，增加了线程之间同步的复杂性，提高了线程死锁的可能性。
+（2）工作线程的许多时间都浪费在阻塞I/O操作上，Java虚拟机需要频繁地转让CPU的使用权，使进入阻塞状态的线程放弃CPU，再把CPU分配给处于可运行状态的线程。
+由此可见，工作线程并不是越多越好。
+
+=== 9 ===
+二、非阻塞
+非阻塞通信的基本思想：
+
+假如同时要做两件事：烧开水和烧粥。
+
+烧开水的步骤如下：
+(a) 锅里放水，打开煤气炉;
+(b) 等待水烧开; //阻塞
+(c) 关闭煤气炉，把开水灌到水壶里;
+
+烧烧粥的步骤如下：
+(a) 锅里放水和米，打开煤气炉;
+(b) 等待粥烧开; //阻塞
+(c) 调整煤气炉，改为小火;
+(d) 等待粥烧熟; //阻塞
+(e) 关闭煤气炉;
+
+=== 10 ===
+为了同时完成两件事，一种方案是同时请两个人分别做其中的一件事，这相当于采用多线程来同时完成多个任务。还有一种方案是让一个人同时完成两件事，这个人应该善于利用一件事的空闲时间去做另一件事，这个人一刻也不应该闲着。
+
+=== 11 ===
+锅里放水，打开煤气炉; //开始烧开水
+锅里放水和米，打开煤气炉; //开始烧粥
+
+while(等待，直到有水烧开、粥烧开或粥烧熟事件发生)  {  //阻塞
+    if(水烧开) {
+        关闭煤气炉，把开水灌到水壶里;
+    } else if(粥烧开) {
+        调整煤气炉，改为小火;
+    } else if(粥烧熟) {
+        关闭煤气炉;
+    }
+}
+
+=== 12 ===
+这个人不断监控烧水以及烧粥的状态，如果发生了“水烧开”、“粥烧开”或“粥烧熟”事件，就去处理这些事件，处理完一件事后继续监控烧水以及烧粥的状态，直到所有的任务都完成。
+  以上工作方式也可以运用到服务器程序中，服务器程序只需要一个线程就能同时负责接收客户的连接、接收各个客户发送的数据，以及向各个客户发送响应数据。服务器程序的处理流程如下：
+
+=== 13 ===
+while(等待，直到有接收连接就绪事件、读就绪事件或写就绪事件发生) { //阻塞
+    if(有客户连接) {
+        接收客户的连接;  //非阻塞
+    } else if(某个Socket的输入流中有可读数据) {
+        从输入流中读数据;  //非阻塞
+    } else if(某个Socket的输出流可以写数据) {
+        向输出流写数据;  //非阻塞
+    }
+}
+
+=== 14 ===
+以上处理流程采用了轮询的工作方式，当某一种操作就绪，就执行该操作，否则就察看是否还有其他就绪的操作可以执行。线程不会因为某一个操作还没有就绪，就进入阻塞状态，一直傻傻地在那里等待这个操作就绪。
+为了使轮询的工作方式顺利进行，接收客户的连接、从输入流读数据、以及向输出流写数据的操作都应该以非阻塞的方式运行。
+
+=== 15 ===
+2、所谓非阻塞，就是指当线程执行这些方法时，如果操作还没有就绪，就立即返回，而不会一直等到操作就绪。例如当线程接收客户连接时，如果没有客户连接，就立即返回；再例如当线程从输入流中读数据时，如果输入流中还没有数据，就立即返回，或者如果输入流还没有足够的数据，那么就读取现有的数据，然后返回。
+
+=== 16 ===
+阻塞与非阻塞相比确实有一些优点，特别是遇到错误控制问题的时候。在阻塞套接字通信中，如果出现错误，该访问会自动返回标志错误的代码。错误可能是由于网络超时、套接字关闭或者任何类型的 I/O 错误造成的。在非阻塞套接字通信中，该方法能够处理的唯一错误是网络超时。为了检测使用非阻塞通信的网络超时，需要编写稍微多一点的代码，以确定自从上一次收到数据以来已经多长时间了。哪种方式更好取决于应用程序。如果使用的是同步通信，如果数据不必在读取任何数据之前处理的话，阻塞通信更好一些，而非阻塞通信则提供了处理任何已经读取的数据的机会。而异步通信，如 IRC 和聊天客户机则要求非阻塞通信以避免冻结套接字。
+
+=== 17 ===
+传统的阻塞式IO，每个连接必须要开一个线程来处理，并且没处理完线程不能退出。 
+ 非阻塞式IO，由于基于反应器模式，用于事件多路分离和分派的体系结构模式，所以可以利用线程池来处理。事件来了就处理，处理完了就把线程归还。而传统阻塞方式不能使用线程池来处理，假设当前有10000个连接，非阻塞方式可能用1000个线程的线程池就搞定了，而传统阻塞方式就需要开10000个来处理。如果连接数较多将会出现资源不足的情况。非阻塞的核心优势就在这里。
+
+=== 18 ===
+为什么会这样，下面就对他们做进一步细致具体的分析： 
+首先，我们来分析传统阻塞式IO的瓶颈在哪里。在连接数不多的情况下，传统IO编写容易方便使用。但是随着连接数的增多，问题传统IO就不行了。因为前面说过，传统IO处理每个连接都要消耗一个线程，而程序的效率当线程数不多时是随着线程数的增加而增加，但是到一定的数量之后，是随着线程数的增加而减少。这里我们得出结论，传统阻塞式IO的瓶颈在于不能处理过多的连接。
+
+=== 19 ===
+然后，非阻塞式IO的出现的目的就是为了解决这个瓶颈。而非阻塞式IO是怎么实现的呢？非阻塞IO处理连接的线程数和连接数没有联系，也就是说处理10000个连接非阻塞IO不需要10000个线程，你可以用1000个也可以用2000个线程来处理。因为非阻塞IO处理连接是异步的。当某个连接发送请求到服务器，服务器把这个连接请求当作一个请求"事件"，并把这个"事件"分配给相应的函数处理。我们可以把这个处理函数放到线程中去执行，执行完就把线程归还。这样一个线程就可以异步的处理多个事件。而阻塞式IO的线程的大部分时间都浪费在等待请求上了。
+
+=== 20 ===
+1、java.nio包提供了支持非阻塞通信的类，主要包括：
+
+(1) ServerSocketChannel：ServerSocket的替代类，支持阻塞通信与非阻塞通信。
+(2) SocketChannel：Socket的替代类，支持阻塞通信与非阻塞通信。
+(3) Selector：为ServerSocketChannel监控接收连接就绪事件，为SocketChannel监控连接就绪、读就绪和写就绪事件。
+(4) SelectionKey：代表ServerSocketChannel以及SocketChannel向Selector注册事件的句柄。当一个SelectionKey对象位于Selector对象的selected-keys集合中，就表示与这个SelectionKey对象相关的事件发生了。
+
+=== 21 ===
+2、SocketChannel可能发生以下三种事件：
+
+(1) SelectionKey.OP_CONNECT：连接就绪事件，表示客户与服务器的连接已经建立成功。
+(2) SelectionKey.OP_READ：读就绪事件，表示输入流中已经有了可读数据，可以执行读操作了。
+(3) SelectionKey.OP_WRITE：写就绪事件，表示已经可以向输出流写数据了。
+
+=== 22 ===
+3、SocketChannel提供了接收和发送数据的方法：
+(1) read(ByteBuffer buffer)：接收数据，把它们存放到参数指定的ByteBuffer中。
+(2) write(ByteBuffer buffer)：把参数指定的ByteBuffer中的数据发送出去。
+ByteBuffer表示字节缓冲区，SocketChannel的read()和write()方法都
+会操纵ByteBuffer。ByteBuffer类继承于Buffer类。ByteBuffer中存放
+的是字节。
+
+=== 23 ===
+4、Selector还提供了系列和select()相关的方法，如下所示：
+int select()：监控所有注册的Channel，当它们中间有需要处理的IO操作时，该方法返回，并将对应的SelectionKey加入被选择的SelectionKey集合中，该方法返回这些Channel的数量。
+int select(long timeout)：可以设置超时时长的select()操作。
+int selectNow()：执行一个立即返回的select()操作，相对于无参数的select()方法而言，该方法不会阻塞线程。
+Selector wakeup()：使一个还未返回的select()方法立刻返回。
+
+=== 24 ===
+5、应用程序可调用SelectableChannel 的register()方法将其注册到指定Selector上，当该Selector上某些SelectableChannel上有需要处理的IO操作时，程序可以调用Selector实例的select()方法获取它们的数量，并可以通过selectedKeys()方法返回它们对应的SelectKey集合——通过该集合就可以获取所有需要处理IO操作的SelectableChannel集。
+
+SelectableChannel对象支持阻塞和非阻塞两种模式（所有channel默认  
+都是阻塞模式），必须使用非阻塞式模式才可以利用非阻塞IO操作。
+SelectableChannel提供了如下两个方法来设置和返回该Channel的模式
+状态：
+SelectableChannel configureBlocking(boolean block)：设置是否采用阻
+塞模式。
+boolean isBlocking()：返回该Channel是否是阻塞模式。
+
+=== 25 ===
+不同的SelectableChannel所支持的操作不一样，例如ServerSocketChannel代表一个ServerSocket，它就只支持OP_ACCEPT操作。
+SelectableChannel提供如下方法来返回它支持的所有操作：
+int validOps() ：返回一个bit mask，表示这个channel上支持的IO操作。
+在SelectionKey中，用静态常量定义了4种IO操作：OP_READ（1）、OP_WRITE（4）、OP_CONNECT（8）、OP_ACCEP（16），这四值任意2个、3个、4个进行按位或的结果和相加的结果相等，而且它们任意2个、3个、4个相加的结果总是互不相同，所以系统可以根据validOps()方法的返回值确定该SelectableChannel支持的操作。例如返回5，我们知道它支持读（1）和写（4）。
+Software Engineering
+
+=== 26 ===
+除此之外，SelectableChannel还提供了如下几个方法来获取它的注册状态：
+boolean isRegistered()：返回该Channel是否已注册在一个或多个Selector上。
+SelectionKey keyFor(Selector sel)：返回该Channel和sel Selector之间的注册关系，如果不存在注册关系，则返回null。
+
+=== 27 ===
+Java NIO增加了新的SocketChannel、ServerSocketChannel等类来提供对构建高性能的服务端程序的支持。 SocketChannel、ServerSocketChannel能够在非阻塞的模式下工作，它们都是selectable的类。在构建服务器或者中间件时，推荐使用Java NIO。 
+在传统的网络编程中，我们通常使用一个专用线程（Thread）来处理一个Socket连接，通过使用NIO，一个或者很少几个Socket线程就可以处理成千上万个活动的Socket连接。
+
+=== 28 ===
+1、我们需要做的第一件事就是创建一个 Selector：
+Selector selector = Selector.open();
+2、打开一个 ServerSocketChannel
+为了接收连接，我们需要一个 ServerSocketChannel。事实上，我们要监听的每一个端口都需要有一个ServerSocketChannel 。对于每一个端口，我们打开一个 ServerSocketChannel，如下所示：
+
+=== 29 ===
+ServerSocketChannel ssc = ServerSocketChannel.open();
+ssc.configureBlocking( false );
+ServerSocket ss = ssc.socket();
+InetSocketAddress address = new InetSocketAddress( ports[i] );
+ss.bind( address );
+
+第一行创建一个新的 ServerSocketChannel ，最后三行将它绑定到给定的端口。第二行将 ServerSocketChannel设置为 非阻塞的 。我们必须对每一个要使用的套接字通道调用这个方法，否则异步 I/O 就不能工作。
+
+=== 30 ===
+3、下一步是将新打开的 ServerSocketChannels 注册到 Selector 上。为此我们使用
+ServerSocketChannel.register() 方法，如下所示：
+SelectionKey key = ssc.register( selector, SelectionKey.OP_ACCEPT );
+register() 的第一个参数总是这个 Selector。第二个参数是 OP_ACCEPT，这里它指定我们想要监听 accept 事件，也就是在新的连接建立时所发生的事件。这是适用于 ServerSocketChannel 的唯一事件类型。请注意对 register() 的调用的返回值。 SelectionKey 代表这个通道在此 Selector 上的这个注册。当某个Selector 通知您某个传入事件时，它是通过提供对应于该事件的 SelectionKey 来进行的。SelectionKey 还可以用于取消通道的注册。
+
+=== 31 ===
+4、内部循环：现在已经注册了我们对一些 I/O 事件的兴趣，下面将进入主循环。使用Selectors 的几乎每个程序都像下面这样使用内部循环：
+while(true) {
+    int num = selector.select();
+    Set selectedKeys = selector.selectedKeys();
+    Iterator it = selectedKeys.iterator();
+    while (it.hasNext()) {
+        SelectionKey key = (SelectionKey)it.next();
+        // ... deal with I/O event ...
+        it.remove();
+     }
+}
+
+=== 32 ===
+首先，我们调用 Selector 的 select() 方法。这个方法会阻塞，直到至少有一个已注册的事件发生。当一个或者更多的事件发生时， select() 方法将返回所发生的事件的数量。接下来，我们调用 Selector 的 selectedKeys() 方法，它返回发生了事件的 SelectionKey 对象的一个 集合 。
+我们通过迭代 SelectionKeys 并依次处理每个 SelectionKey 来处理事件。对于每一个 SelectionKey，必须确定发生的是什么 I/O 事件，以及这个事件影响哪些 I/O 对象。
+
+=== 33 ===
+5、监听新连接，程序执行到这里，我们仅注册了 ServerSocketChannel，并且仅注册它们“接收”事件。为确认这一点，我们对SelectionKey 调用 isAcceptable()方法，检查是否有新连接事件：
+if (key. isAcceptable()) {
+    // Accept the new connection
+    // ...
+}
+
+=== 34 ===
+6、接受新的连接:因为我们知道这个服务器套接字上有一个传入连接在等待，所以可以安全地接受它；也就是说，不用担心 accept() 操作会阻塞：
+ServerSocketChannel ssc = (ServerSocketChannel)key.channel();
+SocketChannel sc = ssc.accept();
+下一步是将新连接的 SocketChannel 配置为非阻塞的。而且由于接受这个连接的目的是为了读取来自套接字的数据，
+所以我们还必须将 SocketChannel 注册到 Selector 上，如下所示：
+sc.configureBlocking( false );
+SelectionKey newKey = sc.register( selector, SelectionKey.OP_READ );
+注意我们使用 register() 的 OP_READ 参数，将 SocketChannel 注册用于 读取 而不是 接受 新连接。
+
+=== 35 ===
+7、处理读I/O事件
+当来自一个套接字的数据到达时，它会触发一个 I/O 事件。这会导致在主循环中调用Selector.select()，并返回一个或者多个 I/O 事件。这一次，SelectionKey 将被标记为 OP_READ 事件，如下所示：
+} else if (key. isReadable()) {
+    // Read the data
+    SocketChannel sc = (SocketChannel)key.channel();
+    // ...
+}
+与以前一样，我们取得发生 I/O 事件的通道并处理它。
+
+=== 36 ===
+8、删除处理过的 SelectionKey
+在处理 SelectionKey 之后，我们几乎可以返回主循环了。但是我们必须首先将处理过的 SelectionKey 从选定的
+键集合中删除。如果我们没有删除处理过的键，那么它仍然会在主集合中以一个激活的键出现，这会导致我们尝试再次
+处理它。我们调用迭代器的 remove() 方法来删除处理过的 SelectionKey：
+it.remove();
+现在我们可以返回主循环并接受从一个套接字中传入的数据(或者一个传入的 I/O 事件)了。
+
+=== 37 ===
+9、回到主循环
+每次返回主循环，我们都要调用 Selector 的 select()方法，并取得一组 SelectionKey。每个键代表一个 I/O 事件。我们处理事件，从选定的键集中删除 SelectionKey，然后返回主循环的顶部。
+这个程序有点过于简单，因为它的目的只是展示异步 I/O 所涉及的技术。在现实的应用程序中，您需要通过将通道从Selector 中删除来处理关闭的通道。而且您可能要使用多个线程。这个程序可以仅使用一个线程，因为它只是一个演示，但是在现实场景中，创建一个线程池来负责 I/O 事件处理中的耗时部分会更有意义。

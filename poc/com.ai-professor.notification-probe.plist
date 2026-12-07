@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ai-professor.notification-probe</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/sh</string>
+        <string>-c</string>
+        <string>mkdir -p /Users/paipai/Documents/PARA/01_Projects/AI_Professor/state &amp;&amp; date '+%Y-%m-%dT%H:%M:%S%z' &gt;&gt; /Users/paipai/Documents/PARA/01_Projects/AI_Professor/state/launchd_probe.log</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StartInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>/Users/paipai/Documents/PARA/01_Projects/AI_Professor/state/launchd_probe.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/paipai/Documents/PARA/01_Projects/AI_Professor/state/launchd_probe.stderr.log</string>
+</dict>
+</plist>

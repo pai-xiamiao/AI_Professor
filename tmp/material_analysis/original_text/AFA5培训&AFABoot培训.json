@@ -1,0 +1,242 @@
+[
+  {
+    "page": 1,
+    "text": "微服务平台\nAFABoot",
+    "xml": "ppt/slides/slide1.xml"
+  },
+  {
+    "page": 2,
+    "text": "01. 总体架构\n03. 运维管理\n05. DevOps\n02. 分布式套件\n06. 平台升级方案\n04. 开发工具",
+    "xml": "ppt/slides/slide2.xml"
+  },
+  {
+    "page": 3,
+    "text": "1\n总体架构",
+    "xml": "ppt/slides/slide3.xml"
+  },
+  {
+    "page": 4,
+    "text": "应用架构\n 其他技术系统\n（非Spring Cloud/AFA5）\n\n赞同服务网关\n赞同服务引擎\n赞同服务引擎\n赞同服务引擎\nAFA5技术体系\nS1\nS2\nS3\nSystem A\n\n赞同服务网关\n赞同服务引擎\nAFABoot基座\nAFABoot基座\nAFA5技术体系\nS4\nS5\nS6\nSystem B\n\nGateway/ZUUL\nTomcat\nTomcat\nTomcat\n原生Spring Cloud技术体系\nS7\nS8\nS9\nSystem C\n配置中心 （Apollo/ZooKeeper）\n服务注册中心Eureka/Nacos/ZooKeeper\n\n运维门户\n管控模块\n治理模块\n监控模块\n调用\n（REST）\n配置\n服务信息\n配置\n注册订阅\n注册订阅\n调用\n（高效二进制）\n注册订阅\n注册订阅\n\n服务调用/接出适配\n服务注册订阅\n配置管理\n体系外服务调用\n体系内服务调用",
+    "xml": "ppt/slides/slide4.xml"
+  },
+  {
+    "page": 5,
+    "text": "AFA5具有的能力\n\n\n\n\n\n\n双模开发\n开发\n提供图形化拖拉拽开发工具和AFABoot开发框架，兼顾低成本与开放性\n敏捷开发/Devops\n方便的从编译到快速部署到自定义测试环境，环境可在本地也可在云上\n开发生态\n结合云IDE、在线开发中心，形成资源市场，在线文档，已上线服务帮助及测试环境，形成良好的开发生态\n规范化开发\n根据业务量级结合平台提供服务基线梳理能力及服务运行信息反馈，建立服务目录与服务血缘关系，可共开发者选择合适的开发方式\n服务发现\n服务化\n运行时实时定位服务，实现服务自动发现与故障转移，提供高效的服务路由与负载均衡\n运维\n云原生容器云\n一键部署、弹性伸缩、纠错自愈、资源共享\n多云联邦\n一套云管纳管位于不同网络隔离区、数据中心的多套云，提供灵活的调度策略\n多租户\n资源精细化管控分配，租户资源高度隔离，安全可靠\n服务治理\n粗细粒度双管齐下的限流、熔断、鉴权、流量划拨、灰度发布、调用链跟踪\n服务治理\n提供流控、优先级、鉴权、熔断等运行时服务治理功能\n服务引擎\n提供服务能力的运行容器。以及支撑服务调用的运行的组件\n服务网关\n作为系统与非SC体系交互的桥梁或者作为企业级的API网关\n配置管理\n统一的配置中心，动态修改各类服务配置，支持多环境、多集群、多版本配置管理\n监控告警",
+    "xml": "ppt/slides/slide5.xml"
+  },
+  {
+    "page": 6,
+    "text": "2\n分布式套件",
+    "xml": "ppt/slides/slide6.xml"
+  },
+  {
+    "page": 7,
+    "text": "构件及特性\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n微服务套件\n作为服务运行时的载体，角色类似WebServer，同时提供图形化托拉拽搭积木的IDE，可帮助快速落地微服务，支持图形化通信适配、报文转换。\n遵守SpringCloud规范，引入其核心组件，添加高性能二进制协议，主要解决运行时服务注册、发现、路由、负载均衡、熔断、调用等问题\n具备路由、软负载均衡、通讯转换、报文转换、熔断等能力。它可作为AFA5体系的接入层API网关，向外暴露AFA5体系所承载的服务\n基于TCC理论，解决应用拆分后服务间和服务内数据一致性问题\n基于RocketMQ，可应用于削峰、异步、发布订阅等场景\n提供统一的配置中心，动态修改各类服务配置，支持prop、yaml、json、xml等常见文件格式，支持多版本、多环境管理\n服务框架\n服务网关\n服务引擎\n分布式事务\n配置中心\n分布式消息队列\n\n\n\n\n汇总分析每一次请求产生的分布式服务调用链，从而精准的发现系统的性能瓶颈和异常\n调用链跟踪\n以Sidecar模式采集散落在各个服务节点上的日志，集中存储展现，简化分布式环境下的故障排查\n日志归集\n提供分布式环境下的定时任务统一管理及调度，支持类似crontab配置，支持常见的服务协议\n任务调度中心",
+    "xml": "ppt/slides/slide7.xml"
+  },
+  {
+    "page": 8,
+    "text": "服务框架\n\n\n\nSpringCloud\n\nAFA服务框架\n\n\n\n\n\n\n\n\n\n遵守SpringCloud的规范\n引入了Ribbon、Hystrix、Eureka等核心组件\n解决服务注册、发现、路由、负载均衡、熔断、调用等问题\n提供统一管控及展现Web视图，整合SpringCloud的服务注册、熔断、链路跟踪、负载均衡等能力，服务全生命周期管理\n治理能力增强，内置服务鉴权、服务限流等能力\n增加二进制协议(长短连接)，适用于对性能敏感的场景\n平滑对接kubernetes，共用k8s服务注册与发现机制\n提供可高度定制的异构应用服务治理纳管能力\n提供AFABoot开发脚手架，SpringCloud、API两种编程模型\n遵守\n改进\n创新",
+    "xml": "ppt/slides/slide8.xml"
+  },
+  {
+    "page": 9,
+    "text": "服务网关-运行\n服务网关是赞同自主研发的通讯支撑类中间件，具备路由、业务流量划拨、软负载均衡、通讯转换、报文转换、熔断等能力。它可作为AFA5体系的接入层API网关，向外暴露AFA5体系所承载的服务，同时也可作为接出层适配网关，向内部服务屏蔽非AFA5和非SC体系通讯模式及报文协议的差异。\n\n赞同服务网关\nAFA5.0技术体系\n赞同服务引擎\n赞同服务引擎\n赞同服务引擎\nS4\nS5\nS5\n 其他技术系统\n（非Spring Cloud/AFA5）\n接口调用/交易调用\n赞同服务引擎\n赞同服务引擎\n赞同服务引擎\nS1\nS2\nS3\n业务服务层\n原子服务层\n服务调用\n服务注册中心\n服务订阅\n服务注册\n服务调用\n服务调用\n\n\n\n\n内置金融行业几十种通信模式及报文协议，开箱即用。\n并且提供图形化IDE配置方式灵活扩展其它协议\n\n协议适配\n支持集中式集群部署和Agent分布式部署两种模式，云管具备纳管5000+个Agent的能力\n部署模式\n流程配置、功能组件更新热生效，支持7*24小时运行。\n多服务部署，服务单独启停，应用间端口、线程池等资源隔离\n高可用、热生效、隔离性\n全异步核心，基于NIO异步事件驱动模式实现全链路的通讯，通讯与逻辑分离\n高性能",
+    "xml": "ppt/slides/slide9.xml"
+  },
+  {
+    "page": 10,
+    "text": "服务网关-部署模式\n\n赞同服务网关\nAFA5技术体系\n赞同服务引擎\n赞同服务引擎\n赞同服务引擎\nS4\nS5\nS5\n现有信息系统A\n接口调用/交易调用\n赞同服务引擎\n赞同服务引擎\n赞同服务引擎\nS1\nS2\nS3\n业务服务层\n原子服务层\n服务调用\n服务注册中心\n服务订阅\n服务注册\n服务调用\n服务调用\n现有信息系统B\n接口调用/交易调用\n集中式网关\n分布式代理\n部署\n\nAFA5技术体系\n赞同服务引擎\n赞同服务引擎\n赞同服务引擎\nS4\nS5\nS5\n现有信息系统A\n（进程）\n赞同服务引擎\n赞同服务引擎\n赞同服务引擎\nS1\nS2\nS3\n业务服务层\n原子服务层\n服务注册中心\n服务订阅\n服务注册\n服务调用\n服务调用\n现有信息系统B\n（进程）\nAgent\n（进程）\nAgent\n（进程）",
+    "xml": "ppt/slides/slide10.xml"
+  },
+  {
+    "page": 11,
+    "text": "服务网关-IDE",
+    "xml": "ppt/slides/slide11.xml"
+  },
+  {
+    "page": 12,
+    "text": "嵌入式\nWEB 应用整合模式\n多JVM独立运行模式\n多种运行模式\n配置修改热生效\n服务及组件资源热部署\n热部署\n异步处理核心，兼容同步\n相应Java 组件开发体系\n多模式高速日志引擎\n\n全新自主逻辑引擎\n不断自我突破的业务处理能力\n服务运行资源合理隔离\n总线架构\n赞同\n服务引擎\n功能模块高度可扩展\n支持多种通信模式及服务协议\n良好的单节点处理能力\n资源性能加速率>1.8\n工作线程资源隔离\n服务上下文容器隔离\n服务相关配置隔离\n通信渠道隔离\nDocker/VM\n服务引擎\n服务\n服务\n职责\n类似SpringCloud中WebServer角色，作为服务运行的载体\n负责与注册中心交互实现服务注册与服务发现\n负责服务的路由及智能软负载均衡\n负责服务熔断及重试等容错保障\n负责收集服务运行指标并异步向监控模块推送\nAFA4J服务引擎",
+    "xml": "ppt/slides/slide12.xml"
+  },
+  {
+    "page": 13,
+    "text": "配置中心\n\n\n\n基于ZooKeeper/\nApollo\n核心特性\n\n\n\n配置种类\n在运维管理门户上提供统一的配置管理视图，支持以集群、服务等维度展示及管理配置。\n统一的配置视图\n支持配置多版本管理；支持配置比对、回滚；支持配置灰度发布\n\n多版本、灰度发布\n统一管理多个环境的配置；支持同一服务不同集群配置差异化管理。\n多环境、多集群\n存储服务引擎、服务网关等模块的全局配置以及承载在其之上的服务运行资源配置，如：端口、IO线程数、业务线程数、日志配置、数据库连接配置等。\n运行资源配置\n存储各个服务的治理管控配置，如：限流配置、路由配置、熔断配置、鉴权配置等。\n服务治理配置\n存储应用层各服务业务相关的配置，支持key-value、yaml、json、properties、xml等格式。\n应用层业务配置",
+    "xml": "ppt/slides/slide13.xml"
+  },
+  {
+    "page": 14,
+    "text": "任务调度中心\n基于Zab协议的高可用分布式任务调度平台，负责触发任务及跟踪任务执行结果\n1\n2\n3\n4\n\nA服务集群\n实例节点1\n实例节点2\ncmc-leader\nAFA服务框架\n实例节点2\n\nB服务集群\n实例节点1\n实例节点2\n实例节点2\ncmc-follower\ncmc-follower\n\n任务调度中心集群\n软负载均衡\nHTTP协议\n软负载均衡\nCrontab模式定时任务图形化配置及调度，秒级调度\n支持手工配置定时任务，也支持API动态配置定时任务\n支持AFA服务框架、HTTP两种协议调起任务接口/服务",
+    "xml": "ppt/slides/slide14.xml"
+  },
+  {
+    "page": 15,
+    "text": "分布式事务ATS\n\n\n\n能力\n\n\n\n\n\n硬编码 API\n开发\n支持类似于 JDBC 事务操作规范的纯代码编程接入 ATS 事务服务\n基于注解方式\n支持在类似于 Spring 的对象容器中以 Java 注解的方式划定事务边界，透明化嵌入分布式事务逻辑处理\nIDE开发模型\n高可用\n事务引擎\n基于 RAFT 协议服务端高可用，基于无状态资源管理器的 SDK 高可用\nAT事务模式\n基于查询分析和预写日志机制的无侵入自动补偿的事务模式\nTCC 事务模式\n支持符合标准 TCC 规范的自定义事务逻辑处理模式\n服务框架适配能力\n具有对Dubbo、Spring Cloud、Sofa-RPC、等RPC框架的适配能力\n运维\n多维度监控运行节点 JVM、OS 层性能\n事务监控\n事务处理概况统计，包括成功率、失败率，各阶段耗时趋势分析等。\n集群管理\n运行ATS Server 运行节点管理，节点健康度监视，集群节点数量动态调整\n失败事务管理\n提供事务结构图，具体事务分支具体失败原因以及相应的失败日志\n周边系统监控\n注册中心与配置中心健康度监视\n既支持具体流程图中手动定义事务边界，决定事务提交或回滚的时机，也支持标记全流程作为单一事务处理单位，透明化嵌入全局事务处理逻辑。\n系统性能监控\n全局配置管理\n全局配置查看，修改与下发\n横向扩展能力\n基于 RAFT 协议的多 Region 多 Leader 机制，服务端集群可横向扩展",
+    "xml": "ppt/slides/slide15.xml"
+  },
+  {
+    "page": 16,
+    "text": "分布式事务ATS\n\n\n\n\n\n\n\nDB-RM\n服务-RM\n服务-RM\n\nDB-RM\nDB-RM\n\nDB-RM\nDB-RM\nDB\nDB\nDB\nDB\nDB\n\nATS-SDK\nDBRM\n\nATS-SDK\n\nATS-SDK\n微服务\n微服务\n微服务\nATS SERVER\n全局事务开启/提交/回滚\n分支事务注册/提交/回滚\n分支事务注册/提交/回滚",
+    "xml": "ppt/slides/slide16.xml"
+  },
+  {
+    "page": 17,
+    "text": "分布式消息队列AMQ\n\n\n\n\n\n\n\n\n\n\n\n\n\n01\n02\n03\n05\n04\n消息订阅与发布；\n适用于交易请求削峰填谷，应用异步通讯和解耦\n基于RocketMQ开源消息中间件\nNameServer注册中心，支持Broker的动态注册与发现，灵活添加Broker、Producer、Consumer节点，具备良好的横向扩展能力\n分布式架构\n多Master、Slave部署（异步复制、同步双写）；\n自动容灾切换；\nAt least Once机制\n消息可靠性\n消息过滤、顺序消息、事务消息、\n回溯消费、延时消息、消息重发、\n流量控制、死信队列\n功能特性\n命令行管理工具；\nWeb管理端，可视化配置主题、生产者、消费者\n运维管理",
+    "xml": "ppt/slides/slide17.xml"
+  },
+  {
+    "page": 18,
+    "text": "服务调用链跟踪\n\n\n\n\n\n\n\n\nAFATracer\n\n\n\n\n\n\n遵守OpenTracing规范\n端到端全链路跟踪，涵盖AFA5所有服务调用方式\n平滑对接SpringCloud体系\n识别故障点\n识别性能瓶颈\n识别服务血缘关系\n遵守\n能力",
+    "xml": "ppt/slides/slide18.xml"
+  },
+  {
+    "page": 19,
+    "text": "日志归集\n\n\n\n\n\n\n\n\n\n赞同服务引擎\nTomcat\nS2\nS3\n赞同服务引擎\nS1\nKafka\nFlink\nElasticSearch\nAFA云管\nFilebeat\nFilebeat\nFilebeat\n服务调用\n服务调用\n\n\n\n日志集中管理：   \nFilebeat + [Kafka + Flink] + ElasticSearch + AFA云管\n业务量小的应用场景去掉Kafka和Flink\n服务调用\n日志流\n统一展现\n\n支持日志全文检索\n支持正则表达式，可进行多个维度之间的条件嵌套等复杂查询",
+    "xml": "ppt/slides/slide19.xml"
+  },
+  {
+    "page": 20,
+    "text": "3\n运维管理",
+    "xml": "ppt/slides/slide20.xml"
+  },
+  {
+    "page": 21,
+    "text": "云管功能\n\n\n\n\n\n\n\n配置管理\n服务全生命周期管理\n多云管理\n租户管理\n服务治理\n监控及日志\n提供统一的跨云配置中心，动态修改各类应用配置。\n支持服务定义、一键多云部署发布，支持灰度发布、滚动发布；提供服务目录\n支持同时纳管多朵容器云、传统VM及对接IaaS\n支持多租户管理，与企业组织域绑定，资源精细化分配及控制，支持自定义租户内细分角色\n支持服务发现、限流、熔断、链路追踪、鉴权等治理能力\n支持节点、中间件、业务服务监控；支持日志集中检索查看\n\n\n\n\n\n\n\n\n\n\n\n\n功能API化\n云管功能可根据需要API化为第三方调用",
+    "xml": "ppt/slides/slide21.xml"
+  },
+  {
+    "page": 22,
+    "text": "租户管理\n\n\n\n\n\n\n租户以域的形式体现，域支持层级关系\n每个域可关联若干个成员用户，可细分角色\n每个域可创建多个资源空间，每个资源空间设置资源配额，精细化管理",
+    "xml": "ppt/slides/slide22.xml"
+  },
+  {
+    "page": 23,
+    "text": "服务管理-一键部署\n\n\n\n\n\n\n\nA网络隔离区\nk8s集群/vm集群\nB网络隔离区\nk8s集群/vm集群\n镜像库、资源库\n数据中心1\n\nA网络隔离区\nk8s集群/vm集群\n数据中心2\n可视化云管\n租户A_NS\n租户B_NS\nB网络隔离区\nk8s集群/vm集群\n租户A_NS\n租户B_NS\n一键部署\n用户选择已创建好的服务编排模板，然后选择多个数据中心的不同集群，即可完成服务的一键部署\n镜像库、资源库",
+    "xml": "ppt/slides/slide23.xml"
+  },
+  {
+    "page": 24,
+    "text": "服务管理-灰度发布",
+    "xml": "ppt/slides/slide24.xml"
+  },
+  {
+    "page": 25,
+    "text": "服务治理-限流\n控制粒度\n控制指标\n阀值维度\n控制方式\n1、服务粒度\n2、场景粒度\n1、并发量\n2、TPS（单位时间速率）\n1、集群维度\n2、节点维度\n模式：节点本地计数\n算法：并发量->计数器，\n           TPS->令牌桶",
+    "xml": "ppt/slides/slide25.xml"
+  },
+  {
+    "page": 26,
+    "text": "服务治理-熔断\n支持服务、场景熔断粒度\n支持集群及单节点维度阀值\n云管平台配置熔断策略，热生效\nAFAIDE支持熔断后的降级流程定义",
+    "xml": "ppt/slides/slide26.xml"
+  },
+  {
+    "page": 27,
+    "text": "配置管理\n\n\n\n\n\n\n以系统-服务为向导管理配置\n支持多环境、多集群配置管理,可进行多集群同步配置\n每个服务支持多个配置；支持多种文件格式\n支持一键发布及回滚；支持发布历史审计及配置比对\n支持多次修改，一键批量发布",
+    "xml": "ppt/slides/slide27.xml"
+  },
+  {
+    "page": 28,
+    "text": "4\n开发工具",
+    "xml": "ppt/slides/slide28.xml"
+  },
+  {
+    "page": 29,
+    "text": "灵活的服务开发模式\n\n\n\n\n\n\n\n\n\n\n\n结合赞同高效服务引擎\n多级SCA组件复用机制\n完善的可视化数据及流程建模\n降低开发门槛\n保证代码质量\n\n\n\n\n图形化AFAIDE\n遵循SpringBoot 开发规范\n符合广大java应用开发人员习惯\n通过AFABoot依赖包提供高阶服务治理能力\n提供高效二进制服务调用协议\n\nAFA Boot\n\n根据客户需要灵活选择开发方式，其制品都可通过AFA云管理平台进行服务生命周期管理",
+    "xml": "ppt/slides/slide29.xml"
+  },
+  {
+    "page": 30,
+    "text": "AFABoot概述\n\n\n\n\n\n\nAFABoot是基于SpringBoot的开发脚手架，其应用的开发模式类似SpringCloud，并且它兼容SpringCloud绝大部分的API，熟悉SpringBoot/SpringCloud的开发人员可以快速上手AFABoot，AFABoot比较适用于编码能力较高且熟悉Spring体系的开发团队。\n开箱即用\n提供常见支撑分布式微服务开发的组件，通过Starter引导方式导入，执行业务系统无感知的初始化\n简化依赖管理，依赖的组件可插拔\n通过少量注解和API即可享用框架提供的超级能力\n\n\n\n统一治理\n基于AFABoot开发的应用具备与AFA5治理体系一致的服务发现、路由、负载均衡等能力\n具备一致的熔断、限流、降级等能力\n共用AFA5统一服务治理视图\n\n\n\n统一运管\n基于AFABoot开发的应用具备与AFA5运管体系一致的应用部署、灰度发布、上下线等能力\n具备一致的配置管理、链路跟踪、日志归集与检索等能力\n具备一致的监控、告警预警能力\n共用AFA5统一运维管理视图\n\n\n\n定制开放\n完全遵守SpringBoot规范，开放开源，可以快速扩展功能模块\n不依赖特定厂商的集成开发环境，可灵活选用业界通用的IDE，如：Eclipse、Intellij idea\n不依赖特定厂商也可以完成整体技术栈的迁移",
+    "xml": "ppt/slides/slide30.xml"
+  },
+  {
+    "page": 31,
+    "text": "AFABoot与SpringBoot的关系\n\n\n\n\n\n\n+\nAFA5分布式服务框架\n\nAFA5分布式事务框架\nAFA5分布式配置框架\nAFA5分布式调度框架\nAFA5统一运管能力\n通用基础技术组件集\n批量任务组件\n全局序列号组件\n结果缓存组件\n多数据源管理组件\n文件传输组件\n......\n=\nAFABoot\nSpringBoot",
+    "xml": "ppt/slides/slide31.xml"
+  },
+  {
+    "page": 32,
+    "text": "AFABoot Starter概览\nStarter名称\nArtifactId\n能力说明\nAFA5分布式服务框架能力\nafaboot-asf-spring-boot-starter\n提供了微服务调用相关的支持，包括服务发布，服务调用，服务治理等能力\nAFA5统一运维管理能力\nafaboot-admin-spring-boot-starter\n提供统一运维能力，负责与总控以及管理端进行交互，实现服务停止，状态汇报等能力\nAFA5分布式事务能力\nafaboot-ats-spring-boot-starter\n提供微服务下的分布式事务处理能力，快速将业务纳入分布式事务管理中\nAFA5分布式配置框架能力\nafaboot-acf-spring-boot-starter\n提供运行时的动态配置中心能力，将业务配置的发布和修改放置在远端节点\nAFA5分布式调度框架能力\nafaboot-cmc-spring-boot-starter\n负责和分布式定时任务调度框架进行通讯，提供定时任务的动态增删改查能力\n批量任务框架能力\nafaboot-batch-spring-boot-starter \n提供批量任务的定义模型，可以快速实现批量任务处理\n基础技术组件集\nafaboot-techcpt-spring-boot-starter \n提供基础的技术组件集，比如：金额操作类、文件操作类、加解密类、通讯类等\n多数据源操作能力\nafaboot-db-spring-boot-starter\n提供多数据源切换支持，支持使用注解动态切换不同数据源\n结果缓存管理器能力\nafaboot-cache-spring-boot-starter\n提供简单快捷使用的本地缓存和集群缓存方案，该模块会提供本地缓存以及集群缓存两种不同的缓存管理器\nftp传输能力\nafaboot-ftp-spring-boot-starter\n提供FTP或者SFTP文件上传下载支持",
+    "xml": "ppt/slides/slide32.xml"
+  },
+  {
+    "page": 33,
+    "text": "AFABoot扩展性\n\n\n\n\n\n\n\nSpringBoot\nAFABoot基座\n\nAFABoot团队\nAFA5体系Starter\n基础能力Starter\n基础组件Jar\n\n解决方案/应用团队\n能力Starter\n组件Jar\n\nSpring社区\n能力Starter\n组件Jar\n\n其它开源社区\n能力Starter\n组件Jar\n如：渠道整合、中间业务相关\n如：Jpa、Security、Redis\n如：Dubbo、Sofa、Apollo\nAFABoot完全遵守SprintBoot规范，开发者通过Spring Factory机制和AutoConfiguration机制可以灵活扩展相关能力的Starter",
+    "xml": "ppt/slides/slide33.xml"
+  },
+  {
+    "page": 34,
+    "text": "AFABoot编程示例-项目结构\n\n\n\n\n\n\n规范建议：\r1. Springboot的标准目录结构，通常存放启动类、业务包、数据库访问包、自动配置类、REST的controller等\r2. 用于支持统一运维的插件包，包含skyworking插件、启动脚本等\r3. 业务运行配置。其中application-afaboot.yaml为与业务无关的afaboot自身的配置，需要修改与afaboot相关的非业务配置均可配置在该文件中。application.yaml为业务配置",
+    "xml": "ppt/slides/slide34.xml"
+  },
+  {
+    "page": 35,
+    "text": "AFABoot编程示例-模块引入\n\n\n\n\n\n\n开发平台提供的模块均是开箱即用的，应用开发者只需要找到业务需要用到的功能，通过maven的pom定义相关依赖即可\n<dependency>\n    <groupId>cn.com.agree.afa.boot</groupId>\n    <artifactId>afaboot-db-spring-boot-starter</artifactId>\r</dependency>\n示例1：afaboot的分布式服务框架能力依赖\n示例2：afaboot 的多数据源操作能力依赖\n实例3：afaboot 的分布式事务能力依赖\n<dependency>\n    <groupId>cn.com.agree.afa.boot</groupId>\n    <artifactId>afaboot-ats-spring-boot-starter</artifactId>\r</dependency>\n<dependency>\n    <groupId>cn.com.agree.afa.boot</groupId>\n    <artifactId>afaboot-asf-spring-boot-starter</artifactId>\r</dependency>",
+    "xml": "ppt/slides/slide35.xml"
+  },
+  {
+    "page": 36,
+    "text": "AFABoot编程示例-服务发布\n\n\n\n\n\n\n@AsfController\npublic class ASFController {    \n    \n    @ScenarioMapping(\"now\")    \n    public String time(String name) {        \n        System.out.println(\"welcome:\"+name);        \n        return new Date().toString();    \n     }\n}\n注解\n说明\n@AsfController\n被注解标注的类都会被自动扫描作为服务提供的一个入口\n@ScenarioMapping\n该注解属于方法注解，被标注的方法会成为一个可以被外界访问的方法\n@EnableAsfAbus\n开启ASF标准ABUS服务发布和调用\n@EnableAsfRest\n开启ASF标准Rest服务发布和调用\n@RestController\n@EnableAsfRest\npublic class MyApplication { \n    \n    @RequestMapping(\"/hello/{name}\")         \n    public String hello(@PathVariable(\"name\") String name) {        \n        System.out.println(\"received hello  message:\" + name);        \n        return \"hello:\" + name;    \n    }\r}\n使用ABUS协议发布\n使用REST方式发布",
+    "xml": "ppt/slides/slide36.xml"
+  },
+  {
+    "page": 37,
+    "text": "AFABoot编程示例-服务调用\n\n\n\n\n\n\n@AsfClient(name = \"application\",protocol = Protocol.ABUS)public interface ApplicationCaller {    @ScenarioMapping(\"home\")    public String home();    \n    @ScenarioMapping(value = \"stander\",timeout = 1000)    public String stander(); \n    \n    public String hello( String name);}\n注解\n说明\n@AsfClient\n标注一个接口需要自动生成代理\n@ScenarioMapping\n该注解属于方法注解，被标注的方法会成为一个可以被外界访问的方法\n@EnableAsfClients\n声明式调用特性开关\n@EnableAsfRest\n类注解，该注解主要用于控制ASF在SpringBoot中各种功能特性的开关。\n@EnableAsfRest(mvc = false,restTemplate = true,feign = true)public class MyApplication {\n    @Autowired    private ApplicationCaller callerForSpring;\n    \n    @Autowired    private RestTemplate template;\n\n    @Bean    @LoadBalanced    public RestTemplate restTemplate()  {\n        return new RestTemplate();    }\n}\n使用ABUS协议调用\n使用REST方式调用",
+    "xml": "ppt/slides/slide37.xml"
+  },
+  {
+    "page": 38,
+    "text": "AFABoot编程示例-分布式事务\n\n\n\n\n\n\n注解\n说明\n@GlobalTransactional\n在事务最开始的服务中启用事务注解\n@TCC\n开发TCC模式有四个约定要遵守，1、使用注解 @TCC, 2、实现confirm方法, 3、实现cancel方法， 4、try confirm cancel 三个接口方法的参数保持一致。",
+    "xml": "ppt/slides/slide38.xml"
+  },
+  {
+    "page": 39,
+    "text": "AFABoot编程示例-批量任务\n\n\n\n\n\n\n批量任务模块基于springboot的batch机制，AFABoot通过封装定义抽象了其中的输入、处理、输出接口",
+    "xml": "ppt/slides/slide39.xml"
+  },
+  {
+    "page": 40,
+    "text": "AFABoot编程示例-全局序列号\n\n\n\n\n\n\n全局序列号生成算法：雪花算法，整个ID的构成大概分为这么几个部分，\n时间戳差值，机器编码，进程编码，序列号。\n@AFAComponent(value=\"UID生成组件\", level = Level.PLATFORM, available = { Platform.AFABOOT,Platform.AFA5})\npublic class DefaultUidGenerator implements UidGenerator, InitializingBean {\n使用方式，可以直接使用@Autowired引用\n @Autowired\n DefaultUidGenerator uidGenerator;\nuidGenerator.getUID();",
+    "xml": "ppt/slides/slide40.xml"
+  },
+  {
+    "page": 41,
+    "text": "AFABoot编程示例-基础技术组件\n\n\n\n\n\n\nafaboot中支持将AFA5的基础技术组件转换为afaboot的组件bean使用，使用时直接注入相关bean即可。",
+    "xml": "ppt/slides/slide41.xml"
+  },
+  {
+    "page": 42,
+    "text": "AFABoot应用的运维管理\n\n\n\n\n\n\n虚拟机部署\n服务基本信息，数据卷声明\n服务镜像选择，单实例CPU、内存资源声明，配置关联\n服务实例个数设定\n外暴服务端口映射、绑定\n容器部署",
+    "xml": "ppt/slides/slide42.xml"
+  },
+  {
+    "page": 43,
+    "text": "5\nDevOps",
+    "xml": "ppt/slides/slide43.xml"
+  },
+  {
+    "page": 44,
+    "text": "Agree DevOps功能架构\n门户(可视化）\n项目协同\n需求管理\n任务管理\n缺陷跟踪\n流水线\n测试\n\n\nCI\nCD\nCO\n环境\n仓库\n编排\n人工介入\n消息\n模板\n发布\n可视化\n控制\n日志\n审计\n外部对接\n里程碑规划\n任务/需求与分支关联\n多种测试工具管理\n测试案例\n测试场景\n测试报告\n代码准入\n代码评审\n编译构建\n代码准入门禁\n质量控制\n代码扫描\n单元测试\n提测门禁\n质量控制\n自动化测试\n手工测试\n性能测试\n回归测试\n安全测试\n界面自动化测试\n发布门禁\n发布\n灰度发布\n虚机部署\n容器化部署\n监控告警\n日志分析\n故障自愈\n动态伸缩\n业务运营\n服务治理\n研发过程度量\n大数据分析\n代码仓库\n分支管理\n代码合并\n版本对比\n依赖管理\n多类型支持\n制品库\n制品管理\n版本管理\n环境管理\n沙箱管理\n资源管理\n安全\n统一认证\n统一授权",
+    "xml": "ppt/slides/slide44.xml"
+  },
+  {
+    "page": 45,
+    "text": "平台部署图\n\n\n\n\n\n\n统一认证 Token\n根据策略触发\n自动化流水线\n云部署平台\n\n......\nDevOps用户客户端\n赞同3A统一认证平台\\keyloak\nDevOps平台\n统一门户\n安全\nRedis\nMysql\n项目管理工具\n\n开发平台\n\nAFAIDE\n\nAWEBIDE\n\n......\n\n测试工具\n\njmeter\n\nSelenium\n\nFortify\n\nAppScan\n\n......\n\n监控\n\nPrometheus\n\n日志中心\n\n日志采集器\n\nKafka\n\n流处理引擎\n\nES\n\n流水线管控\nJenkins\n\n代码检测\nsonarQube\n\n单元测试\nJunit\n\n编译构建\nMaven\n\n应用服务集群\n服务分组\nWEB实例容器\nAFA实例容器\n\n\nDEV环境\n发布\nPUll\nPUSH\n\n分支管理\n钩子管理\n拉取代码\n钩子触发\n\nAPI触发\\结果采集\n\n源码仓库\nGitLab\n管理API\nAPI\\脚本触发\n触发部署\n1 验签  \n2 PULL\n\n镜像仓库\n\n私有仓库\nDEV\n\n私有仓库\nSIT\n\n私有仓库\nUAT\n共有仓库\n\n应用服务集群\n服务分组\nWEB实例容器\nAFA实例容器\n\n\nSIT环境\n\n应用服务集群\n服务分组\nWEB实例容器\nAFA实例容器\n\n\nUAT环境\n\nAPI网关",
+    "xml": "ppt/slides/slide45.xml"
+  },
+  {
+    "page": 46,
+    "text": "流水线的触发及控制\n触发策略\n触发维度\n\n应用\n维度\n\n需求/任务维度\n\n\n手动\n执行\n\n定时\n执行\n\n\n\n\n\n定时\n循环执行\n代码库钩子触发执行\n恢复\n继续运行暂停状态下的流水线\n\n异常重试\n当流水线因非正常情况执行结束时，可通过异常重试功能再次执行\n\n断点\n在流水线还未执行的动作前设置断点，当运行到此处后会自动停止，等待用户下一步指令\n\n\n暂停\n运行的流水线在执行完当前的动作后，下一个动作前暂停\n\n停止\n直接停止当前运行的流水线",
+    "xml": "ppt/slides/slide46.xml"
+  },
+  {
+    "page": 47,
+    "text": "前端项目\n流水线示例\n\n\n\n\n\n\n\n后端项目",
+    "xml": "ppt/slides/slide47.xml"
+  },
+  {
+    "page": 48,
+    "text": "",
+    "xml": "ppt/slides/slide48.xml"
+  }
+]

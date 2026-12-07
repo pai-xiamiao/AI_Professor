@@ -1,0 +1,267 @@
+[
+  {
+    "page": 1,
+    "text": "JAVA并发编程\n  林智",
+    "xml": "ppt/slides/slide1.xml"
+  },
+  {
+    "page": 2,
+    "text": "大纲\n\n\n\n  线程\n1\nConcurrent包\n2\n\n\n\n线程监控工具\n3\n\n\n\n1\n  编程思想及实践\n1\n\n\n\n4",
+    "xml": "ppt/slides/slide2.xml"
+  },
+  {
+    "page": 3,
+    "text": "一个计算的问题\n在一个list中有过亿条的Integer类型的值，如何更快的计算这些值的总和？\n\n\n简单的方法：更快的CPU来遍历\n靠谱的方法：分而治之来处理\n进一步的方法：Fork/jion",
+    "xml": "ppt/slides/slide3.xml"
+  },
+  {
+    "page": 4,
+    "text": "简单的方法靠谱么？\n软层次上：遍历是不靠谱的，for小学生了！",
+    "xml": "ppt/slides/slide4.xml"
+  },
+  {
+    "page": 5,
+    "text": "靠谱的方法简单么？（分而治之）\n\nlist1\nlist2\nlist3\nConcurrency\nThread\nThread\nThread",
+    "xml": "ppt/slides/slide5.xml"
+  },
+  {
+    "page": 6,
+    "text": "大纲\n\n\n\n  线程\n1\nConcurrent包\n2\n\n\n\n线程监控工具\n3\n\n\n\n1\n  编程思想及实践\n1\n\n\n\n4",
+    "xml": "ppt/slides/slide6.xml"
+  },
+  {
+    "page": 7,
+    "text": "线程-无处不在\nJDK Timer\nJSP&Servlet\nRMI\nAWT&Swing\n......",
+    "xml": "ppt/slides/slide7.xml"
+  },
+  {
+    "page": 8,
+    "text": "线程-生命周期",
+    "xml": "ppt/slides/slide8.xml"
+  },
+  {
+    "page": 9,
+    "text": "线程-风险",
+    "xml": "ppt/slides/slide9.xml"
+  },
+  {
+    "page": 10,
+    "text": "线程-安全性\n定义：当多个线程同时访问一个类时，如果不用考虑这些线程在运行时环境下的调度和交替执行，且不需要额外的同步及其它协调，这个类的行为依然是正确的，那么称这个类是线程安全的。",
+    "xml": "ppt/slides/slide10.xml"
+  },
+  {
+    "page": 11,
+    "text": "线程-原子性",
+    "xml": "ppt/slides/slide11.xml"
+  },
+  {
+    "page": 12,
+    "text": "线程-原子性",
+    "xml": "ppt/slides/slide12.xml"
+  },
+  {
+    "page": 13,
+    "text": "线程-可见性",
+    "xml": "ppt/slides/slide13.xml"
+  },
+  {
+    "page": 14,
+    "text": "线程-内存模型\nJava 内存模型规定所有的变量都存储在主内存中（JVM 内存的一部分），每个线程有自己独立的工作内存，它保存了被该线程使用的变量的主内存拷贝，线程对这些变量的操作都在自己的工作内存中进行，不能直接操作主内存和线程工作内存中存储的变量或者变量副本，线程间的变量访问需通过主内存来完成，三者的关系如下图所示：",
+    "xml": "ppt/slides/slide14.xml"
+  },
+  {
+    "page": 15,
+    "text": "线程-synchronized\n关键字synchronized 可以保证在同一时刻，只有一个线程可以执行某一个方法或者代码块。同步的作用不仅仅是互斥，它的另一个作用就是共享可变性，当某个线程修改了可变数据并释放锁后，其它的线程可以获取被修改变量的最新值。如果没有正确的同步，这种修改对其它线程是不可见的。\n保证：原子性、可见性",
+    "xml": "ppt/slides/slide15.xml"
+  },
+  {
+    "page": 16,
+    "text": "线程-Volatile\nJava 语言中的 volatile 变量可以被看作是一种 “程度较轻的 synchronized”；与 synchronized 块相比，volatile 变量所需的编码较少，并且运行时开销也较少，但是它所能实现的功能也仅是 synchronized 的一部分。volatile变量具有synchronized 的可见性特性，但是不具备原子特性。这就是说线程能够自动发现volatile 变量的最新值。\n保证：可见性",
+    "xml": "ppt/slides/slide16.xml"
+  },
+  {
+    "page": 17,
+    "text": "线程-中断",
+    "xml": "ppt/slides/slide17.xml"
+  },
+  {
+    "page": 18,
+    "text": "线程-wait/notify",
+    "xml": "ppt/slides/slide18.xml"
+  },
+  {
+    "page": 19,
+    "text": "大纲\n\n\n\n  线程\n1\nConcurrent包\n2\n\n\n\n线程监控工具\n3\n\n\n\n1\n  编程思想及实践\n1\n\n\n\n4",
+    "xml": "ppt/slides/slide19.xml"
+  },
+  {
+    "page": 20,
+    "text": "Concurrent包预览",
+    "xml": "ppt/slides/slide20.xml"
+  },
+  {
+    "page": 21,
+    "text": "Concurrent包预览\nExecutors\nExecutor\nExecutorService\nScheduledExecutorService\nCallable\nFuture\nScheduledFuture\nDelayed\nCompletionService\nThreadPoolExecutor\nScheduledThreadPoolExecutor\nAbstractExecutorService\nExecutors\nFutureTask\nExecutorCompletionService\nQueues\nBlockingQueue\nConcurrentLinkedQueue\nLinkedBlockingQueue\nArrayBlockingQueue\nSynchronousQueue\nPriorityBlockingQueue\nDelayQueue\nConcurrent Collections\nConcurrentMap\nConcurrentHashMap\nCopyOnWriteArray{List,Set}\n\nSynchronizers\nCountDownLatch\nSemaphore\nExchanger\nCyclicBarrier\n\nTiming\nTimeUnit\nLocks\nLock\nCondition\nReadWriteLock\nAbstractQueuedSynchronizer\nLockSupport\nReentrantLock\nReentrantReadWriteLock\nAtomics\nAtomic[Type], Atomic[Type]Array\nAtomic[Type]FieldUpdater\nAtomic{Markable,Stampable}Reference",
+    "xml": "ppt/slides/slide21.xml"
+  },
+  {
+    "page": 22,
+    "text": "Executors\nnewFixedThreadPool\nnewSingleThreadExecutor\nnewCachedThreadPool\nnewSingleThreadScheduledExecutor\nExecutorService\nExecutors",
+    "xml": "ppt/slides/slide22.xml"
+  },
+  {
+    "page": 23,
+    "text": "ThreadPoolExecutor：自己动手，丰衣足食！\n public static ExecutorService newFixedThreadPool(int nThreads) {\n        return new ThreadPoolExecutor(nThreads, nThreads,\n                                      0L, TimeUnit.MILLISECONDS,\n                                      new LinkedBlockingQueue<Runnable>());\n    }\n1：线程池的大小最好是设定好，因为JDK的管理内存毕竟是有限的；\n2：使用结束，需要关闭线程池；\n3： Runtime.getRuntime().addShutdownHook(hook); 对不能正常关闭的\n线程做好相关的记录。",
+    "xml": "ppt/slides/slide23.xml"
+  },
+  {
+    "page": 24,
+    "text": "双剑合璧：Future+Callable",
+    "xml": "ppt/slides/slide24.xml"
+  },
+  {
+    "page": 25,
+    "text": "任务池： ScheduledExecutorService\n\n计划任务执行相关的操作，使用java真幸福，选择多多！\nTimer+TimeTask\nScheduledExecutorServcie + DelayQeuue\nQuartz",
+    "xml": "ppt/slides/slide25.xml"
+  },
+  {
+    "page": 26,
+    "text": "阻塞队列：BlockingQueue\n\n抛出异常\n特殊值\n阻塞\n超时\n插入\nadd(e)\noffer(e)\nput(e)\noffer(e, time, unit)\n移除\nremove()\npoll()\ntake()\npoll(time, unit)\n检查\nelement()\npeek()\n不可用\n不可用",
+    "xml": "ppt/slides/slide26.xml"
+  },
+  {
+    "page": 27,
+    "text": "BlockingQueue 的诸侯领地\n子类\n抽象类\n接口\nAbstractQueue\nArrayBlockingQueue\nDelayQueue\nLinkedBlockingDeque\nLinkedBlockingQueue\nPriorityBlockingQueue\nSynchronousQueue\nBlockingQueue\n\nArrayBlockingQueue:一个由数组支持的有界阻塞队列。此队列按 FIFO（先进先出）原则对元素进行排序。\nDelayed 元素的一个无界阻塞队列，只有在延迟期满时才能从中提取元素.\nLinkedBlockingDeque一个基于已链接节点的、任选范围的阻塞双端队列。 \nLinkedBlockingQueue一个基于已链接节点的、范围任意的 blocking queue。此队列按 FIFO（先进先出）排序元素\nPriorityBlockingQueue一个无界阻塞队列，它使用与类 PriorityQueue 相同的顺序规则，并且提供了阻塞获取操作。\nSynchronousQueue一种阻塞队列，其中每个插入操作必须等待另一个线程的对应移除操作 ，反之亦然。",
+    "xml": "ppt/slides/slide27.xml"
+  },
+  {
+    "page": 28,
+    "text": "并发集合:你值得拥有\n同步的不是Map,是凤姐！",
+    "xml": "ppt/slides/slide28.xml"
+  },
+  {
+    "page": 29,
+    "text": "ConcurrentHashMap",
+    "xml": "ppt/slides/slide29.xml"
+  },
+  {
+    "page": 30,
+    "text": "比较Map的性能",
+    "xml": "ppt/slides/slide30.xml"
+  },
+  {
+    "page": 31,
+    "text": "CopyOnWriteArray{List,Set}\n当读操作远远大于写操作的时候，考虑用这个并发集合。例如：维护监听器的集合。注意：其频繁写的效率可能低的惊人。",
+    "xml": "ppt/slides/slide31.xml"
+  },
+  {
+    "page": 32,
+    "text": "同步器：四大金刚\nCountDownLatch\nCyclicBarrier\nSemaphore\nExchanger",
+    "xml": "ppt/slides/slide32.xml"
+  },
+  {
+    "page": 33,
+    "text": "闭锁：CountDownLatch\n\n等待启动信号\n线程A获得等待启动信号\n线程B获得等待启动信号\n线程C获得等待启动信号\n\n线程A运行，递减闭锁器的计数\n线程B运行，递减闭锁器的计数\n线程C运行，递减闭锁器的计数\n等待完成信号\n继续\n启动信号+完成信号的模式\nN部分锁存器倒计数模式；\n当线程必须用这种方法反复倒计数时，可改为使用 CyclicBarrier",
+    "xml": "ppt/slides/slide33.xml"
+  },
+  {
+    "page": 34,
+    "text": "关卡：CyclicBarrier\nBarrier\nA\nB\nC\nA\nB\nC\nBarrier\nBarrier\nA\nB\nC\nA barrier: A barrier is a coordination mechanosm (an algorithm) that forces process which participate in a concurrent (or distributed) algorithm to wait until each one of them has reached a certain point in its program. The collection of these coordination points is called the barrier. Once all the processes have reached the barrier, they are all permitted to continue past the barrier.",
+    "xml": "ppt/slides/slide34.xml"
+  },
+  {
+    "page": 35,
+    "text": "信号量：Semaphore\n获取信号（ acquire();）",
+    "xml": "ppt/slides/slide35.xml"
+  },
+  {
+    "page": 36,
+    "text": "交换器：Exchanger\n\n数据分解和数据流分解的一种技巧，可被视为 SynchronousQueue 的双向形式。\nJDK5时支持2个线程之间交换数据，JDK6后支持多个。",
+    "xml": "ppt/slides/slide36.xml"
+  },
+  {
+    "page": 37,
+    "text": "互斥锁： ReentrantLock\nLock 更加灵活，性能更好interface Lock {\n\t\tvoid lock();\n\t\tvoid lockInterruptibly() throws InterruptedException;\n\t\tboolean tryLock();\n\t\tboolean tryLock(long timeout, TimeUnit unit)\n\t\t\t\t\tthrows InterruptedException;\n\t\tvoid unlock();\n\t\tCondition newCondition();\n\t}\n支持多个Condition\n可以不以代码块的方式上锁\n可以使用tryLock，并指定等待上锁的超时时间\n调试时可以看到内部的owner thread，方便排除死锁\nRenntrantLock支持fair和unfair两种模式",
+    "xml": "ppt/slides/slide37.xml"
+  },
+  {
+    "page": 38,
+    "text": "读写锁： ReadWriteLock\nReadWriteLock 维护了一对相关的锁，一个用于只读操作，另一个用于写入操\n作。只要没有 writer，读取锁可以由多个 reader 线程同时保持。写入锁是独占\n的。\nReadLock \nWriteLock \n线程1\n线程2\n线程3\nReentrantReadWriteLock",
+    "xml": "ppt/slides/slide38.xml"
+  },
+  {
+    "page": 39,
+    "text": "大纲\n\n\n\n  线程\n1\nConcurrent包\n2\n\n\n\n线程监控工具\n3\n\n\n\n1\n  编程思想及实践\n1\n\n\n\n4",
+    "xml": "ppt/slides/slide39.xml"
+  },
+  {
+    "page": 40,
+    "text": "线程监控：Jconsole",
+    "xml": "ppt/slides/slide40.xml"
+  },
+  {
+    "page": 41,
+    "text": "线程监控：VisualVm",
+    "xml": "ppt/slides/slide41.xml"
+  },
+  {
+    "page": 42,
+    "text": "线程监控：Jstack\n命令:  jstack pid > threads.dump",
+    "xml": "ppt/slides/slide42.xml"
+  },
+  {
+    "page": 43,
+    "text": "大纲\n\n\n\n  线程\n1\nConcurrent包\n2\n\n\n\n线程监控工具\n3\n\n\n\n1\n  编程思想及实践\n1\n\n\n\n4",
+    "xml": "ppt/slides/slide43.xml"
+  },
+  {
+    "page": 44,
+    "text": "编程实践：使用更优的锁",
+    "xml": "ppt/slides/slide44.xml"
+  },
+  {
+    "page": 45,
+    "text": "编程实践：使用更优的锁\n\n\n\n\n\n\nReentrantLock比较内部锁在JDK的性能提升对比",
+    "xml": "ppt/slides/slide45.xml"
+  },
+  {
+    "page": 46,
+    "text": "编程实践：使用更优的锁\n\n\n\n\n\n\n读－写锁对比互斥锁ReentrantLock的性能",
+    "xml": "ppt/slides/slide46.xml"
+  },
+  {
+    "page": 47,
+    "text": "编程实践：分拆锁",
+    "xml": "ppt/slides/slide47.xml"
+  },
+  {
+    "page": 48,
+    "text": "编程实践：分离锁\n分离锁负面作用：对容器加锁，进行独占访问更加困难，并且更加昂贵了。",
+    "xml": "ppt/slides/slide48.xml"
+  },
+  {
+    "page": 49,
+    "text": "编程实践：缩小锁的范围\n减少线程把持锁的时间\n避免在临界区进行耗时计算\n常见做法１：缩小同步快\n常见做法２：把一个同步块分拆成多个\n需要保证业务逻辑正确为前提",
+    "xml": "ppt/slides/slide49.xml"
+  },
+  {
+    "page": 50,
+    "text": "编程实践：使用不变和Thread Local 的数据\n不变数据，即Immutable类型数据、在其生命周期中始终保持不变，可以安全地在每个线程中复制一份以便快速读取。\nThreadLocal数据，只被线程本身使用，因此不存在不同线程之间的共享数据的问题。",
+    "xml": "ppt/slides/slide50.xml"
+  },
+  {
+    "page": 51,
+    "text": "编程实践：高速缓存计算结果\n利用空间换时间\n避免了重复计算相同的数据",
+    "xml": "ppt/slides/slide51.xml"
+  },
+  {
+    "page": 52,
+    "text": "书籍推荐",
+    "xml": "ppt/slides/slide52.xml"
+  },
+  {
+    "page": 53,
+    "text": "JAVA并发编程\nQ&A",
+    "xml": "ppt/slides/slide53.xml"
+  }
+]

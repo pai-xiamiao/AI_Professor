@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-11-20T11:42:42+08:00",
+  "input": "/Users/paipai/Documents/PARA/01_Projects/AI_Professor/公司资料/转行全栈_解析源/宣导会/转写/会议音频-完整-16k.wav",
+  "duration_seconds": 1174.656,
+  "sample_rate": 16000,
+  "normalization": {
+    "rms": 0.0737900584936142,
+    "peak": 0.620086669921875,
+    "gain": 0.5395132876713326
+  },
+  "model": "/Users/paipai/.cache/modelscope/hub/models/iic/speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch",
+  "vad_model": "/Users/paipai/.cache/modelscope/hub/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch",
+  "punc_model": "/Users/paipai/.cache/modelscope/hub/models/iic/punc_ct-transformer_cn-en-common-vocab471067-large",
+  "speaker_model": "/Users/paipai/.cache/modelscope/hub/models/iic/speech_campplus_sv_zh-cn_16k-common",
+  "hotword": "AFA5 20 AFABoot 20 Spring AI 20 AAC 20 MCP 20 Java 20 JVM 20 Kubernetes 20 Docker 20 OIO 20 NIO 20 StarUML 20 OBASE 20 MySQL 20 JUnit 20 Redis 20 Maven 20",
+  "post_editing": false
+}
