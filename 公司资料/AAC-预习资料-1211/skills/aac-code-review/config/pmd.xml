@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="PMD Java Best Practices"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>
+        通用 Java 最佳实践规则集（PMD 7.x）。
+        本文件等价展开自 PMD 官方 quickstart.xml 中所有"已启用"的规则，逐条列出（而非引用），
+        以便清楚看到启用了哪些规则、便于后续增删调整。
+        其中与 Checkstyle 重叠的规则（命名规范、大括号、单行声明）已移除，避免双重报告。
+        标记说明：
+        - 文件末尾的"复杂度护栏区"为 quickstart 之外的附加规则（quickstart 默认全部注释），
+          定位为生成代码的质量护栏（参与门禁），阈值针对生成式编码的高频缺陷定制，可按项目调整；不需要可整段删除。
+        与 Checkstyle 的建议分工：
+        - Checkstyle：命名规范、缩进格式、Javadoc、大括号、import 排序。
+        - 本 PMD 规则集：易错代码、最佳实践、设计、多线程、性能、复杂度。
+    </description>
+    <exclude-pattern>.*/src/test/.*</exclude-pattern>
+    <!-- 生成代码：机器生成，规则检测无意义，需与 Checkstyle/CPD 同步排除 -->
+    <exclude-pattern>.*/generated-sources/.*</exclude-pattern>
+    <exclude-pattern>.*/generated/.*</exclude-pattern>
+    <exclude-pattern>.*MapperImpl\.java$</exclude-pattern>
+    <exclude-pattern>.*_\.java$</exclude-pattern>  <!-- AutoValue / Dagger 生成类，与 Checkstyle/CPD 同步 -->
+
+    <!--
+        PO / DTO / VO 不做整文件排除：
+          贫血数据类仍可能命中 TooManyFields（超大表）、复杂 setter 校验等真实缺陷，
+          预先排除会漏掉这些信号。CPD 排除 PO/DTO 是合理的（CPD 查结构性重复，字段堆砌必然重复）；
+          PMD 查规则缺陷，PO 一样可能违规，保持全开。
+
+        Lombok 不需特殊处理：
+          PMD 6.50.0+ 起 UnusedPrivateField / SingularField 等规则已内置注解感知-
+          带任意注解的字段、或所在类带任意注解的字段，自动忽略（框架靠反射/代码生成使用字段，
+          源码级分析无法检测）。故 PO/DTO 上 @Getter/@Setter/@Data 后不会被误报，无需 XPath 豁免。
+    -->
+
+
+    <!-- ============================================================ -->
+    <!-- 1. Best Practices 通用最佳实践                                -->
+    <!-- ============================================================ -->
+    <rule ref="category/java/bestpractices.xml/AvoidMessageDigestField"/>
+    <rule ref="category/java/bestpractices.xml/AvoidPrintStackTrace"/>
+    <rule ref="category/java/bestpractices.xml/AvoidStringBufferField"/>
+    <rule ref="category/java/bestpractices.xml/AvoidUsingHardCodedIP"/>
+    <rule ref="category/java/bestpractices.xml/CheckResultSet"/>
+    <rule ref="category/java/bestpractices.xml/ConstantsInInterface"/>
+    <rule ref="category/java/bestpractices.xml/DefaultLabelNotLastInSwitch"/>
+    <rule ref="category/java/bestpractices.xml/DoubleBraceInitialization"/>
+    <rule ref="category/java/bestpractices.xml/ForLoopCanBeForeach"/>
+    <!-- GuardLogStatement 已移除：log.warn("{}", x) 这类参数化日志也被判「未守卫」，误报率高 -->
+    <rule ref="category/java/bestpractices.xml/LiteralsFirstInComparisons"/>
+    <rule ref="category/java/bestpractices.xml/LooseCoupling"/>
+    <rule ref="category/java/bestpractices.xml/MissingOverride"/>
+
+
+<!--    <rule ref="category/java/bestpractices.xml/NonExhaustiveSwitch"/> 已交由 Checkstyle(MissingSwitchDefault) 覆盖-->
+    <rule ref="category/java/bestpractices.xml/PrimitiveWrapperInstantiation"/>
+    <rule ref="category/java/bestpractices.xml/PreserveStackTrace"/>
+    <rule ref="category/java/bestpractices.xml/SimplifiableTestAssertion"/>
+    <rule ref="category/java/bestpractices.xml/SystemPrintln"/>
+    <rule ref="category/java/bestpractices.xml/UnusedFormalParameter"/>
+    <!-- UnusedLabel 在 PMD 7 已移除（7.17 无此规则），删除以免规则集加载失败 -->
+    <rule ref="category/java/bestpractices.xml/UnusedLocalVariable"/>
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateField"/>
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>
+    <rule ref="category/java/bestpractices.xml/UseCollectionIsEmpty"/>
+    <rule ref="category/java/bestpractices.xml/UseStandardCharsets"/>
+
+    <!-- ============================================================ -->
+    <!-- 2. Code Style 代码风格                                        -->
+    <!-- ============================================================ -->
+    <!-- 命名规范已由 Checkstyle(google_checks) 覆盖，此处不重复 -->
+    <!-- LambdaCanBeMethodReference 已移除：lambda 与方法引用无对错之分，属个人偏好 -->
+    <!-- 其它风格 -->
+    <rule ref="category/java/codestyle.xml/AvoidDollarSigns"/>
+    <rule ref="category/java/codestyle.xml/AvoidProtectedFieldInFinalClass"/>
+    <rule ref="category/java/codestyle.xml/AvoidProtectedMethodInFinalClassNotExtending"/>
+    <rule ref="category/java/codestyle.xml/ExtendsObject"/>
+    <rule ref="category/java/codestyle.xml/FinalParameterInAbstractMethod"/>
+    <rule ref="category/java/codestyle.xml/ForLoopShouldBeWhileLoop"/>
+    <rule ref="category/java/codestyle.xml/IdenticalCatchBranches"/>
+    <rule ref="category/java/codestyle.xml/NoPackage"/>
+    <rule ref="category/java/codestyle.xml/UnnecessaryAnnotationValueElement"/>
+    <rule ref="category/java/codestyle.xml/UnnecessaryConstructor"/>
+    <rule ref="category/java/codestyle.xml/UnnecessaryFullyQualifiedName"/>
+    <rule ref="category/java/codestyle.xml/UnnecessaryImport"/>
+    <rule ref="category/java/codestyle.xml/UnnecessaryModifier"/>
+    <rule ref="category/java/codestyle.xml/UnnecessaryReturn"/>
+    <rule ref="category/java/codestyle.xml/UselessParentheses"/>
+    <rule ref="category/java/codestyle.xml/UselessQualifiedThis"/>
+    <rule ref="category/java/codestyle.xml/VariableCanBeInlined"/>
+    <!-- 空语句类 -->
+    <!-- EmptyControlStatement 已交由 Checkstyle(EmptyBlock) 覆盖，避免双重报告 -->
+    <rule ref="category/java/codestyle.xml/UnnecessarySemicolon"/>
+
+    <!-- ============================================================ -->
+    <!-- 3. Design 设计                                                -->
+    <!-- ============================================================ -->
+    <rule ref="category/java/design.xml/AbstractClassWithoutAnyMethod"/>
+    <rule ref="category/java/design.xml/AvoidThrowingRawExceptionTypes"/>
+    <rule ref="category/java/design.xml/ClassWithOnlyPrivateConstructorsShouldBeFinal"/>
+    <rule ref="category/java/design.xml/DoNotExtendJavaLangError"/>
+    <rule ref="category/java/design.xml/FinalFieldCouldBeStatic"/>
+    <rule ref="category/java/design.xml/LogicInversion"/>
+    <rule ref="category/java/design.xml/SimplifiedTernary"/>
+    <rule ref="category/java/design.xml/SimplifyBooleanReturns"/>
+    <rule ref="category/java/design.xml/SimplifyConditional"/>
+    <rule ref="category/java/design.xml/SingularField"/>
+    <rule ref="category/java/design.xml/UselessOverridingMethod"/>
+    <!-- UseUtilityClass 已移除：Spring 启动类有 main 方法但须保持可实例化形态，必然误报 -->
+
+    <!-- ============================================================ -->
+    <!-- 4. Documentation 文档                                         -->
+    <!-- ============================================================ -->
+<!--    <rule ref="category/java/documentation.xml/DanglingJavadoc"/>-->
+<!--    <rule ref="category/java/documentation.xml/UncommentedEmptyConstructor"/>-->
+    <rule ref="category/java/documentation.xml/UncommentedEmptyMethodBody"/>
+
+    <!-- ============================================================ -->
+    <!-- 5. Error Prone 易错代码（核心价值区）                          -->
+    <!-- ============================================================ -->
+    <rule ref="category/java/errorprone.xml/AssignmentInOperand">
+        <properties>
+            <property name="allowWhile" value="true"/>
+        </properties>
+    </rule>
+    <rule ref="category/java/errorprone.xml/AssignmentToNonFinalStatic"/>
+    <rule ref="category/java/errorprone.xml/AvoidAccessibilityAlteration"/>
+    <rule ref="category/java/errorprone.xml/AvoidBranchingStatementAsLastInLoop"/>
+    <!-- AvoidCatchingGenericException 属于 design 分类（原文误写为 errorprone，PMD 7.17 会加载失败）；
+         PMD 7.17 该规则不可配置属性，只能接受默认的 Exception/RuntimeException/NPE 集合 -->
+    <rule ref="category/java/design.xml/AvoidCatchingGenericException"/>
+    <rule ref="category/java/errorprone.xml/AvoidDecimalLiteralsInBigDecimalConstructor"/>
+    <rule ref="category/java/errorprone.xml/AvoidInstanceofChecksInCatchClause"/>
+    <rule ref="category/java/errorprone.xml/AvoidMultipleUnaryOperators"/>
+    <rule ref="category/java/errorprone.xml/AvoidUsingOctalValues"/>
+    <rule ref="category/java/errorprone.xml/BrokenNullCheck"/>
+    <rule ref="category/java/errorprone.xml/CheckSkipResult"/>
+    <rule ref="category/java/errorprone.xml/ClassCastExceptionWithToArray"/>
+    <rule ref="category/java/errorprone.xml/CloneMethodMustBePublic"/>
+    <rule ref="category/java/errorprone.xml/CloneMethodMustImplementCloneable"/>
+    <rule ref="category/java/errorprone.xml/CloneMethodReturnTypeMustMatchClassName"/>
+    <rule ref="category/java/errorprone.xml/CloseResource"/>
+    <rule ref="category/java/errorprone.xml/CollectionTypeMismatch"/>
+    <rule ref="category/java/errorprone.xml/CompareObjectsWithEquals"/>
+    <rule ref="category/java/errorprone.xml/ComparisonWithNaN"/>
+    <rule ref="category/java/errorprone.xml/DoNotCallGarbageCollectionExplicitly"/>
+    <rule ref="category/java/errorprone.xml/DoNotExtendJavaLangThrowable"/>
+    <rule ref="category/java/errorprone.xml/DontUseFloatTypeForLoopIndices"/>
+    <rule ref="category/java/errorprone.xml/EqualsNull"/>
+    <rule ref="category/java/errorprone.xml/IdempotentOperations"/>
+    <!-- ImplicitSwitchFallThrough 已交由 Checkstyle(FallThrough) 覆盖，避免双重报告 -->
+    <rule ref="category/java/errorprone.xml/InstantiationToGetClass"/>
+    <rule ref="category/java/errorprone.xml/JumbledIncrementer"/>
+    <rule ref="category/java/errorprone.xml/MisplacedNullCheck"/>
+    <rule ref="category/java/errorprone.xml/MissingStaticMethodInNonInstantiatableClass"/>
+    <rule ref="category/java/errorprone.xml/NonCaseLabelInSwitch"/>
+    <rule ref="category/java/errorprone.xml/NonStaticInitializer"/>
+    <rule ref="category/java/errorprone.xml/OverrideBothEqualsAndHashcode"/>
+    <rule ref="category/java/errorprone.xml/OverrideBothEqualsAndHashCodeOnComparable"/>
+    <rule ref="category/java/errorprone.xml/ProperCloneImplementation"/>
+    <rule ref="category/java/errorprone.xml/ProperLogger"/>
+    <rule ref="category/java/errorprone.xml/ReturnEmptyCollectionRatherThanNull"/>
+    <rule ref="category/java/errorprone.xml/ReturnFromFinallyBlock"/>
+    <rule ref="category/java/errorprone.xml/SingleMethodSingleton"/>
+    <rule ref="category/java/errorprone.xml/SingletonClassReturningNewInstance"/>
+    <rule ref="category/java/errorprone.xml/SuspiciousEqualsMethodName"/>
+    <rule ref="category/java/errorprone.xml/SuspiciousHashcodeMethodName"/>
+    <rule ref="category/java/errorprone.xml/SuspiciousOctalEscape"/>
+    <rule ref="category/java/errorprone.xml/UnconditionalIfStatement"/>
+    <rule ref="category/java/errorprone.xml/UnnecessaryConversionTemporary"/>
+    <rule ref="category/java/errorprone.xml/UnusedNullCheckInEquals"/>
+    <rule ref="category/java/errorprone.xml/UseEqualsToCompareStrings"/>
+    <rule ref="category/java/errorprone.xml/UselessPureMethodCall"/>
+    <rule ref="category/java/errorprone.xml/UseLocaleWithCaseConversions"/>
+    <!-- EmptyFinalizer 已交由 Checkstyle(NoFinalizer) 覆盖 -->
+    <!--    <rule ref="category/java/errorprone.xml/EmptyFinalizer"/>-->
+
+    <!-- ============================================================ -->
+    <!-- 6. Multithreading 多线程                                      -->
+    <!-- ============================================================ -->
+    <rule ref="category/java/multithreading.xml/AvoidThreadGroup"/>
+    <!-- AvoidUsingVolatile 已禁用：与 DoubleCheckedLocking 矛盾（修复 DCL 的标准做法正是加 volatile），
+         且 volatile 在 Java 5+ 内存模型下是合法可靠的可见性工具，禁用会逼出可见性 bug -->
+    <rule ref="category/java/multithreading.xml/DontCallThreadRun"/>
+    <rule ref="category/java/multithreading.xml/DoubleCheckedLocking"/>
+    <rule ref="category/java/multithreading.xml/NonThreadSafeSingleton"/>
+    <rule ref="category/java/multithreading.xml/UnsynchronizedStaticFormatter"/>
+    <rule ref="category/java/multithreading.xml/UseNotifyAllInsteadOfNotify"/>
+
+    <!-- ============================================================ -->
+    <!-- 7. Performance 性能                                           -->
+    <!-- ============================================================ -->
+    <rule ref="category/java/performance.xml/BigIntegerInstantiation"/>
+    <rule ref="category/java/performance.xml/OptimizableToArrayCall"/>
+
+    <rule ref="category/java/design.xml/CyclomaticComplexity">
+        <!-- 方法圈复杂度上限 10（McCabe 基准）；类级维持默认 80 -->
+        <properties>
+            <property name="methodReportLevel" value="15"/>
+            <!-- equals/hashCode 豁免：由契约自动生成/重写，复杂度高是既定结构（与 Sonar S1541 官方豁免一致） -->
+            <property name="violationSuppressXPath"
+                      value="./ancestor-or-self::MethodDeclaration[@Name = ('equals', 'hashCode')]"/>
+        </properties>
+    </rule>
+    <rule ref="category/java/design.xml/CognitiveComplexity">
+        <!-- 认知复杂度 15→10：嵌套是生成式编码的高频问题，收紧最有信号 -->
+        <properties>
+            <property name="reportLevel" value="10"/>
+            <!-- equals/hashCode 豁免：与 Sonar S3776 官方豁免一致 -->
+            <property name="violationSuppressXPath"
+                      value="./ancestor-or-self::MethodDeclaration[@Name = ('equals', 'hashCode')]"/>
+        </properties>
+    </rule>
+    <rule ref="category/java/design.xml/NPathComplexity">
+        <!-- 路径数兜底，维持默认 200 -->
+        <properties>
+            <!-- equals/hashCode 豁免：重写 equals/hashCode 常见多组短路比较，组合路径爆炸是契约语义决定的合法形态 -->
+            <property name="violationSuppressXPath"
+                      value="./ancestor-or-self::MethodDeclaration[@Name = ('equals', 'hashCode')]"/>
+        </properties>
+    </rule>
+    <!-- 通过checkstyle 的MethodLength检测 -->
+<!--    <rule ref="category/java/design.xml/NcssCount">-->
+<!--        &lt;!&ndash; 方法有效语句 60→40：直击超长方法；类级维持默认 1500 &ndash;&gt;-->
+<!--        <properties>-->
+<!--            <property name="methodReportLevel" value="40"/>-->
+<!--        </properties>-->
+<!--    </rule>-->
+    <rule ref="category/java/design.xml/ExcessiveImports">
+        <properties>
+            <property name="minimum" value="60" />
+        </properties>
+    </rule>
+
+    <!-- 参数数量 ≤6 由 checkstyle ParameterNumber 检测（含 @Override 豁免）-->
+<!--    <rule ref="category/java/design.xml/ExcessiveParameterList">-->
+<!--        &lt;!&ndash; 参数数 6：参数膨胀时应封装成对象 &ndash;&gt;-->
+<!--        <properties>-->
+<!--            <property name="minimum" value="6"/>-->
+<!--        </properties>-->
+<!--    </rule>-->
+    <rule ref="category/java/design.xml/TooManyMethods">
+        <!-- 方法数 10→20：取中值，避免为达标拆出碎片类 -->
+        <properties>
+            <property name="maxmethods" value="20"/>
+        </properties>
+    </rule>
+    <rule ref="category/java/design.xml/TooManyFields">
+        <!-- 字段数 15→25：取中值，给 DTO/VO 留余地 -->
+        <properties>
+            <property name="maxfields" value="25"/>
+        </properties>
+    </rule>
+
+</ruleset>

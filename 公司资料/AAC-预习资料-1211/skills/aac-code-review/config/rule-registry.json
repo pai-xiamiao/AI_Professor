@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "about": "规则 → 关注点（concern）注册表。本文件与具体项目无关，只描述『这条规则查的是什么事』；某个关注点对应宪法哪一条，由目标工程的 constitution-map.json 决定。规则键格式：{tool}/{rule}，支持 * ? 通配。",
+  "concerns": {
+    "naming.identifier": {
+      "label": "标识符命名（大小写、可读性、缩写、禁用形式）",
+      "rules": [
+        "checkstyle/PackageName", "checkstyle/TypeName", "checkstyle/MemberName",
+        "checkstyle/ParameterName", "checkstyle/LambdaParameterName", "checkstyle/CatchParameterName",
+        "checkstyle/LocalVariableName", "checkstyle/PatternVariableName",
+        "checkstyle/ConstantName", "checkstyle/StaticVariableName",
+        "checkstyle/ClassTypeParameterName", "checkstyle/RecordTypeParameterName",
+        "checkstyle/MethodTypeParameterName", "checkstyle/InterfaceTypeParameterName",
+        "checkstyle/RecordComponentName", "checkstyle/MethodName",
+        "checkstyle/AbbreviationAsWordInName",
+        "pmd/AvoidDollarSigns", "pmd/SuspiciousEqualsMethodName", "pmd/SuspiciousHashcodeMethodName"
+      ]
+    },
+    "naming.role-suffix": {
+      "label": "类名职责后缀（Controller / Service / Mapper / Request / Response …）",
+      "rules": []
+    },
+    "comment.todo": {
+      "label": "TODO / FIXME / HACK 必须带负责人与追踪号",
+      "rules": ["checkstyle/TodoComment"]
+    },
+    "literal.magic": {
+      "label": "重复字面量须提为常量",
+      "rules": ["pmd/AvoidDuplicateLiterals"]
+    },
+    "error.empty-catch": {
+      "label": "捕获后必须处理，不得空块吞异常",
+      "rules": ["checkstyle/EmptyCatchBlock", "pmd/EmptyCatchBlock"]
+    },
+    "error.handling": {
+      "label": "异常传播：保留栈、不用异常做流程控制、捕获后转换",
+      "rules": ["pmd/PreserveStackTrace", "pmd/AvoidCatchingGenericException",
+                "pmd/AvoidInstanceofChecksInCatchClause", "pmd/ReturnFromFinallyBlock"]
+    },
+    "error.taxonomy": {
+      "label": "异常类型自洽：不抛裸异常、不继承 Error/Throwable",
+      "rules": ["pmd/AvoidThrowingRawExceptionTypes", "pmd/DoNotExtendJavaLangError",
+                "pmd/DoNotExtendJavaLangThrowable"]
+    },
+    "api.envelope": {
+      "label": "统一响应信封、分页结构",
+      "rules": []
+    },
+    "api.http-semantics": {
+      "label": "HTTP 语义：GET 无请求体、方法映射与动作一致",
+      "rules": []
+    },
+    "api.dto-hygiene": {
+      "label": "出入参为 DTO，实体不直接外露",
+      "rules": []
+    },
+    "api.bean-copy": {
+      "label": "禁用反射属性复制（BeanUtils.copyProperties 等）",
+      "rules": []
+    },
+    "api.forbidden": {
+      "label": "禁用 API / 类库（由档案 scanPolicies.api 声明具体 token）",
+      "rules": ["scan/api.forbidden"]
+    },
+    "persistence.orm-choice": {
+      "label": "ORM 选型唯一，禁并存 JPA / JdbcTemplate",
+      "rules": []
+    },
+    "persistence.entity-mapping": {
+      "label": "实体注解与表映射声明完整",
+      "rules": []
+    },
+    "persistence.naming": {
+      "label": "表名/列名命名风格",
+      "rules": ["scan/ddl.name"]
+    },
+    "persistence.key": {
+      "label": "主键类型与生成方式",
+      "rules": ["scan/ddl.key"]
+    },
+    "persistence.audit-columns": {
+      "label": "审计字段（创建/更新时间等）",
+      "rules": ["scan/ddl.audit"]
+    },
+    "persistence.comment": {
+      "label": "表与列须有注释",
+      "rules": ["scan/ddl.comment"]
+    },
+    "persistence.index": {
+      "label": "索引命名与适用列类型",
+      "rules": ["scan/ddl.index-prefix", "scan/ddl.text-index"]
+    },
+    "persistence.fk": {
+      "label": "外键声明或豁免说明",
+      "rules": ["scan/ddl.fk"]
+    },
+    "persistence.no-procedure": {
+      "label": "禁用存储过程 / 触发器 / 库内函数",
+      "rules": ["scan/ddl.procedure"]
+    },
+    "persistence.sql-safety": {
+      "label": "SQL 参数化，禁字符串拼接注入面",
+      "rules": ["scan/sql.substitution", "scan/sql.select-star",
+                "spotbugs/SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE",
+                "spotbugs/SQL_PREPARED_STATEMENT"]
+    },
+    "persistence.transaction": {
+      "label": "事务边界与回滚声明",
+      "rules": []
+    },
+    "concurrency.thread-pool": {
+      "label": "线程池显式创建，禁 Executors 工厂与裸线程",
+      "rules": ["pmd/DontCallThreadRun", "pmd/AvoidThreadGroup"]
+    },
+    "concurrency.timer": {
+      "label": "定时任务禁用 java.util.Timer",
+      "rules": []
+    },
+    "concurrency.thread-safety": {
+      "label": "共享状态与同步：单例、可见性、静态可变",
+      "rules": ["pmd/DoubleCheckedLocking", "pmd/NonThreadSafeSingleton",
+                "pmd/UseNotifyAllInsteadOfNotify", "pmd/AssignmentToNonFinalStatic",
+                "spotbugs/IS2_INCONSISTENT_SYNC",
+                "spotbugs/ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD",
+                "spotbugs/STATIC_"]
+    },
+    "concurrency.formatter": {
+      "label": "共享可变格式化器 / 非线程安全工具类",
+      "rules": ["pmd/UnsynchronizedStaticFormatter"]
+    },
+    "resource.close": {
+      "label": "资源必须关闭（流、连接、结果集）",
+      "rules": ["pmd/CloseResource", "spotbugs/OS_OPEN_STREAM",
+                "spotbugs/ODR_OPEN_DATABASE_RESOURCE", "spotbugs/OBL_UNSATISFIED_OBLIGATION"]
+    },
+    "security.credential": {
+      "label": "凭据不落代码，走配置或密钥管理",
+      "rules": ["spotbugs/HARD_CODE_PASSWORD", "spotbugs/HARD_CODE_KEY",
+                "pmd/HardCodedCryptoKey", "scan/dependencies.forbidden"]
+    },
+    "security.crypto": {
+      "label": "散列与加密算法强度、IV 与随机源",
+      "rules": ["pmd/InsecureCryptoIv", "pmd/AvoidMessageDigestField",
+                "spotbugs/PREDICTABLE_RANDOM"]
+    },
+    "security.xxe": {
+      "label": "XML / 反序列化外部实体与白名单",
+      "rules": ["spotbugs/XXE_"]
+    },
+    "security.path": {
+      "label": "路径穿越与文件上传校验",
+      "rules": ["spotbugs/PATH_TRAVERSAL_IN", "spotbugs/PATH_TRAVERSAL_OUT"]
+    },
+    "security.injection": {
+      "label": "日志与输出注入（CRLF）",
+      "rules": ["spotbugs/CRLF_INJECTION_LOGS", "spotbugs/LOG_INJECTION"]
+    },
+    "security.session": {
+      "label": "会话与 Cookie 安全属性",
+      "rules": ["spotbugs/INSECURE_COOKIE", "spotbugs/HTTP_PARAMETER_REFLECTION"]
+    },
+    "dependency.version-pin": {
+      "label": "依赖版本锁定，禁 latest / 范围号",
+      "rules": ["scan/dependencies.lock"]
+    },
+    "dependency.forbidden": {
+      "label": "禁用依赖与构建工具并存",
+      "rules": ["scan/dependencies.forbidden", "scan/dependencies.build-tool"]
+    },
+    "platform.required-stack": {
+      "label": "指定技术栈必须在位（数据库、检索引擎等）",
+      "rules": ["scan/dependencies.required"]
+    },
+    "structure.conformance": {
+      "label": "结构约束确有可执行的用例在管",
+      "rules": ["scan/archunit.exists"]
+    },
+    "platform.java-version": {
+      "label": "JDK 基线版本",
+      "rules": ["scan/java.version"]
+    },
+    "config.externalized": {
+      "label": "地址 / 端点 / 凭据不硬编码",
+      "rules": ["pmd/AvoidUsingHardCodedIP"]
+    },
+    "config.profile": {
+      "label": "环境 profile 与配置文件成对存在",
+      "rules": ["scan/config.profile"]
+    },
+    "logging.no-system-out": {
+      "label": "禁止用打印代替日志或断言",
+      "rules": ["checkstyle/RegexpSinglelineJava", "pmd/SystemPrintln",
+                "pmd/AvoidPrintStackTrace"]
+    },
+    "logging.guard": {
+      "label": "logger 声明规范",
+      "rules": ["pmd/ProperLogger"]
+    },
+    "test.naming": {
+      "label": "测试类与测试方法命名",
+      "rules": ["scan/tests.class-name", "scan/tests.method-name"]
+    },
+    "test.no-sleep": {
+      "label": "异步断言禁用 Thread.sleep",
+      "rules": ["scan/tests.sleep"]
+    },
+    "test.coverage": {
+      "label": "单元测试覆盖率门禁与分母范围",
+      "rules": ["jacoco/LINE", "jacoco/BRANCH", "jacoco/EXCLUDE", "jacoco/TEST-FAILURE"]
+    },
+    "code.deadcode": {
+      "label": "未使用的类成员与局部变量",
+      "rules": ["pmd/UnusedPrivateField", "pmd/UnusedPrivateMethod",
+                "pmd/UnusedLocalVariable", "pmd/UnusedFormalParameter",
+                "checkstyle/UnusedImports", "pmd/UnnecessaryImport"]
+    },
+    "code.complexity": {
+      "label": "方法/类复杂度上限",
+      "rules": ["checkstyle/MethodLength", "checkstyle/NestedIfDepth",
+                "checkstyle/ParameterNumber", "checkstyle/FileLength",
+                "pmd/CyclomaticComplexity", "pmd/CognitiveComplexity",
+                "pmd/NPathComplexity", "pmd/TooManyMethods", "pmd/TooManyFields",
+                "pmd/ExcessiveImports"]
+    },
+    "code.style": {
+      "label": "通用编码风格：大括号、switch 完整性、声明粒度",
+      "rules": ["checkstyle/NeedBraces", "checkstyle/MissingSwitchDefault",
+                "checkstyle/FallThrough", "checkstyle/OneStatementPerLine",
+                "checkstyle/MultipleVariableDeclarations", "checkstyle/EmptyStatement",
+                "checkstyle/ModifierOrder", "checkstyle/ArrayTypeStyle",
+                "checkstyle/UpperEll", "checkstyle/OverloadMethodsDeclarationOrder",
+                "checkstyle/VariableDeclarationUsageDistance", "checkstyle/NoFinalizer",
+                "pmd/UnnecessaryModifier", "pmd/UselessParentheses"]
+    },
+    "code.locale": {
+      "label": "字符集与区域设置显式声明",
+      "rules": ["pmd/UseStandardCharsets", "pmd/UseLocaleWithCaseConversions",
+                "spotbugs/DM_DEFAULT_ENCODING"]
+    },
+    "ai.prompt-externalization": {
+      "label": "Prompt 外置为模板，不内联在代码里",
+      "rules": ["scan/prompt.inline"]
+    },
+    "commit.message": {
+      "label": "提交信息与分支命名格式",
+      "rules": ["scan/commit.branch", "scan/commit.message"]
+    },
+    "structure.layering": {
+      "label": "分层依赖方向：入口不碰数据层，单向依赖",
+      "rules": []
+    },
+    "structure.domain-boundary": {
+      "label": "业务域边界：跨域禁直连数据层、禁环、禁反向依赖",
+      "rules": []
+    }
+  },
+  "notes": {
+    "checkstyle/RegexpSinglelineJava": "本技能配置里这条只用了一条正则（System.out/err），按用途归到 logging；换了正则要同步改注册表",
+    "pmd/AvoidCatchingGenericException": "PMD 7.17 属 design 分类且无可配属性；默认映射到 error.handling，噪音大时在档案里解除绑定",
+    "spotbugs/STATIC_": "前缀匹配，覆盖所有 ST_* 静态写入类告警",
+    "archunit": "结构用例的编号是项目内槽位（见 references/archunit-spec.md），同一编号在不同工程指不同规则，所以本表不给它们建索引。条款要用结构用例承接时，在档案里显式登记 archunit/auNN"
+  }
+}

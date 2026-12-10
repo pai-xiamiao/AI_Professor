@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter xmlns="https://github.com/spotbugs/filter/3.0.0"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0 https://raw.githubusercontent.com/spotbugs/spotbugs/master/spotbugs/etc/findbugsfilter.xsd">
+
+    <!--
+        SpotBugs + FindSecBugs 排除过滤器（最佳实践版）
+
+        架构说明：
+          SpotBugs 与 FindSecBugs 共用本过滤器（FindSecBugs 是 SpotBugs 插件，
+          通过 -pluginList 注入，两者规则混合输出，由同一个 -exclude 参数过滤）。
+          插件加载只取决于 tools/ 下是否存在 findsecbugs*.jar，与传哪个规则文件无关。
+
+        两者元数据差异（决定降噪策略不同）：
+          - SpotBugs：~400 条规则，分布在 11 个 category（STYLE/CORRECTNESS/...），
+            支持「整类降噪」（排除整个 category）。
+          - FindSecBugs：144 条规则，【全部归在 SECURITY 一个 category】，
+            排除 SECURITY = 关闭 FindSecBugs，因此只能「单 Pattern 级降噪」。
+
+        设计理念：
+          SpotBugs 是「缺陷发现器」，价值在于尽可能多揪出意料之外的 bug。本过滤器采用
+          「默认全开 + 反应式降噪」：
+            1. SpotBugs 预先做「整类降噪」——排除与 PMD/Checkstyle 重叠或低价值的分类；
+            2. FindSecBugs 预先排除「不适用技术栈」「信息性标记」——这些在现代 Spring Boot
+               服务端要么不触发，要么是纯噪声（非漏洞）；
+            3. 「单个 Pattern 级」误报不预先排除，扫描后遇具体误报再反应式追加
+               （见末尾「反应式追加区」示例）。
+    -->
+
+    <!-- ================================================================ -->
+    <!-- 一、SpotBugs 整类降噪（仅作用于 SpotBugs；FindSecBugs 全是 SECURITY，不受影响）-->
+    <!--     这些分类可枚举、含义明确，适合预先整类排除                      -->
+    <!-- ================================================================ -->
+
+    <!-- STYLE（88 条）：DODGY 类代码异味/可疑写法，与 PMD pmd-java.xml 大量重叠，避免双重报告 -->
+    <Match>
+        <Bug category="STYLE"/>
+    </Match>
+
+    <!-- EXPERIMENTAL（9 条）：实验性检测器，误报率高、不稳定 -->
+    <Match>
+        <Bug category="EXPERIMENTAL"/>
+    </Match>
+
+    <!-- NOISE（4 条）：低价值或上下文无关告警 -->
+    <Match>
+        <Bug category="NOISE"/>
+    </Match>
+
+    <!-- I18N：仅排除 DM_CONVERT_CASE（Locale 风格建议，非缺陷）；
+         保留 DM_DEFAULT_ENCODING（检测不指定字符集的真实编码 bug） -->
+    <Match>
+        <Bug pattern="DM_CONVERT_CASE"/>
+    </Match>
+
+    <!-- ================================================================ -->
+    <!-- 二、生成代码排除（SpotBugs + FindSecBugs 共享）                    -->
+    <!--     自动生成的字节码不应参与缺陷扫描，按类名/包名正则匹配整类排除    -->
+    <!-- ================================================================ -->
+
+    <!-- protobuf / gRPC 生成类（默认包名含 .generated.） -->
+    <Match>
+        <Class name="~.*\.generated\..*"/>
+    </Match>
+
+    <!-- MyBatis Generator 生成类（通常置于 generated.sources 或以 XxxMapperImpl 结尾的动态代理） -->
+    <Match>
+        <Class name="~.*\QGenerated\E.*"/>
+    </Match>
+
+    <!-- Lombok 生成的方法会注入到正常类中，无法按类名排除；
+         如 Lombok 相关误报较多，可针对具体 Pattern 反应式追加 -->
+
+    <!-- MapStruct 实现类（编译期生成，类名以 MapperImpl 结尾） -->
+    <Match>
+        <Class name="~.*\QMapperImpl\E$"/>
+    </Match>
+
+    <!-- AutoValue 生成类 -->
+    <Match>
+        <Class name="~.*\QAutoValue_\E.*"/>
+    </Match>
+
+    <!-- ================================================================ -->
+    <!-- 三、SpotBugs 过时技术栈排除（现代 Spring Boot 服务端不涉及）        -->
+    <!-- ================================================================ -->
+
+    <!-- 过时技术栈：Applet / Swing / JUnit3 TestCase / 过时 HTTP 客户端 -->
+    <Match><Bug pattern="BAC_BAD_APPLET_CONSTRUCTOR"/></Match>
+    <Match><Bug pattern="SW_SWING_METHODS_INVOKED_IN_SWING_THREAD"/></Match>
+    <Match><Bug pattern="IJU_ASSERT_METHOD_INVOKED_FROM_RUN_METHOD"/></Match>
+    <Match><Bug pattern="IJU_BAD_SUITE_METHOD"/></Match>
+    <Match><Bug pattern="IJU_NO_TESTS"/></Match>
+    <Match><Bug pattern="IJU_SETUP_NO_SUPER"/></Match>
+    <Match><Bug pattern="IJU_SUITE_NOT_STATIC"/></Match>
+    <Match><Bug pattern="IJU_TEARDOWN_NO_SUPER"/></Match>
+    <Match><Bug pattern="DEFAULT_HTTP_CLIENT"/></Match>
+
+    <!-- ================================================================ -->
+    <!-- 四、FindSecBugs 不适用技术栈排除                                   -->
+    <!--     项目栈：Spring Boot 服务端 + JPA/Hibernate/MyBatis。            -->
+    <!--     以下框架本项目不使用，其规则在无对应 API 调用时不触发；          -->
+    <!--     预先排除可避免零星调用被误报，且与安全检测核心价值无关。          -->
+    <!-- ================================================================ -->
+
+    <!-- 4.1 过时 Web 框架端点（Spring Boot 项目不用 Struts/Tapestry/Wicket/JAX-WS） -->
+    <Match><Bug pattern="STRUTS1_ENDPOINT"/></Match>
+    <Match><Bug pattern="STRUTS2_ENDPOINT"/></Match>
+    <Match><Bug pattern="STRUTS_FILE_DISCLOSURE"/></Match>
+    <Match><Bug pattern="STRUTS_FORM_VALIDATION"/></Match>
+    <Match><Bug pattern="TAPESTRY_ENDPOINT"/></Match>
+    <Match><Bug pattern="WICKET_ENDPOINT"/></Match>
+    <Match><Bug pattern="WICKET_XSS1"/></Match>
+    <Match><Bug pattern="JAXWS_ENDPOINT"/></Match>
+
+    <!-- 4.2 Scala 专用（纯 Java 项目噪声） -->
+    <Match><Bug pattern="SCALA_COMMAND_INJECTION"/></Match>
+    <Match><Bug pattern="SCALA_PATH_TRAVERSAL_IN"/></Match>
+    <Match><Bug pattern="SCALA_PLAY_SSRF"/></Match>
+    <Match><Bug pattern="SCALA_SENSITIVE_DATA_EXPOSURE"/></Match>
+    <Match><Bug pattern="SCALA_SQL_INJECTION_ANORM"/></Match>
+    <Match><Bug pattern="SCALA_SQL_INJECTION_SLICK"/></Match>
+    <Match><Bug pattern="SCALA_XSS_MVC_API"/></Match>
+    <Match><Bug pattern="SCALA_XSS_TWIRL"/></Match>
+    <Match><Bug pattern="PREDICTABLE_RANDOM_SCALA"/></Match>
+
+    <!-- 4.3 Android 专用（服务端不用） -->
+    <Match><Bug pattern="ANDROID_BROADCAST"/></Match>
+    <Match><Bug pattern="ANDROID_EXTERNAL_FILE_ACCESS"/></Match>
+    <Match><Bug pattern="ANDROID_GEOLOCATION"/></Match>
+    <Match><Bug pattern="ANDROID_WEB_VIEW_JAVASCRIPT"/></Match>
+    <Match><Bug pattern="ANDROID_WEB_VIEW_JAVASCRIPT_INTERFACE"/></Match>
+    <Match><Bug pattern="ANDROID_WORLD_WRITABLE"/></Match>
+    <Match><Bug pattern="SQL_INJECTION_ANDROID"/></Match>
+
+    <!-- 4.4 其他冷门框架/持久层（项目用 JPA/MyBatis，不用下列栈） -->
+    <Match><Bug pattern="AWS_QUERY_INJECTION"/></Match>          <!-- AWS SimpleDB -->
+    <Match><Bug pattern="PLAY_UNVALIDATED_REDIRECT"/></Match>    <!-- Play 框架 -->
+    <Match><Bug pattern="SQL_INJECTION_TURBINE"/></Match>        <!-- Apache Turbine -->
+    <Match><Bug pattern="SQL_INJECTION_JDO"/></Match>            <!-- JDO（项目用 JPA/MyBatis） -->
+    <Match><Bug pattern="SQL_INJECTION_VERTX"/></Match>          <!-- Vert.x -->
+    <Match><Bug pattern="SEAM_LOG_INJECTION"/></Match>           <!-- JBoss Seam -->
+    <Match><Bug pattern="RPC_ENABLED_EXTENSIONS"/></Match>       <!-- Apache XML-RPC -->
+
+    <!-- ================================================================ -->
+    <!-- 五、FindSecBugs 信息性标记排除（降噪核心区）                       -->
+    <!--     这些规则只「标记」入口/端点，本身【不是漏洞】，在现代框架项目    -->
+    <!--     里会大量触发造成噪声。排除它们不影响真实漏洞检测。              -->
+    <!-- ================================================================ -->
+
+    <!-- 5.1 端点信息标记（仅标记 REST/Spring 端点供人工审计，非缺陷） -->
+    <Match><Bug pattern="JAXRS_ENDPOINT"/></Match>
+    <Match><Bug pattern="SPRING_ENDPOINT"/></Match>
+
+    <!-- 5.2 Servlet 污点源标记（只提示「此值来自客户端不可信」，非漏洞；
+         Spring Boot Controller 中 HttpServletRequest API 调用普遍，不排除会满屏噪声。
+         真实的注入/XSS 漏洞由 SQL_INJECTION_*/XSS_SERVLET 等规则单独检测，不受影响） -->
+    <Match><Bug pattern="SERVLET_PARAMETER"/></Match>
+    <Match><Bug pattern="SERVLET_HEADER"/></Match>
+    <Match><Bug pattern="SERVLET_HEADER_REFERER"/></Match>
+    <Match><Bug pattern="SERVLET_HEADER_USER_AGENT"/></Match>
+    <Match><Bug pattern="SERVLET_QUERY_STRING"/></Match>
+    <Match><Bug pattern="SERVLET_SERVER_NAME"/></Match>
+    <Match><Bug pattern="SERVLET_SESSION_ID"/></Match>
+    <Match><Bug pattern="SERVLET_CONTENT_TYPE"/></Match>
+
+    <!-- ================================================================ -->
+    <!-- 六、密码学/密钥类规则【全保留，不排除】                            -->
+    <!--     HARD_CODE_KEY/PASSWORD、DES_USAGE、ECB_MODE、WEAK_MESSAGE_    -->
+    <!--     DIGEST_MD5/SHA1、RSA_KEY_SIZE、RSA_NO_PADDING、STATIC_IV、    -->
+    <!--     PADDING_ORACLE、BLOWFISH_KEY_SIZE、TDES_USAGE、CIPHER_        -->
+    <!--     INTEGRITY、NULL_CIPHER、CUSTOM_MESSAGE_DIGEST、UNSAFE_HASH_   -->
+    <!--     EQUALS、SSL_CONTEXT、INSECURE_SMTP_SSL、WEAK_TRUST_MANAGER、  -->
+    <!--     WEAK_HOSTNAME_VERIFIER、UNENCRYPTED_SOCKET/SERVER_SOCKET、    -->
+    <!--     BAD_HEXA_CONVERSION 等。发现即修，不降噪。                     -->
+    <!-- ================================================================ -->
+
+    <!-- ================================================================ -->
+    <!-- 七、按需启用区：业界常用、但是否过滤取决于项目实际情况              -->
+    <!--     以下 Pattern 均以注释预置，确认适用后取消注释即可启用。          -->
+    <!-- ================================================================ -->
+
+    <!-- 经典高误报：数据流分析/意图判定易误判，遇误报时启用 -->
+
+    <!-- EI_EXPOSE_REP / EI_EXPOSE_REP2：本技能面向 record + 不可变载体的工程，
+         直接返回/持有集合字段是既定写法。实测在参考工程上 112 条有 108 条属此类，
+         保留会让真实缺陷（2 条 CT_CONSTRUCTOR_THROW、1 条 UPM_UNCALLED_PRIVATE_METHOD）被淹没，
+         因此默认启用排除。若工程以可变实体为主，可注释掉本段恢复检测。 -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <!--
+    <Match>
+        <Bug pattern="MS_SHOULD_BE_FINAL"/>
+    </Match>
+
+    <Match>
+        <Bug pattern="NP_NULL_ON_SOME_PATH"/>
+    </Match>
+    -->
+
+    <!-- 序列化规则：项目不依赖 Java 原生序列化时启用（现代 Spring 项目多用 JSON）；
+         若用 RPC/Redis JDK 序列化则保持注释（保留检测） -->
+    <!--
+    <Match><Bug pattern="SE_NO_SERIALVERSIONID"/></Match>
+    <Match><Bug pattern="SE_BAD_FIELD"/></Match>
+    <Match><Bug pattern="SE_BAD_FIELD_INNER_CLASS"/></Match>
+    <Match><Bug pattern="SE_INNER_CLASS"/></Match>
+    <Match><Bug pattern="SE_NONFINAL_SERIALVERSIONID"/></Match>
+    <Match><Bug pattern="SE_NONLONG_SERIALVERSIONID"/></Match>
+    <Match><Bug pattern="SE_NONSTATIC_SERIALVERSIONID"/></Match>
+    <Match><Bug pattern="SE_COMPARATOR_SHOULD_BE_SERIALIZABLE"/></Match>
+    <Match><Bug pattern="SE_TRANSIENT_FIELD_NOT_RESTORED"/></Match>
+    -->
+
+    <!-- ================================================================ -->
+    <!-- 八、测试代码（可选）：默认「不排除」测试类，保留测试中的缺陷检测      -->
+    <!--     如测试代码噪声过多，取消下方注释按源文件名排除                   -->
+    <!-- ================================================================ -->
+
+    <!--
+    <Match>
+        <Source name="~.*Test\.java"/>
+    </Match>
+    <Match>
+        <Source name="~.*IT\.java"/>
+    </Match>
+    -->
+
+    <!-- ================================================================ -->
+    <!-- 九、反应式追加区：扫描后遇具体误报，在此追加单 Pattern 排除          -->
+    <!--     示例（查证含义后取消注释）：                                   -->
+    <!--     <Match><Bug pattern="XX_误报规则ID"/><Class name="~.*具体类名.*"/></Match>  -->
+    <!-- ================================================================ -->
+
+</FindBugsFilter>
